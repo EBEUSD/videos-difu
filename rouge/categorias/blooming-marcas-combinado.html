@@ -1,0 +1,553 @@
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Combinado "Elegí tu marca" (Blooming Days). El fondo ya trae ROUGE, blooming days y el título: acá solo va el estante.
+         El JS está en blooming-marcas-combinado.js; después de editarlo:  python armar-html.py blooming-marcas-combinado -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;800&display=swap" rel="stylesheet">
+    <style>
+        html,
+        body {
+            margin: 0 !important;
+            padding: 0 !important;
+            background: transparent
+        }
+
+        /* Separacion con el bloque anterior: padding (no margin) para que cuente en el alto del iframe */
+        body {
+            padding-top: 40px !important
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        #cc {
+            --ink: #1E2A38;
+            --soft: #4E5B6A;
+            --sun: #F5C431;
+            --glass: rgba(255, 255, 255, .62);
+            /* El alto sigue la proporción del fondo (1921x641) para que el encabezado de la imagen nunca se recorte.
+               Medidas verticales en vw (vw = ancho del iframe): encabezado 9.2vw, alto total 33.37vw.
+               Piso del estante = alto del estante menos el lugar de la pastilla con el nombre */
+            --top: 9.2vw;
+            --bottom: 1.4vw;
+            --floor: calc(33.37vw - var(--top) - var(--bottom) - 50px);
+            position: relative;
+            width: 100%;
+            aspect-ratio: 1921 / 641;
+            /* Fondo desktop 1921x641: cielo y flores, con el encabezado ya dibujado arriba */
+            background: #BFD3EA url("https://rougeb2car.vtexassets.com/assets/vtex.file-manager-graphql/images/be34d94c-67d1-448b-9060-546e6ef50a4f___d7b9978ed03589d272bf0b224c151c9b.png") center top / cover no-repeat;
+            color: var(--ink);
+            font-family: 'Poppins', Arial, sans-serif;
+            overflow: hidden
+        }
+
+        #cc button {
+            font: inherit;
+            color: inherit
+        }
+
+        .cc-inner {
+            position: relative;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            /* Deja libre el encabezado que viene en la imagen */
+            padding: var(--top) 80px var(--bottom)
+        }
+
+        .cc-w {
+            width: 100%;
+            max-width: 1280px
+        }
+
+        .cc-dots {
+            display: none
+        }
+
+        /* Estante */
+        .cc-shelf {
+            position: relative;
+            flex: 1;
+            min-height: 0;
+            display: flex;
+            gap: 10px
+        }
+
+        /* Celda: producto en el estante; la activa se despliega como card */
+        .cc-cell {
+            position: relative;
+            z-index: 1;
+            flex: 1 1 0;
+            min-width: 0;
+            height: 100%;
+            padding: 0;
+            margin: 0;
+            border: 0;
+            background: transparent;
+            text-align: left;
+            cursor: pointer;
+            container-type: inline-size;
+            transition: flex-grow .7s cubic-bezier(.7, 0, .2, 1)
+        }
+
+        .cc-cell.on {
+            flex-grow: 4.2
+        }
+
+        .cc-cell:focus-visible {
+            outline: 2px solid var(--ink);
+            outline-offset: 4px;
+            border-radius: 20px
+        }
+
+        /* Card de vidrio esmerilado sobre el cielo */
+        .cc-card {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, .85);
+            background: radial-gradient(ellipse 80% 55% at 75% 78%, var(--tint) 0%, rgba(255, 255, 255, 0) 70%), var(--glass);
+            -webkit-backdrop-filter: blur(14px) saturate(1.2);
+            backdrop-filter: blur(14px) saturate(1.2);
+            box-shadow: 0 24px 50px -24px rgba(30, 50, 80, .45);
+            opacity: 0;
+            transform: scale(.97);
+            transition: opacity .45s, transform .6s cubic-bezier(.2, .8, .2, 1)
+        }
+
+        .cc-cell.on .cc-card {
+            opacity: 1;
+            transform: none
+        }
+
+        .cc-ring {
+            position: absolute;
+            left: calc(76% - 9px);
+            top: calc(var(--floor) * .74);
+            width: 48cqi;
+            aspect-ratio: 1;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 255, 255, .95) 0%, var(--tint) 38%, rgba(255, 255, 255, 0) 70%);
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(.85);
+            transition: opacity .6s, transform .8s cubic-bezier(.2, .8, .2, 1)
+        }
+
+        .cc-cell.on .cc-ring {
+            opacity: 1;
+            transform: translate(-50%, -50%);
+            transition-delay: .25s
+        }
+
+        .cc-bar {
+            position: absolute;
+            left: 20px;
+            right: 20px;
+            top: 0;
+            height: 3px
+        }
+
+        .cc-prog {
+            display: block;
+            height: 3px;
+            width: 0;
+            border-radius: 0 0 3px 3px;
+            background: var(--sun);
+            animation: ccProg 3s linear both
+        }
+
+        /* Producto: misma base (el piso) en los dos estados */
+        .cc-img {
+            position: absolute;
+            left: 6px;
+            top: calc(var(--floor) * .48 - 6px);
+            width: calc(100% - 12px);
+            height: calc(var(--floor) * .52);
+            max-width: none;
+            object-fit: contain;
+            object-position: 50% 100%;
+            transform-origin: 50% 100%;
+            transform: scale(1);
+            pointer-events: none;
+            filter: drop-shadow(0 12px 14px rgba(30, 40, 60, .3));
+            transition: left .7s cubic-bezier(.7, 0, .2, 1), top .7s cubic-bezier(.7, 0, .2, 1), width .7s cubic-bezier(.7, 0, .2, 1), height .7s cubic-bezier(.7, 0, .2, 1), transform .7s cubic-bezier(.7, 0, .2, 1), filter .5s
+        }
+
+        .cc-cell:hover .cc-img {
+            transform: scale(1.05)
+        }
+
+        .cc-cell.on .cc-img {
+            left: 54%;
+            top: calc(var(--floor) * .28 - 6px);
+            width: calc(46% - 18px);
+            height: calc(var(--floor) * .72);
+            transform: scale(1.15);
+            filter: drop-shadow(0 20px 24px rgba(30, 40, 60, .35))
+        }
+
+        /* Ajustes por foto: Pupa trae mucho aire a los costados; las anchas (Zadig, Naj, Filorga) se ven chicas */
+        .cc-cell.cc-pupa .cc-img {
+            transform: scale(1.7)
+        }
+
+        .cc-cell.cc-pupa.on .cc-img {
+            transform: scale(1.75)
+        }
+
+        .cc-cell.cc-zadig .cc-img,
+        .cc-cell.cc-naj .cc-img,
+        .cc-cell.cc-filorga .cc-img {
+            transform: scale(1.2)
+        }
+
+        .cc-cell.cc-zadig.on .cc-img,
+        .cc-cell.cc-naj.on .cc-img,
+        .cc-cell.cc-filorga.on .cc-img {
+            transform: scale(1.35)
+        }
+
+        /* Vista cerrada: nombre en una pastilla debajo del producto */
+        .cc-meta {
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: calc(var(--floor) + 14px);
+            display: flex;
+            justify-content: center;
+            transition: opacity .3s
+        }
+
+        .cc-cell.on .cc-meta {
+            opacity: 0
+        }
+
+        .cc-label {
+            max-width: 100%;
+            padding: 6px 8px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, .82);
+            box-shadow: 0 6px 16px -8px rgba(30, 50, 80, .4);
+            font-weight: 600;
+            font-size: clamp(9px, 12cqi, 13px);
+            line-height: 1.2;
+            text-align: center;
+            text-wrap: balance;
+            color: var(--ink);
+            transition: background .3s
+        }
+
+        .cc-cell:hover .cc-label {
+            background: #fff
+        }
+
+        /* Vista abierta: marca + bajada arriba, botón abajo */
+        .cc-info {
+            position: absolute;
+            left: 28px;
+            top: 30px;
+            bottom: 28px;
+            width: 50%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: flex-start;
+            opacity: 0;
+            pointer-events: none
+        }
+
+        .cc-cell.on .cc-info {
+            animation: ccIn .6s .35s cubic-bezier(.2, .8, .2, 1) both
+        }
+
+        .cc-head {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 10px
+        }
+
+        .cc-head::before {
+            content: "";
+            width: 34px;
+            height: 4px;
+            border-radius: 4px;
+            margin-bottom: 4px;
+            background: var(--sun)
+        }
+
+        .cc-name {
+            font-weight: 800;
+            font-size: clamp(22px, 7cqi, 34px);
+            letter-spacing: -.02em;
+            line-height: 1.05
+        }
+
+        .cc-desc {
+            max-width: 22ch;
+            font-size: 15px;
+            line-height: 1.45;
+            color: var(--soft)
+        }
+
+        .cc-go {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            min-height: 46px;
+            padding: 0 22px;
+            border-radius: 999px;
+            background: var(--ink);
+            color: #fff;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            white-space: nowrap;
+            transition: background .2s
+        }
+
+        .cc-go svg {
+            transition: transform .25s
+        }
+
+        .cc-cell.on:hover .cc-go {
+            background: #34465B
+        }
+
+        .cc-cell.on:hover .cc-go svg {
+            transform: translateX(4px)
+        }
+
+        @keyframes ccIn {
+            from {
+                opacity: 0;
+                transform: translateY(14px)
+            }
+
+            to {
+                opacity: 1;
+                transform: none
+            }
+        }
+
+        @keyframes ccProg {
+            from {
+                width: 0
+            }
+
+            to {
+                width: 100%
+            }
+        }
+
+        /* Tablet */
+        @media (max-width:1100px) {
+            .cc-inner {
+                padding: var(--top) 24px var(--bottom)
+            }
+
+            .cc-info {
+                left: 22px
+            }
+
+            .cc-desc {
+                font-size: 13px
+            }
+
+            .cc-label {
+                padding: 5px 6px
+            }
+
+            .cc-go {
+                min-height: 40px;
+                padding: 0 16px;
+                font-size: 11px;
+                letter-spacing: 1.5px
+            }
+        }
+
+        /* Mobile: fondo vertical y carrusel horizontal con swipe, todas las cards abiertas */
+        @media (max-width:768px) {
+            #cc {
+                /* Fondo mobile 751x1001; si el contenido es más alto, crece y el fondo cubre */
+                aspect-ratio: 751 / 1001;
+                background-image: url("https://rougeb2car.vtexassets.com/assets/vtex.file-manager-graphql/images/58687a79-c059-4c45-b2cf-bb08456b6b7e___c70a03da8d018caef1f8863c6a379bf7.png")
+            }
+
+            #cc {
+                background-size: cover
+            }
+
+            .cc-inner {
+                height: auto;
+                align-items: stretch;
+                /* El título de la imagen termina cerca del 23% del ancho */
+                padding: 30vw 0 22px
+            }
+
+            .cc-shelf {
+                flex: none;
+                width: auto;
+                max-width: none;
+                margin: 0;
+                gap: 12px;
+                padding: 0 16px 4px;
+                overflow-x: auto;
+                scroll-snap-type: x mandatory;
+                scroll-padding-left: 16px;
+                scrollbar-width: none
+            }
+
+            .cc-shelf::-webkit-scrollbar {
+                display: none
+            }
+
+            .cc-cell,
+            .cc-cell.on {
+                flex: 0 0 74%;
+                height: 360px;
+                scroll-snap-align: start
+            }
+
+            .cc-card,
+            .cc-cell.on .cc-card {
+                opacity: 1;
+                transform: none;
+                background: radial-gradient(ellipse 90% 55% at 50% 42%, var(--tint) 0%, rgba(255, 255, 255, 0) 70%), var(--glass)
+            }
+
+            .cc-ring,
+            .cc-cell.on .cc-ring {
+                left: 50%;
+                top: 38%;
+                width: 78cqi;
+                opacity: 1;
+                transform: translate(-50%, -50%)
+            }
+
+            .cc-img,
+            .cc-cell:hover .cc-img,
+            .cc-cell.on .cc-img {
+                left: 14%;
+                top: 26px;
+                width: 72%;
+                height: 54%;
+                transform: scale(1);
+                transition: none
+            }
+
+            .cc-cell.cc-pupa .cc-img,
+            .cc-cell.cc-pupa.on .cc-img {
+                transform: scale(1.6)
+            }
+
+            .cc-cell.cc-zadig .cc-img,
+            .cc-cell.cc-zadig.on .cc-img,
+            .cc-cell.cc-naj .cc-img,
+            .cc-cell.cc-naj.on .cc-img,
+            .cc-cell.cc-filorga .cc-img,
+            .cc-cell.cc-filorga.on .cc-img {
+                transform: scale(1.15)
+            }
+
+            .cc-meta {
+                display: none
+            }
+
+            .cc-info,
+            .cc-cell.on .cc-info {
+                top: auto;
+                left: 18px;
+                right: 18px;
+                bottom: 18px;
+                width: auto;
+                justify-content: flex-end;
+                gap: 14px;
+                opacity: 1;
+                animation: none
+            }
+
+            .cc-head {
+                gap: 6px
+            }
+
+            .cc-head::before {
+                display: none
+            }
+
+            .cc-name {
+                font-size: 24px
+            }
+
+            .cc-desc {
+                font-size: 13px;
+                max-width: none
+            }
+
+            .cc-go {
+                min-height: 40px;
+                padding: 0 18px;
+                font-size: 11px
+            }
+
+            .cc-dots {
+                display: flex;
+                justify-content: center;
+                gap: 6px;
+                margin-top: 16px
+            }
+
+            .cc-dots span {
+                width: 10px;
+                height: 3px;
+                border-radius: 3px;
+                background: rgba(255, 255, 255, .7);
+                transition: width .3s, background .3s
+            }
+
+            .cc-dots span.on {
+                width: 26px;
+                background: var(--sun)
+            }
+        }
+
+        @media (prefers-reduced-motion:reduce) {
+
+            .cc-cell,
+            .cc-card,
+            .cc-ring,
+            .cc-img,
+            .cc-meta {
+                transition: none
+            }
+
+            .cc-cell.on .cc-info {
+                animation: none;
+                opacity: 1
+            }
+
+            .cc-prog {
+                animation: none
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <section id="cc" aria-label="Elegí tu marca">
+        <div class="cc-inner">
+            <div class="cc-w cc-shelf" id="cc-shelf" role="group" aria-label="Marcas"></div>
+            <div class="cc-dots" id="cc-dots" aria-hidden="true"></div>
+        </div>
+    </section>
+
+    <img id="cc-boot" src="x" alt="" style="display:none"
+        data-c="IWZ1bmN0aW9uKCl7CnZhciBJTUc9Imh0dHBzOi8vcm91Z2ViMmNhci52dGV4YXNzZXRzLmNvbS9hc3NldHMvdnRleC5maWxlLW1hbmFnZXItZ3JhcGhxbC9pbWFnZXMvIixVUkw9Imh0dHBzOi8vd3d3LnBlcmZ1bWVyaWFzcm91Z2UuY29tLyI7Ci8qIExhcyBmb3RvcyBvcmlnaW5hbGVzIHBlc2FuIDAsNS0yLDQgTUI6IGVsIENETiBkZSBWVEVYIGxhcyBkZXZ1ZWx2ZSBhY2hpY2FkYXMgKHkgZW4gd2VicCBzaSBlbCBuYXZlZ2Fkb3IgbG8gYWNlcHRhKSAqLwp2YXIgU0laRT0iP3dpZHRoPTYwMCZhc3BlY3Q9dHJ1ZSIsSU5URVJWQUw9MzAwMDsKLyoga2V5ID0gY2xhc2UgcGFyYSBhanVzdGVzIGRlIENTUzsgZGVzYyA9IGJhamFkYSBkZSBsYSBjYXJkIGFiaWVydGE7IHRpbnQgPSBsdXogZGV0csOhcyBkZWwgcHJvZHVjdG8gKi8KdmFyIERBVEE9Wwp7a2V5OiJkZyIsbmFtZToiRG9sY2UgJiBHYWJiYW5hIixkZXNjOiJFbCBsdWpvIHkgbGEgcGFzacOzbiBkZSBJdGFsaWEuIix1cmw6VVJMKyJwYWdlLWRvbGNlLWdhYmJhbmEiLHRpbnQ6InJnYmEoMjMwLDE5NSwxMzAsLjU1KSIsaW1nOiJjNjBjYzYzYi03ZmRiLTQxNzEtOWQ1MC04N2VjYjI4NTA2YmFfX19lMGZmMTgxYzFlZTRjOWVkODQ3N2I5OWRjOTY4MjkyOC5wbmcifSwKe2tleToidmVyc2FjZSIsbmFtZToiVmVyc2FjZSIsZGVzYzoiRnJhZ2FuY2lhcyBhdWRhY2VzIGRlIGluc3BpcmFjacOzbiBtw610aWNhLiIsdXJsOlVSTCsidmVyc2FjZSIsdGludDoicmdiYSgyMjUsMTIwLDYwLC41NSkiLGltZzoiMTBmYzhhOTgtOGIxNi00ODFlLWI1ZDItNDkxMWEzOTMzZTNiX19fZmRhODI1N2Q2NmE5MDhjYWI5MTc0ZGNiNzFiZDBlMjYucG5nIn0sCi8qIE11Z2xlciB2YSBhY8OhOiBmYWx0YSBzdSBpbWFnZW4geSBsaW5rICovCntrZXk6InphZGlnIixuYW1lOiJaYWRpZyAmIFZvbHRhaXJlIixkZXNjOiJFc3DDrXJpdHUgcm9jayBjb24gZWxlZ2FuY2lhIHBhcmlzaW5hLiIsdXJsOlVSTCsiemFkaWctdm9sdGFpcmUtcGFnZSIsdGludDoicmdiYSgyMzUsMTcwLDEzMCwuNTUpIixpbWc6ImI2ODcxMzZmLTc0MGEtNDQ3ZC1hYjMwLTA3ZTRiMDA1MTQ1NV9fX2RkNTRjNzcwYjc0OTY3OWZmNTlkOWJiOTljM2VmNWViLnBuZyJ9LAp7a2V5OiJoZXJtZXMiLG5hbWU6Ikhlcm3DqHMiLGRlc2M6IkZyYWdhbmNpYXMgY29uIGxhIGVsZWdhbmNpYSBkZSBsYSBtYWlzb24uIix1cmw6VVJMKyJoZXJtZXM/X3E9aGVybWVzJm1hcD1mdCIsdGludDoicmdiYSgyNTAsMTY1LDEwNSwuNTUpIixpbWc6ImNiOTFiZDQwLTBhOGYtNDViNy05OWU4LThiYjQ5NTE3YjI1NV9fX2IxODM5MmZlOTg1MmE2MGI2YTg4N2NjMjIyODZmYmUzLnBuZyJ9LAp7a2V5OiJ0b21teSIsbmFtZToiVG9tbXkgSGlsZmlnZXIiLGRlc2M6IkNsw6FzaWNvcyBhbWVyaWNhbm9zLCBzaWVtcHJlIGZyZXNjb3MuIix1cmw6VVJMKyJ0b21teS1oaWxmaWdlciIsdGludDoicmdiYSgyMzAsOTAsOTAsLjUpIixpbWc6IjFkMjgzYmQ4LTFiMDYtNGNhYS1iMWI3LWQ2ZWQ2NjZmNGZiY19fX2FhNjM0ZmUzNzMwODgwNmEyOWY3MDVlZjBjY2M0ZjE2LnBuZyJ9LAp7a2V5OiJpc3NleSIsbmFtZToiSXNzZXkgTWl5YWtlIixkZXNjOiJGcmFnYW5jaWFzIHB1cmFzLCBpbnNwaXJhZGFzIGVuIGVsIGFndWEuIix1cmw6VVJMKyJpc3NleS1taXlha2UtcGFnZSIsdGludDoicmdiYSgyNDUsMTc1LDE5NSwuNTUpIixpbWc6IjgyYTUxN2M3LWY1ZDYtNGUzNS1iM2IyLWNiNTVmMDQ5ZDcyNl9fXzcwNTYyZWMwN2NhMTI0M2JkM2UyYjdjODU0ZDZmNGJiLnBuZyJ9LAp7a2V5OiJhenphcm8iLG5hbWU6IkF6emFybyIsZGVzYzoiRnJhZ2FuY2lhcyBtYXNjdWxpbmFzIGNvbiBjYXLDoWN0ZXIuIix1cmw6VVJMKyJhenphcm8iLHRpbnQ6InJnYmEoMjM1LDE4NSw3MCwuNTUpIixpbWc6IjkwZTk5MDViLTIzOWYtNGNkMS05MzY3LWZmMzQ4OTBjYWFmMl9fX2EwMDkwM2I2OGI3ZGU2YTcyNjE1YTM3NjliYmMyNDM5LnBuZyJ9LAp7a2V5OiJkcnVuayIsbmFtZToiRHJ1bmsgRWxlcGhhbnQiLGRlc2M6IlNraW5jYXJlIGNvbiBhY3Rpdm9zIHF1ZSBzZSBub3Rhbi4iLHVybDpVUkwrImRydW5rLWVsZXBoYW50P29yZGVyPU9yZGVyQnlSZWxlYXNlRGF0ZURFU0MiLHRpbnQ6InJnYmEoMjQ1LDIxMCw5MCwuNTUpIixpbWc6IjE0N2VjMGI0LWY1MzctNDkyYi05NjM5LWVhOTgxZDJhOWRiZV9fX2EzYzk4Y2ZjYmM3Y2Y5YmVjNDdlYzZjNjBiYmFkMzZiLnBuZyJ9LAp7a2V5OiJwdXBhIixuYW1lOiJQdXBhIixkZXNjOiJNYXF1aWxsYWplIGRlIE1pbMOhbiBjb24gZXN0aWxvIHByb3Bpby4iLHVybDpVUkwrInB1cGEiLHRpbnQ6InJnYmEoMjQwLDE1MCwxNzAsLjU1KSIsaW1nOiJhNjE5ZDczNi02Y2ExLTRlOTUtODQzNy0yMTUxOTNkNzI0NWVfX181NjY1ZGQ1ZWQwZDc0NThiZjUwODE5NWQwNjE2NzNjOS5wbmcifSwKe2tleToiZmlsb3JnYSIsbmFtZToiRmlsb3JnYSIsZGVzYzoiVHJhdGFtaWVudG9zIGFudGllZGFkIGRlIGxhYm9yYXRvcmlvIGZyYW5jw6lzLiIsdXJsOlVSTCsiZmlsb3JnYSIsdGludDoicmdiYSgxNzAsMTk1LDIyNSwuNikiLGltZzoiNTIzYzMzMWUtYzNhYy00ZmMzLTgwZWEtZDMyNTFkOTc4YzMwX19fNGUxNTliMzU1NjliYzQzMWViMjJkY2M4YTM5NjVlNDMucG5nIn0sCntrZXk6Im5haiIsbmFtZToiTmFqIE9sZWFyaSIsZGVzYzoiQ29sb3IgaXRhbGlhbm8gcGFyYSB0b2RvcyBsb3MgZMOtYXMuIix1cmw6VVJMKyJuYWotb2xlYXJpIix0aW50OiJyZ2JhKDIxNSwxNjAsMTkwLC41NSkiLGltZzoiZmY4MDExZjQtMGVlNy00MjY1LTgyY2EtMzM4Yzg2ODhjM2EzX19fNDcwNGRiNTNhNDMwZjY3NDg0YWQzNTZkNjdjMzI1NDYucG5nIn0KXTsKZnVuY3Rpb24gJChpZCl7cmV0dXJuIGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKGlkKX0KdmFyIHNoZWxmPSQoImNjLXNoZWxmIiksZG90c0VsPSQoImNjLWRvdHMiKTsKdmFyIE49REFUQS5sZW5ndGgsYWN0aXZlPTAsaG92ZXI9ZmFsc2UsdGltZXI9bnVsbCxjZWxscz1bXSxkb3RzPVtdLHRhcmdldD0tMSxzY3JvbGxSYWY9bnVsbCx0b3VjaFQ9bnVsbDsKdmFyIHJlZHVjZT1mYWxzZTt0cnl7cmVkdWNlPXdpbmRvdy5tYXRjaE1lZGlhKCIocHJlZmVycy1yZWR1Y2VkLW1vdGlvbjogcmVkdWNlKSIpLm1hdGNoZXN9Y2F0Y2goZSl7fQpmdW5jdGlvbiBnbyh1KXt0cnl7d2luZG93LnRvcC5sb2NhdGlvbi5ocmVmPXV9Y2F0Y2goZSl7d2luZG93LmxvY2F0aW9uLmhyZWY9dX19CmZ1bmN0aW9uIGVzYyhzKXtyZXR1cm4gU3RyaW5nKHMpLnJlcGxhY2UoLyYvZywiJmFtcDsiKS5yZXBsYWNlKC88L2csIiZsdDsiKX0KZnVuY3Rpb24gbW9iKCl7cmV0dXJuIHdpbmRvdy5tYXRjaE1lZGlhKCIobWF4LXdpZHRoOjc2OHB4KSIpLm1hdGNoZXN9Ci8qIENlbGRhczogcHJvZHVjdG8gZW4gZWwgZXN0YW50ZTsgbGEgYWN0aXZhIHNlIGRlc3BsaWVnYSBjb21vIGNhcmQgKi8KREFUQS5mb3JFYWNoKGZ1bmN0aW9uKGQsaSl7CnZhciBiPWRvY3VtZW50LmNyZWF0ZUVsZW1lbnQoImJ1dHRvbiIpO2IudHlwZT0iYnV0dG9uIjtiLmNsYXNzTmFtZT0iY2MtY2VsbCBjYy0iK2Qua2V5O2Iuc3R5bGUuc2V0UHJvcGVydHkoIi0tdGludCIsZC50aW50KTsKYi5zZXRBdHRyaWJ1dGUoImFyaWEtbGFiZWwiLGQubmFtZSsiOiB2ZXIgbGEgbWFyY2EiKTsKYi5pbm5lckhUTUw9JzxzcGFuIGNsYXNzPSJjYy1jYXJkIiBhcmlhLWhpZGRlbj0idHJ1ZSI+PHNwYW4gY2xhc3M9ImNjLXJpbmciPjwvc3Bhbj48c3BhbiBjbGFzcz0iY2MtYmFyIj48L3NwYW4+PC9zcGFuPicrCic8aW1nIGNsYXNzPSJjYy1pbWciIHNyYz0iJytJTUcrZC5pbWcrU0laRSsnIiBhbHQ9IiIgbG9hZGluZz0ibGF6eSI+JysKJzxzcGFuIGNsYXNzPSJjYy1tZXRhIiBhcmlhLWhpZGRlbj0idHJ1ZSI+PHNwYW4gY2xhc3M9ImNjLWxhYmVsIj4nK2VzYyhkLm5hbWUpKyc8L3NwYW4+PC9zcGFuPicrCic8c3BhbiBjbGFzcz0iY2MtaW5mbyIgYXJpYS1oaWRkZW49InRydWUiPjxzcGFuIGNsYXNzPSJjYy1oZWFkIj48c3BhbiBjbGFzcz0iY2MtbmFtZSI+Jytlc2MoZC5uYW1lKSsnPC9zcGFuPjxzcGFuIGNsYXNzPSJjYy1kZXNjIj4nK2VzYyhkLmRlc2MpKyc8L3NwYW4+PC9zcGFuPicrCic8c3BhbiBjbGFzcz0iY2MtZ28iPlZFUiBNQVJDQSA8c3ZnIHdpZHRoPSIxNiIgaGVpZ2h0PSIxNiIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBhcmlhLWhpZGRlbj0idHJ1ZSI+PHBhdGggZD0iTTUgMTJoMTRNMTMgNmw2IDYtNiA2Ii8+PC9zdmc+PC9zcGFuPjwvc3Bhbj4nOwpiLmFkZEV2ZW50TGlzdGVuZXIoIm1vdXNlZW50ZXIiLGZ1bmN0aW9uKCl7aWYod2luZG93Lm1hdGNoTWVkaWEoIihob3Zlcjpob3ZlcikiKS5tYXRjaGVzKXNldChpKX0pOwpiLmFkZEV2ZW50TGlzdGVuZXIoImZvY3VzIixmdW5jdGlvbigpe3NldChpKX0pOwpiLmFkZEV2ZW50TGlzdGVuZXIoImNsaWNrIixmdW5jdGlvbigpe2lmKGk9PT1hY3RpdmV8fG1vYigpKWdvKGQudXJsKTtlbHNlIHNldChpKX0pOwpzaGVsZi5hcHBlbmRDaGlsZChiKTtjZWxscy5wdXNoKGIpOwppZihkb3RzRWwpe3ZhciBzPWRvY3VtZW50LmNyZWF0ZUVsZW1lbnQoInNwYW4iKTtkb3RzRWwuYXBwZW5kQ2hpbGQocyk7ZG90cy5wdXNoKHMpfX0pOwpzaGVsZi5hZGRFdmVudExpc3RlbmVyKCJtb3VzZWVudGVyIixmdW5jdGlvbigpe2hvdmVyPXRydWU7YmFyKCk7c2NoZWR1bGUoKX0pOwpzaGVsZi5hZGRFdmVudExpc3RlbmVyKCJtb3VzZWxlYXZlIixmdW5jdGlvbigpe2hvdmVyPWZhbHNlO2JhcigpO3NjaGVkdWxlKCl9KTsKLyogTW9iaWxlOiBjYXJydXNlbCBjb24gc3dpcGUgKi8KZnVuY3Rpb24gc3RlcCgpe3JldHVybiBjZWxscy5sZW5ndGg+MT9jZWxsc1sxXS5vZmZzZXRMZWZ0LWNlbGxzWzBdLm9mZnNldExlZnQ6MX0Kc2hlbGYuYWRkRXZlbnRMaXN0ZW5lcigic2Nyb2xsIixmdW5jdGlvbigpe2lmKCFtb2IoKXx8c2Nyb2xsUmFmKXJldHVybjtpZih0YXJnZXQ+PTApe2lmKE1hdGguYWJzKHNoZWxmLnNjcm9sbExlZnQtdGFyZ2V0KTwzKXRhcmdldD0tMTtyZXR1cm59CnNjcm9sbFJhZj1yZXF1ZXN0QW5pbWF0aW9uRnJhbWUoZnVuY3Rpb24oKXtzY3JvbGxSYWY9bnVsbDt2YXIgaz1NYXRoLm1heCgwLE1hdGgubWluKE4tMSxNYXRoLnJvdW5kKHNoZWxmLnNjcm9sbExlZnQvc3RlcCgpKSkpO2lmKGshPT1hY3RpdmUpc2V0KGssZmFsc2UsdHJ1ZSl9KX0se3Bhc3NpdmU6dHJ1ZX0pOwpzaGVsZi5hZGRFdmVudExpc3RlbmVyKCJ3aGVlbCIsZnVuY3Rpb24oKXt0YXJnZXQ9LTF9LHtwYXNzaXZlOnRydWV9KTsKc2hlbGYuYWRkRXZlbnRMaXN0ZW5lcigidG91Y2hzdGFydCIsZnVuY3Rpb24oKXt0YXJnZXQ9LTE7Y2xlYXJUaW1lb3V0KHRvdWNoVCk7aG92ZXI9dHJ1ZTtiYXIoKTtzY2hlZHVsZSgpfSx7cGFzc2l2ZTp0cnVlfSk7CnNoZWxmLmFkZEV2ZW50TGlzdGVuZXIoInRvdWNoZW5kIixmdW5jdGlvbigpe2NsZWFyVGltZW91dCh0b3VjaFQpO3RvdWNoVD1zZXRUaW1lb3V0KGZ1bmN0aW9uKCl7aG92ZXI9ZmFsc2U7YmFyKCk7c2NoZWR1bGUoKX0sMjUwMCl9LHtwYXNzaXZlOnRydWV9KTsKZnVuY3Rpb24gYXV0bygpe3JldHVybiFyZWR1Y2UmJiFob3Zlcn0KZnVuY3Rpb24gYmFyKCl7Y2VsbHMuZm9yRWFjaChmdW5jdGlvbihjLGkpe2MucXVlcnlTZWxlY3RvcigiLmNjLWJhciIpLmlubmVySFRNTD0oaT09PWFjdGl2ZSYmYXV0bygpKT8nPHNwYW4gY2xhc3M9ImNjLXByb2ciIHN0eWxlPSJhbmltYXRpb24tZHVyYXRpb246JytJTlRFUlZBTCsnbXMiPjwvc3Bhbj4nOiIifSl9CmZ1bmN0aW9uIHNjaGVkdWxlKCl7Y2xlYXJUaW1lb3V0KHRpbWVyKTtpZihhdXRvKCkpdGltZXI9c2V0VGltZW91dChmdW5jdGlvbigpe3NldChhY3RpdmUrMSx0cnVlKX0sSU5URVJWQUwpfQpmdW5jdGlvbiBzZXQoaSxmcm9tQXV0byxub1Njcm9sbCl7dmFyIG49KGkrTiklTjtpZihuPT09YWN0aXZlJiYhZnJvbUF1dG8mJmNlbGxzW25dLmNsYXNzTGlzdC5jb250YWlucygib24iKSlyZXR1cm47YWN0aXZlPW47CmNlbGxzLmZvckVhY2goZnVuY3Rpb24oYyxrKXtjLmNsYXNzTGlzdC50b2dnbGUoIm9uIixrPT09YWN0aXZlKTtjLnNldEF0dHJpYnV0ZSgiYXJpYS1leHBhbmRlZCIsaz09PWFjdGl2ZT8idHJ1ZSI6ImZhbHNlIil9KTsKZG90cy5mb3JFYWNoKGZ1bmN0aW9uKHMsayl7cy5jbGFzc0xpc3QudG9nZ2xlKCJvbiIsaz09PWFjdGl2ZSl9KTsKaWYobW9iKCkmJiFub1Njcm9sbCl7dmFyIEw9Y2VsbHNbYWN0aXZlXS5vZmZzZXRMZWZ0LWNlbGxzWzBdLm9mZnNldExlZnQ7dGFyZ2V0PU1hdGguYWJzKHNoZWxmLnNjcm9sbExlZnQtTCk8Mz8tMTpMO3NoZWxmLnNjcm9sbFRvKHtsZWZ0OkwsYmVoYXZpb3I6cmVkdWNlPyJhdXRvIjoic21vb3RoIn0pfQpiYXIoKTtzY2hlZHVsZSgpfQpzZXQoMCx0cnVlKTsKfSgpOw=="
+        onerror="if(!window.ccRun){window.ccRun=1;try{new Function(decodeURIComponent(escape(atob(this.getAttribute('data-c')))))()}catch(e){var d=document.createElement('div');d.textContent='Error vitrina: '+e.message;d.style.cssText='color:#f00;background:#fff;padding:8px;font:14px monospace';document.body.appendChild(d)}}">
+    <svg width="0" height="0" style="position:absolute"
+        onload="var i=document.getElementById('cc-boot');if(i)if(i.onerror)i.onerror.call(i)"></svg>
+</body>

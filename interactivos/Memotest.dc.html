@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Memotest Rouge</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FDEFEC}
+a{color:#8C1016}a:hover{color:#E0141E}
+.x{font-family:'Archivo',sans-serif;font-stretch:125%;font-weight:900;text-transform:uppercase}
+.eb{font-family:'Archivo',sans-serif;font-stretch:125%;font-weight:700;font-size:11px;letter-spacing:.3em;text-transform:uppercase}
+.hero{position:relative;overflow:hidden;color:#fff;background:repeating-linear-gradient(90deg,rgba(0,0,0,.07) 0 1px,transparent 1px 13px),radial-gradient(circle at 22% 18%,rgba(255,90,96,.85),rgba(255,90,96,0) 55%),linear-gradient(160deg,#D4121B,#A50C13)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 28px;border:none;border-radius:999px;background:#8C1016;color:#fff;font-family:'Archivo',sans-serif;font-stretch:125%;font-weight:800;font-size:14px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;cursor:pointer;box-shadow:0 8px 20px rgba(140,16,22,.25)}
+.btn:hover{background:#A3141B;color:#fff}
+.ghost{background:none;border:none;color:#5E5452;font:500 14px 'Archivo',sans-serif;min-height:44px;cursor:pointer}
+.tk{background:#fff;border-radius:20px;padding:20px 22px;box-shadow:0 10px 30px rgba(176,13,21,.12);border:1px solid #F6D3D0}
+.cp{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid #141010;background:#fff;color:#141010;font-family:'Archivo',sans-serif;font-stretch:125%;font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.tape{background:#141414;color:#fff;overflow:hidden;white-space:nowrap}
+.tape-in{display:inline-flex;gap:26px;padding:12px 0;animation:tape 22s linear infinite;font-family:'Archivo',sans-serif;font-stretch:125%;font-weight:700;font-size:12px;letter-spacing:.22em}
+.tape-in i{color:#E0141E;font-style:normal}
+@keyframes tape{to{transform:translateX(-50%)}}
+.fade{animation:fade .45s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.mc{position:relative;height:96px;border-radius:14px;border:none;padding:0;overflow:hidden;cursor:pointer;background:repeating-linear-gradient(90deg,rgba(0,0,0,.08) 0 1px,transparent 1px 9px),linear-gradient(160deg,#D4121B,#A50C13);color:#141010;transition:transform .2s;box-shadow:0 4px 12px rgba(176,13,21,.15)}
+.mc:active{transform:scale(.95)}
+.mc .back,.mc .face{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;transition:opacity .2s}
+.mc .back{font-family:'Archivo',sans-serif;font-stretch:125%;font-weight:900;font-size:26px;color:#fff}
+.mc .face{opacity:0;background:#fff;font:700 12px 'Archivo',sans-serif;font-stretch:115%;text-transform:uppercase;letter-spacing:.04em;padding:6px;text-align:center;border-radius:14px;border:1.5px solid #F0CFCB}
+.mc-up .back{opacity:0}.mc-up .face{opacity:1}
+.mc-done .face{border-color:#D0101A;color:#D0101A}
+.lad{flex:1;padding:8px 6px;border-radius:10px;border:1px solid #F0CFCB;background:#fff;text-align:center;font:500 11px 'Archivo',sans-serif;color:#5E5452;line-height:1.35;transition:all .25s}
+.lad-on{border-color:#D0101A;background:#D0101A;color:#fff}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #FDEFEC; color: #141010; font-family: 'Archivo', sans-serif; display: flex; flex-direction: column; overflow: hidden">
+<div class="hero" style="padding: 22px 24px 26px">
+<div style="display: flex; align-items: center; gap: 12px"><span class="eb" style="letter-spacing: 0.45em">Rouge</span><span style="width: 1px; height: 12px; background: rgba(255,255,255,0.5)"></span><span class="eb">● Black Friday 27.11</span></div>
+<h1 class="x" style="margin: 18px 0 0; font-size: 38px; line-height: 0.95">Memotest<br>Rouge</h1>
+<p style="margin: 10px 0 0; font-size: 14px; line-height: 1.4">Encontrá los 6 pares. Menos jugadas, mejor cupón.</p>
+</div>
+
+<div style="flex: 1; display: flex; flex-direction: column; gap: 14px; padding: 20px 24px 16px">
+<sc-if value="{{playing}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; flex-direction: column; gap: 14px; flex: 1">
+<div style="display: flex; gap: 6px">
+<sc-for list="{{tiers}}" as="t" hint-placeholder-count="3"><div class="{{t.cls}}"><strong style="display: block; font-size: 12px">{{t.need}}</strong>{{t.label}}</div></sc-for>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: baseline">
+<span style="font-size: 13px; color: #5E5452">Jugadas <strong class="x" style="font-size: 26px; color: #141010">{{moves}}</strong></span>
+<span class="eb" style="color: #5E5452; letter-spacing: 0.14em">Pares {{pairs}} / 6</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{cards}}" as="c" hint-placeholder-count="12">
+<button class="{{c.cls}}" onClick="{{c.flip}}" aria-label="{{c.aria}}"><span class="back" aria-hidden="true">R</span><span class="face">{{c.label}}</span></button>
+</sc-for>
+</div>
+<div style="flex: 1"></div>
+<button class="ghost" onClick="{{reset}}">Mezclar de nuevo</button>
+</div>
+</sc-if>
+
+<sc-if value="{{won}}" hint-placeholder-val="{{false}}">
+<div class="fade" style="display: flex; flex-direction: column; gap: 14px; flex: 1">
+<p class="x" style="margin: 0; font-size: 20px; line-height: 1.1">¡Lo lograste en {{moves}} jugadas! Tu premio:</p>
+<div class="tk">
+<p class="eb" style="margin: 0; color: #D0101A">{{p.kind}}</p>
+<h2 class="x" style="margin: 8px 0 0; font-size: 36px; line-height: 0.98">{{p.title}}</h2>
+<p style="margin: 8px 0 0; font-size: 13px; line-height: 1.4; color: #5E5452">{{p.cond}}</p>
+<div style="border-top: 2px dashed #F2B8B4; margin: 16px -22px 14px"></div>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px">
+<span class="x" style="font-size: 22px; letter-spacing: 0.06em">{{p.code}}</span>
+<button class="cp" onClick="{{copy}}">{{copyLabel}}</button>
+</div>
+</div>
+<div style="flex: 1"></div>
+<a class="btn" href="https://www.perfumeriasrouge.com">Usar mi cupón →</a>
+<button class="ghost" onClick="{{reset}}">Jugar de nuevo</button>
+</div>
+</sc-if>
+</div>
+
+<div class="tape" aria-hidden="true"><div class="tape-in"><span>Black Friday</span><i>×</i><span>27.11</span><i>×</i><span>Jugá y ganá</span><i>×</i><span>Rouge</span><i>×</i><span>Black Friday</span><i>×</i><span>27.11</span><i>×</i><span>Jugá y ganá</span><i>×</i><span>Rouge</span><i>×</i><span>Black Friday</span><i>×</i><span>27.11</span><i>×</i><span>Jugá y ganá</span><i>×</i><span>Rouge</span><i>×</i><span>Black Friday</span><i>×</i><span>27.11</span><i>×</i><span>Jugá y ganá</span><i>×</i><span>Rouge</span><i>×</i></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"storeOff":{"editor":"int","default":10,"min":0,"max":70,"unit":"%","section":"Premios"},"brandOff":{"editor":"int","default":20,"min":0,"max":70,"unit":"%","section":"Premios"},"brandName":{"editor":"text","default":"[MARCA]","section":"Premios"},"giftName":{"editor":"text","default":"Regalo [PRODUCTO]","section":"Premios"},"minPurchase":{"editor":"text","default":"$[MONTO]","section":"Premios"},"best":{"editor":"int","default":9,"min":6,"max":30,"section":"Jugadas"},"good":{"editor":"int","default":13,"min":6,"max":40,"section":"Jugadas"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = this.fresh();
+  }
+  componentWillUnmount() { clearTimeout(this.t); }
+  fresh() {
+    const d = [0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5];
+    for (let i = d.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const x = d[i]; d[i] = d[j]; d[j] = x; }
+    return { deck: d, up: [], done: [], moves: 0, busy: false, won: false, copied: false };
+  }
+  flip(i) {
+    const s = this.state;
+    if (s.busy || s.won || s.up.indexOf(i) >= 0 || s.done.indexOf(i) >= 0) return;
+    const up = s.up.concat(i);
+    if (up.length < 2) { this.setState({ up: up }); return; }
+    const moves = s.moves + 1;
+    if (s.deck[up[0]] === s.deck[up[1]]) {
+      const done = s.done.concat(up);
+      this.setState({ up: [], done: done, moves: moves });
+      if (done.length === 12) this.t = setTimeout(() => this.setState({ won: true }), 700);
+    } else {
+      this.setState({ up: up, moves: moves, busy: true });
+      this.t = setTimeout(() => this.setState({ up: [], busy: false }), 800);
+    }
+  }
+  prize(t) {
+    const p = this.props;
+    const min = p.minPurchase ?? '$[MONTO]';
+    if (t === 3) return { kind: 'Regalo con tu compra', title: p.giftName ?? 'Regalo [PRODUCTO]', cond: 'Con compras desde ' + min + '. Válido el 27.11.', code: 'REGALO27' };
+    if (t === 2) return { kind: 'En ' + (p.brandName ?? '[MARCA]'), title: (p.brandOff ?? 20) + '% OFF', cond: 'En toda la marca. Válido el 27.11.', code: 'MARCA27' };
+    return { kind: 'En toda la tienda', title: (p.storeOff ?? 10) + '% OFF', cond: 'Compras desde ' + min + '. Válido el 27.11.', code: 'ROUGE27' };
+  }
+  renderVals() {
+    const s = this.state;
+    const labels = ['Fragancia', 'Labial', 'Sérum', 'Máscara', 'Crema', 'Bomba'];
+    const b = this.props.best ?? 9, g = this.props.good ?? 13;
+    const tier = s.moves <= b ? 3 : s.moves <= g ? 2 : 1;
+    const p = this.prize(tier);
+    return {
+      cards: s.deck.map((v, i) => {
+        const isDone = s.done.indexOf(i) >= 0;
+        const isUp = isDone || s.up.indexOf(i) >= 0;
+        return { label: labels[v], aria: isUp ? labels[v] : 'Carta ' + (i + 1), cls: 'mc' + (isUp ? ' mc-up' : '') + (isDone ? ' mc-done' : ''), flip: () => this.flip(i) };
+      }),
+      tiers: [
+        { need: 'Hasta ' + b, label: 'Regalo con compra', cls: s.moves > 0 && tier === 3 ? 'lad lad-on' : 'lad' },
+        { need: 'Hasta ' + g, label: (this.props.brandOff ?? 20) + '% en ' + (this.props.brandName ?? '[MARCA]'), cls: tier === 2 ? 'lad lad-on' : 'lad' },
+        { need: 'Más de ' + g, label: (this.props.storeOff ?? 10) + '% en la tienda', cls: tier === 1 ? 'lad lad-on' : 'lad' }
+      ],
+      moves: s.moves,
+      pairs: s.done.length / 2,
+      playing: !s.won,
+      won: s.won,
+      p: p,
+      copyLabel: s.copied ? '¡Copiado!' : 'Copiar',
+      copy: () => { try { navigator.clipboard.writeText(p.code); } catch (e) {} this.setState({ copied: true }); },
+      reset: () => { clearTimeout(this.t); this.setState(this.fresh()); }
+    };
+  }
+}
+</script>
+</body>
+</html>

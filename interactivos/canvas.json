@@ -1,0 +1,271 @@
+{
+  "artboards": [
+    {
+      "file": "Main.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "01 · Desactivá la bomba",
+      "page": "mobile",
+      "is_interactive": true,
+      "radius": 28
+    },
+    {
+      "file": "Palabra.dc.html",
+      "x": 470,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "02 · Ordená la palabra",
+      "page": "mobile",
+      "is_interactive": true,
+      "radius": 28
+    },
+    {
+      "file": "Tateti.dc.html",
+      "x": 940,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "03 · Tatetí vs. la Bomba",
+      "page": "mobile",
+      "is_interactive": true,
+      "radius": 28
+    },
+    {
+      "file": "Medida.dc.html",
+      "x": 1410,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "04 · Bomba a medida",
+      "page": "mobile",
+      "is_interactive": true,
+      "radius": 28
+    },
+    {
+      "file": "Memotest.dc.html",
+      "x": 0,
+      "y": 1360,
+      "w": 390,
+      "h": 844,
+      "title": "05 · Memotest Rouge",
+      "page": "mobile",
+      "is_interactive": true,
+      "radius": 28
+    },
+    {
+      "file": "Lacre.dc.html",
+      "x": 470,
+      "y": 1360,
+      "w": 390,
+      "h": 844,
+      "title": "06 · Elegí tu sobre",
+      "page": "mobile",
+      "is_interactive": true,
+      "radius": 28
+    },
+    {
+      "file": "Trivia.dc.html",
+      "x": 940,
+      "y": 1360,
+      "w": 390,
+      "h": 844,
+      "title": "07 · Trivia olfativa",
+      "page": "mobile",
+      "is_interactive": true,
+      "radius": 28
+    },
+    {
+      "file": "Match.dc.html",
+      "x": 1410,
+      "y": 1360,
+      "w": 390,
+      "h": 844,
+      "title": "08 · Match Rouge",
+      "page": "mobile",
+      "is_interactive": true,
+      "radius": 28
+    },
+    {
+      "file": "DkBomba.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "01 · Desactivá la bomba — desktop",
+      "expand": "fill",
+      "page": "desktop",
+      "is_interactive": true
+    },
+    {
+      "file": "DkPalabra.dc.html",
+      "x": 1520,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "02 · Ordená la palabra — desktop",
+      "expand": "fill",
+      "page": "desktop",
+      "is_interactive": true
+    },
+    {
+      "file": "DkTateti.dc.html",
+      "x": 0,
+      "y": 1020,
+      "w": 1440,
+      "h": 900,
+      "title": "03 · Tatetí vs. la Bomba — desktop",
+      "expand": "fill",
+      "page": "desktop",
+      "is_interactive": true
+    },
+    {
+      "file": "DkMedida.dc.html",
+      "x": 1520,
+      "y": 1020,
+      "w": 1440,
+      "h": 900,
+      "title": "04 · Bomba a medida — desktop",
+      "expand": "fill",
+      "page": "desktop",
+      "is_interactive": true
+    },
+    {
+      "file": "DkMemotest.dc.html",
+      "x": 0,
+      "y": 2200,
+      "w": 1440,
+      "h": 900,
+      "title": "05 · Memotest Rouge — desktop",
+      "expand": "fill",
+      "page": "desktop",
+      "is_interactive": true
+    },
+    {
+      "file": "DkLacre.dc.html",
+      "x": 1520,
+      "y": 2200,
+      "w": 1440,
+      "h": 900,
+      "title": "06 · Elegí tu sobre — desktop",
+      "expand": "fill",
+      "page": "desktop",
+      "is_interactive": true
+    },
+    {
+      "file": "DkTrivia.dc.html",
+      "x": 0,
+      "y": 3220,
+      "w": 1440,
+      "h": 900,
+      "title": "07 · Trivia olfativa — desktop",
+      "expand": "fill",
+      "page": "desktop",
+      "is_interactive": true
+    },
+    {
+      "file": "DkMatch.dc.html",
+      "x": 1520,
+      "y": 3220,
+      "w": 1440,
+      "h": 900,
+      "title": "08 · Match Rouge — desktop",
+      "expand": "fill",
+      "page": "desktop",
+      "is_interactive": true
+    }
+  ],
+  "annotations": [
+    {
+      "id": "t",
+      "x": 0,
+      "y": -260,
+      "w": 240,
+      "maxW": 1800,
+      "text": "Black Friday Rouge · nuevas propuestas rápidas",
+      "kind": "title1",
+      "page": "mobile"
+    },
+    {
+      "id": "n1",
+      "x": 0,
+      "y": 924,
+      "w": 390,
+      "text": "Cortás uno de 3 cables antes de que la mecha llegue a 0. Cada cable esconde un beneficio; si explota, igual gana el de la tienda. 10 segundos.",
+      "fill": "gray",
+      "page": "mobile"
+    },
+    {
+      "id": "n2",
+      "x": 470,
+      "y": 924,
+      "w": 390,
+      "text": "Letras mezcladas: tocalas en orden para armar la palabra. Más rápido = mejor cupón. Error suma 1 segundo.",
+      "fill": "gray",
+      "page": "mobile"
+    },
+    {
+      "id": "n3",
+      "x": 940,
+      "y": 924,
+      "w": 390,
+      "text": "Tatetí contra la Bomba. Ganás = regalo con compra, empate = % en marca, perdés = % en la tienda. Se rejuega y vale el mejor.",
+      "fill": "gray",
+      "page": "mobile"
+    },
+    {
+      "id": "n4",
+      "x": 1410,
+      "y": 924,
+      "w": 390,
+      "text": "2 toques: para quién y qué buscás → el cupón que más te sirve (marca elegida, regalo con mínimo o % tienda). Data de intención de compra.",
+      "fill": "gray",
+      "page": "mobile"
+    },
+    {
+      "id": "t2",
+      "x": 0,
+      "y": 1100,
+      "w": 240,
+      "maxW": 1800,
+      "text": "Se quedan — con el nuevo KV",
+      "kind": "title1",
+      "page": "mobile"
+    },
+    {
+      "id": "td",
+      "x": 0,
+      "y": -260,
+      "w": 240,
+      "maxW": 2960,
+      "text": "Desktop · nuevas propuestas",
+      "kind": "title1",
+      "page": "desktop"
+    },
+    {
+      "id": "td2",
+      "x": 0,
+      "y": 1960,
+      "w": 240,
+      "maxW": 2960,
+      "text": "Desktop · se quedan",
+      "kind": "title1",
+      "page": "desktop"
+    }
+  ],
+  "launch": {
+    "view": "canvas"
+  },
+  "pages": [
+    {
+      "id": "mobile",
+      "name": "Mobile"
+    },
+    {
+      "id": "desktop",
+      "name": "Desktop"
+    }
+  ]
+}

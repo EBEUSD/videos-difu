@@ -1,0 +1,708 @@
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Variante clara del KV Bomba: una sola pieza sobre fondo blanco para convivir con el carrusel de productos -->
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+    <style>
+        @font-face {
+            font-family: 'HW Pano';
+            src: url('https://cdn.jsdelivr.net/gh/EBEUSD/videos-difu@main/servicios-difu/fonts/HW-Pano-Regular.woff2') format('woff2'),
+                url('https://raw.githubusercontent.com/EBEUSD/videos-difu/main/servicios-difu/fonts/HW%20Pano%20Regular.ttf') format('truetype');
+            font-weight: 400;
+            font-display: swap
+        }
+
+        html,
+        body {
+            margin: 0 !important;
+            padding: 0 !important;
+            background: #fff
+        }
+
+        #bk,
+        #bk * {
+            box-sizing: border-box
+        }
+
+        #bk {
+            --accent: #E30613;
+            --deep: #A80410;
+            --ink: #141414;
+            --soft: #7A6F69;
+            --paper: #FFF4F1;
+            display: block;
+            width: 100%;
+            height: 280px;
+            padding: 16px 24px;
+            background: #fff;
+            color: var(--ink);
+            font-family: 'Archivo', Arial, sans-serif;
+            text-decoration: none;
+            cursor: pointer
+        }
+
+        /* Una sola pieza: tarjeta con bloque rojo, contador y cinta abajo */
+        .bk-card {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            max-width: 1280px;
+            margin: 0 auto;
+            border-radius: 18px;
+            overflow: hidden;
+            background: var(--paper);
+            box-shadow: 0 0 0 1px rgba(227, 6, 19, .10), 0 18px 40px -24px rgba(168, 4, 16, .35);
+            transition: transform .25s ease, box-shadow .25s ease
+        }
+
+        #bk:hover .bk-card {
+            transform: translateY(-2px);
+            box-shadow: 0 0 0 1px rgba(227, 6, 19, .16), 0 24px 48px -24px rgba(168, 4, 16, .45)
+        }
+
+        .bk-main {
+            position: relative;
+            flex: 1;
+            display: flex;
+            align-items: stretch;
+            min-height: 0
+        }
+
+        /* Bloque rojo con el ADN del KV: estrías y brillo */
+        .bk-hero {
+            position: relative;
+            flex: 0 0 auto;
+            width: 47%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 12px;
+            padding: 0 90px 0 44px;
+            color: #fff;
+            background: radial-gradient(ellipse 60% 90% at 18% 20%, #FF3B3B 0%, rgba(255, 59, 59, 0) 70%), linear-gradient(135deg, var(--accent) 0%, var(--deep) 100%);
+            clip-path: polygon(0 0, 100% 0, calc(100% - 56px) 100%, 0 100%)
+        }
+
+        .bk-hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background: repeating-linear-gradient(90deg, rgba(0, 0, 0, .10) 0 2px, rgba(255, 255, 255, .05) 2px 4px, rgba(0, 0, 0, 0) 4px 16px)
+        }
+
+        .bk-hero>* {
+            position: relative
+        }
+
+        .bk-tag {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 3px;
+            color: rgba(255, 255, 255, .85)
+        }
+
+        .bk-logo {
+            color: #fff;
+            font-weight: 900;
+            font-stretch: 125%;
+            font-variation-settings: "wdth" 125;
+            letter-spacing: 6px;
+            padding-right: 12px;
+            border-right: 1px solid rgba(255, 255, 255, .35)
+        }
+
+        .bk-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #fff;
+            animation: bkPulse 1.4s ease-in-out infinite
+        }
+
+        .bk-headline {
+            display: flex;
+            align-items: center;
+            gap: 16px
+        }
+
+        .bk-bomb {
+            width: 58px;
+            height: 64px;
+            flex: 0 0 auto;
+            overflow: visible;
+            filter: drop-shadow(0 8px 10px rgba(0, 0, 0, .25))
+        }
+
+        .bk-spark {
+            transform-origin: 66px 12px;
+            animation: bkSpark .45s ease-in-out infinite alternate
+        }
+
+        .bk-title {
+            margin: 0;
+            font-weight: 900;
+            font-stretch: 125%;
+            font-variation-settings: "wdth" 125;
+            font-size: 46px;
+            line-height: .95;
+            letter-spacing: 0;
+            white-space: nowrap;
+            text-shadow: 3px 3px 0 var(--deep)
+        }
+
+        /* Sello del descuento: cruza el corte diagonal y une las dos mitades */
+        .bk-price {
+            position: absolute;
+            top: 50%;
+            left: 47%;
+            z-index: 2;
+            display: flex;
+            align-items: stretch;
+            gap: 8px;
+            padding: 10px 14px 10px 9px;
+            line-height: 1;
+            color: var(--accent);
+            background: #fff;
+            box-shadow: 0 14px 30px -10px rgba(168, 4, 16, .45);
+            transform: translate(-78%, -50%) rotate(-4deg)
+        }
+
+        .bk-hasta {
+            writing-mode: vertical-rl;
+            transform: rotate(180deg);
+            text-align: center;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            color: var(--ink)
+        }
+
+        .bk-pct {
+            font-weight: 900;
+            font-size: 60px;
+            line-height: .75;
+            letter-spacing: -.04em
+        }
+
+        .bk-pside {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: flex-start
+        }
+
+        .bk-psign {
+            font-weight: 900;
+            font-size: 26px;
+            line-height: .75
+        }
+
+        .bk-offtag {
+            padding: 3px 7px;
+            color: #fff;
+            background: var(--ink);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px
+        }
+
+        /* Contador */
+        .bk-timer {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-width: 0;
+            padding: 0 40px 0 110px
+        }
+
+        .bk-lbl {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            color: var(--accent)
+        }
+
+        .bk-boxes {
+            display: flex;
+            align-items: flex-start;
+            gap: 6px;
+            margin-top: 8px
+        }
+
+        .bk-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            min-width: 84px
+        }
+
+        .bk-box b {
+            font-weight: 900;
+            font-size: 64px;
+            line-height: .8;
+            letter-spacing: -.03em;
+            font-variant-numeric: tabular-nums
+        }
+
+        .bk-box small {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: var(--soft)
+        }
+
+        .bk-sep {
+            font-weight: 900;
+            font-size: 44px;
+            line-height: 1;
+            color: var(--accent);
+            opacity: .5
+        }
+
+        .bk-box.tick b {
+            animation: bkTick .35s cubic-bezier(.2, .8, .2, 1)
+        }
+
+        /* Mecha: se consume a lo largo del día */
+        .bk-fuse {
+            position: relative;
+            height: 14px;
+            max-width: 330px;
+            margin-top: 14px
+        }
+
+        .bk-fuse::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 6px;
+            border-top: 2px dashed rgba(227, 6, 19, .35)
+        }
+
+        .bk-burnt {
+            position: absolute;
+            right: 0;
+            top: 6px;
+            height: 2px;
+            background: var(--paper)
+        }
+
+        .bk-fspark {
+            position: absolute;
+            top: 7px;
+            width: 20px;
+            height: 20px;
+            margin: -10px 0 0 -10px;
+            animation: bkSpark .3s ease-in-out infinite alternate
+        }
+
+        .bk-note {
+            margin: 6px 0 0;
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: .5px;
+            color: var(--soft)
+        }
+
+        .bk-note b {
+            color: var(--ink);
+            font-weight: 700
+        }
+
+        /* Llamado a la acción */
+        .bk-cta {
+            flex: 0 0 auto;
+            display: flex;
+            align-items: center;
+            padding-right: 40px
+        }
+
+        .bk-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 15px 22px;
+            border-radius: 999px;
+            color: #fff;
+            background: var(--ink);
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            white-space: nowrap;
+            transition: background .2s ease
+        }
+
+        .bk-btn svg {
+            width: 16px;
+            height: 16px;
+            transition: transform .2s ease
+        }
+
+        #bk:hover .bk-btn {
+            background: var(--accent)
+        }
+
+        #bk:hover .bk-btn svg {
+            transform: translateX(3px)
+        }
+
+        /* Cinta: cierra la tarjeta de punta a punta */
+        .bk-ribbon {
+            flex: 0 0 30px;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            color: #fff;
+            background: var(--ink)
+        }
+
+        .bk-rtrack {
+            display: flex;
+            width: max-content;
+            animation: bkMarquee 140s linear infinite
+        }
+
+        .bk-rgroup {
+            display: flex;
+            gap: 26px;
+            padding-right: 26px;
+            font-family: 'HW Pano', sans-serif;
+            font-weight: 400;
+            font-size: 10px;
+            letter-spacing: 3px;
+            white-space: nowrap
+        }
+
+        .bk-rgroup i {
+            font-style: normal;
+            color: var(--accent)
+        }
+
+        @keyframes bkMarquee {
+            from {
+                transform: translateX(0)
+            }
+
+            to {
+                transform: translateX(-50%)
+            }
+        }
+
+        @keyframes bkPulse {
+
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1)
+            }
+
+            50% {
+                opacity: .35;
+                transform: scale(.7)
+            }
+        }
+
+        @keyframes bkSpark {
+            from {
+                transform: scale(.8) rotate(0deg);
+                opacity: .8
+            }
+
+            to {
+                transform: scale(1.15) rotate(20deg);
+                opacity: 1
+            }
+        }
+
+        @keyframes bkTick {
+            from {
+                transform: translateY(-6px);
+                opacity: .4
+            }
+
+            to {
+                transform: none;
+                opacity: 1
+            }
+        }
+
+        /* Tablet */
+        @media (max-width:1180px) {
+            .bk-cta {
+                display: none
+            }
+
+            .bk-hero {
+                width: 52%;
+                padding: 0 80px 0 32px
+            }
+
+            .bk-price {
+                left: 52%
+            }
+
+            .bk-title {
+                font-size: 38px
+            }
+
+            .bk-bomb {
+                width: 50px;
+                height: 56px
+            }
+
+            .bk-timer {
+                padding: 0 28px 0 100px
+            }
+
+            .bk-box {
+                min-width: 70px
+            }
+
+            .bk-box b {
+                font-size: 52px
+            }
+        }
+
+        /* Mobile: bloque rojo arriba, contador abajo */
+        @media (max-width:768px) {
+            #bk {
+                height: auto;
+                padding: 12px
+            }
+
+            .bk-card {
+                height: auto;
+                border-radius: 16px
+            }
+
+            .bk-main {
+                flex-direction: column
+            }
+
+            .bk-hero {
+                width: 100%;
+                align-items: center;
+                gap: 12px;
+                padding: 22px 16px 52px;
+                clip-path: polygon(0 0, 100% 0, 100% calc(100% - 26px), 0 100%)
+            }
+
+            .bk-tag {
+                font-size: 10px;
+                letter-spacing: 2px
+            }
+
+            .bk-headline {
+                gap: 10px
+            }
+
+            .bk-bomb {
+                width: 44px;
+                height: 50px
+            }
+
+            .bk-title {
+                font-size: clamp(30px, 9.5vw, 42px)
+            }
+
+            .bk-price {
+                position: relative;
+                top: auto;
+                left: auto;
+                align-self: center;
+                margin-top: -40px;
+                transform: rotate(-4deg)
+            }
+
+            .bk-pct {
+                font-size: 54px
+            }
+
+            .bk-timer {
+                align-items: center;
+                padding: 16px 16px 18px;
+                text-align: center
+            }
+
+            .bk-lbl {
+                font-size: 10px;
+                letter-spacing: 2px
+            }
+
+            .bk-box {
+                min-width: 72px
+            }
+
+            .bk-box b {
+                font-size: 50px
+            }
+
+            .bk-sep {
+                font-size: 36px
+            }
+
+            .bk-fuse {
+                width: 100%;
+                max-width: 280px
+            }
+
+            .bk-note {
+                font-size: 11px
+            }
+
+            .bk-cta {
+                display: flex;
+                justify-content: center;
+                padding: 0 16px 18px
+            }
+
+            .bk-btn {
+                width: 100%;
+                justify-content: center
+            }
+        }
+
+        @media (prefers-reduced-motion:reduce) {
+
+            .bk-dot,
+            .bk-spark,
+            .bk-fspark,
+            .bk-rtrack,
+            .bk-box.tick b {
+                animation: none !important
+            }
+
+            .bk-card,
+            .bk-btn,
+            .bk-btn svg {
+                transition: none
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <a id="bk" href="https://www.perfumeriasrouge.com/3425?map=productClusterIds&amp;order=OrderByTopSaleDESC" target="_top"
+        aria-label="Ofertas bomba Rouge: hasta 65% off, terminan hoy a las 00 hs">
+        <div class="bk-card">
+            <div class="bk-main">
+                <div class="bk-hero">
+                    <div class="bk-tag"><span class="bk-logo">ROUGE</span><span class="bk-dot" aria-hidden="true"></span>SOLO POR HOY</div>
+                    <div class="bk-headline">
+                        <svg class="bk-bomb" viewBox="0 0 84 92" aria-hidden="true">
+                            <defs>
+                                <radialGradient id="bkShell" cx="35%" cy="32%" r="70%">
+                                    <stop offset="0" stop-color="#4a4a4a" />
+                                    <stop offset=".55" stop-color="#151515" />
+                                    <stop offset="1" stop-color="#000" />
+                                </radialGradient>
+                            </defs>
+                            <path d="M50 26c4-8 8-12 16-14" fill="none" stroke="#FFD2CF" stroke-width="3" stroke-linecap="round" />
+                            <rect x="40" y="22" width="16" height="12" rx="2" transform="rotate(30 48 28)" fill="#222" stroke="#fff" stroke-width="2" />
+                            <circle cx="36" cy="58" r="30" fill="url(#bkShell)" stroke="#fff" stroke-width="2.5" />
+                            <path d="M20 48a18 18 0 0 1 12-12" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="4" stroke-linecap="round" />
+                            <g class="bk-spark">
+                                <path d="M66 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" fill="#FFE14D" />
+                                <circle cx="66" cy="12" r="3" fill="#fff" />
+                            </g>
+                        </svg>
+                        <h2 class="bk-title">OFERTAS<br>BOMBA</h2>
+                    </div>
+                </div>
+
+                <div class="bk-price" aria-hidden="true">
+                    <span class="bk-hasta">HASTA</span>
+                    <span class="bk-pct">65</span>
+                    <span class="bk-pside"><span class="bk-psign">%</span><span class="bk-offtag">OFF</span></span>
+                </div>
+
+                <div class="bk-timer">
+                    <div class="bk-lbl">LAS OFERTAS TERMINAN EN</div>
+                    <div class="bk-boxes" role="timer" aria-label="Tiempo restante hasta las 00 hs">
+                        <span class="bk-box" id="bk-bh"><b id="bk-h">--</b><small>HORAS</small></span>
+                        <span class="bk-sep" aria-hidden="true">:</span>
+                        <span class="bk-box" id="bk-bm"><b id="bk-m">--</b><small>MIN</small></span>
+                        <span class="bk-sep" aria-hidden="true">:</span>
+                        <span class="bk-box" id="bk-bs"><b id="bk-s">--</b><small>SEG</small></span>
+                    </div>
+                    <div class="bk-fuse" aria-hidden="true">
+                        <span class="bk-burnt" id="bk-burnt"></span>
+                        <svg class="bk-fspark" id="bk-fspark" viewBox="0 0 24 24">
+                            <path d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" fill="#E30613" />
+                            <circle cx="12" cy="12" r="3" fill="#FFE14D" />
+                        </svg>
+                    </div>
+                    <p class="bk-note">Explota a las <b>00 h</b>. Mañana, nuevas bombas.</p>
+                </div>
+
+                <div class="bk-cta">
+                    <span class="bk-btn">VER OFERTAS
+                        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4 12.5 8l-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                    </span>
+                </div>
+            </div>
+
+            <div class="bk-ribbon" aria-hidden="true">
+                <div class="bk-rtrack" id="bk-rb"></div>
+            </div>
+        </div>
+    </a>
+    <script>
+        (function () {
+            /* Cinta */
+            function group(words) {
+                var a = "";
+                for (var k = 0; k < 4; k++) words.forEach(function (w) { a += "<span>" + w + "</span><i>✕</i>" });
+                return '<div class="bk-rgroup">' + a + "</div>";
+            }
+            var gb = group(["OFERTAS BOMBA", "HASTA 65% OFF", "SOLO POR HOY", "ROUGE"]);
+            document.getElementById("bk-rb").innerHTML = gb + gb;
+
+            /* Contador hasta las 00 hs de Argentina (UTC-3); a medianoche vuelve a arrancar desde 24 hs */
+            var OFFSET = -3 * 3600000, DAY = 86400000;
+            var el = {
+                h: document.getElementById("bk-h"), m: document.getElementById("bk-m"), s: document.getElementById("bk-s"),
+                bh: document.getElementById("bk-bh"), bm: document.getElementById("bk-bm"), bs: document.getElementById("bk-bs"),
+                burnt: document.getElementById("bk-burnt"), spark: document.getElementById("bk-fspark")
+            };
+            var last = {};
+            function pad(n) { return (n < 10 ? "0" : "") + n }
+            function set(k, box, v) {
+                if (last[k] === v) return;
+                last[k] = v;
+                el[k].textContent = v;
+                el[box].classList.remove("tick");
+                void el[box].offsetWidth;
+                el[box].classList.add("tick");
+            }
+            function tick() {
+                var now = Date.now(), left = Math.ceil((DAY - (now + OFFSET) % DAY) / 1000) % 86400;
+                set("h", "bh", pad(Math.floor(left / 3600)));
+                set("m", "bm", pad(Math.floor(left % 3600 / 60)));
+                set("s", "bs", pad(left % 60));
+                /* La chispa avanza de derecha a izquierda: lo que queda de mecha = lo que queda del día */
+                var pct = (left / 86400) * 100;
+                el.spark.style.left = pct + "%";
+                el.burnt.style.width = (100 - pct) + "%";
+                setTimeout(tick, 1000 - now % 1000 + 5);
+            }
+            tick();
+
+            /* El banner vive en un iframe: se navega la página de arriba */
+            var a = document.getElementById("bk");
+            a.addEventListener("click", function (e) {
+                e.preventDefault();
+                try { window.top.location.href = a.href } catch (err) { window.location.href = a.href }
+            });
+        })();
+    </script>
+</body>

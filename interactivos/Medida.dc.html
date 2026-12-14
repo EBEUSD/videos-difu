@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Bomba a medida</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FDEFEC}
+a{color:#8C1016}a:hover{color:#E0141E}
+.x{font-family:'Archivo',sans-serif;font-stretch:125%;font-weight:900;text-transform:uppercase}
+.eb{font-family:'Archivo',sans-serif;font-stretch:125%;font-weight:700;font-size:11px;letter-spacing:.3em;text-transform:uppercase}
+.hero{position:relative;overflow:hidden;color:#fff;background:repeating-linear-gradient(90deg,rgba(0,0,0,.07) 0 1px,transparent 1px 13px),radial-gradient(circle at 22% 18%,rgba(255,90,96,.85),rgba(255,90,96,0) 55%),linear-gradient(160deg,#D4121B,#A50C13)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 28px;border:none;border-radius:999px;background:#8C1016;color:#fff;font-family:'Archivo',sans-serif;font-stretch:125%;font-weight:800;font-size:14px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;cursor:pointer;box-shadow:0 8px 20px rgba(140,16,22,.25)}
+.btn:hover{background:#A3141B;color:#fff}
+.ghost{background:none;border:none;color:#5E5452;font:500 14px 'Archivo',sans-serif;min-height:44px;cursor:pointer}
+.tk{background:#fff;border-radius:20px;padding:20px 22px;box-shadow:0 10px 30px rgba(176,13,21,.12);border:1px solid #F6D3D0}
+.cp{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid #141010;background:#fff;color:#141010;font-family:'Archivo',sans-serif;font-stretch:125%;font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.tape{background:#141414;color:#fff;overflow:hidden;white-space:nowrap}
+.tape-in{display:inline-flex;gap:26px;padding:12px 0;animation:tape 22s linear infinite;font-family:'Archivo',sans-serif;font-stretch:125%;font-weight:700;font-size:12px;letter-spacing:.22em}
+.tape-in i{color:#E0141E;font-style:normal}
+@keyframes tape{to{transform:translateX(-50%)}}
+.fade{animation:fade .45s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.opt{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:64px;padding:0 20px;box-sizing:border-box;background:#fff;border:1.5px solid #F0CFCB;border-radius:16px;color:#141010;font:600 16px 'Archivo',sans-serif;text-align:left;cursor:pointer;transition:background .2s,border-color .2s,color .2s,transform .15s}
+.opt:hover{border-color:#D0101A}
+.opt:active{transform:scale(.98)}
+.opt-on{background:#D0101A;border-color:#D0101A;color:#fff}
+.chip{min-height:48px;padding:0 18px;border-radius:999px;border:1.5px solid #F0CFCB;background:#fff;color:#141010;font:600 14px 'Archivo',sans-serif;cursor:pointer}
+.chip:hover{border-color:#D0101A}
+.dot{flex:1;height:4px;border-radius:2px;background:#F0CFCB;transition:background .3s}
+.dot-on{background:#D0101A}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #FDEFEC; color: #141010; font-family: 'Archivo', sans-serif; display: flex; flex-direction: column; overflow: hidden">
+<div class="hero" style="padding: 22px 24px 26px">
+<div style="display: flex; align-items: center; gap: 12px"><span class="eb" style="letter-spacing: 0.45em">Rouge</span><span style="width: 1px; height: 12px; background: rgba(255,255,255,0.5)"></span><span class="eb">● Black Friday 27.11</span></div>
+<h1 class="x" style="margin: 18px 0 0; font-size: 38px; line-height: 0.95">Tu bomba<br>a medida</h1>
+<p style="margin: 10px 0 0; font-size: 14px; line-height: 1.4">Dos toques y te damos el cupón que más te sirve para el 27.</p>
+</div>
+
+<div style="flex: 1; display: flex; flex-direction: column; gap: 18px; padding: 22px 24px 20px">
+<sc-if value="{{asking}}" hint-placeholder-val="{{true}}">
+<div class="fade" style="display: flex; flex-direction: column; gap: 18px; flex: 1">
+<div style="display: flex; gap: 6px"><sc-for list="{{dots}}" as="d" hint-placeholder-count="3"><div class="{{d.cls}}"></div></sc-for></div>
+<div>
+<p class="eb" style="margin: 0 0 8px; color: #D0101A">{{stepLabel}}</p>
+<h2 class="x" style="margin: 0; font-size: 28px; line-height: 1">{{qTitle}}</h2>
+</div>
+<sc-if value="{{isChips}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{brands}}" as="b" hint-placeholder-count="4"><button class="chip" onClick="{{b.pick}}">{{b.label}}</button></sc-for>
+</div>
+</sc-if>
+<sc-if value="{{isOpts}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{opts}}" as="o" hint-placeholder-count="3">
+<button class="{{o.cls}}" onClick="{{o.pick}}"><span>{{o.label}}</span><span style="font-size: 13px; font-weight: 400; opacity: 0.75">{{o.hint}}</span></button>
+</sc-for>
+</div>
+</sc-if>
+<div style="flex: 1"></div>
+<sc-if value="{{canBack}}" hint-placeholder-val="{{false}}"><button class="ghost" onClick="{{back}}" style="align-self: flex-start; padding: 0">← Volver</button></sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{isDone}}" hint-placeholder-val="{{false}}">
+<div class="fade" style="display: flex; flex-direction: column; gap: 14px; flex: 1">
+<p class="x" style="margin: 0; font-size: 20px; line-height: 1.1">{{headline}}</p>
+<div class="tk">
+<p class="eb" style="margin: 0; color: #D0101A">{{p.kind}}</p>
+<h2 class="x" style="margin: 8px 0 0; font-size: 36px; line-height: 0.98">{{p.title}}</h2>
+<p style="margin: 8px 0 0; font-size: 13px; line-height: 1.4; color: #5E5452">{{p.cond}}</p>
+<div style="border-top: 2px dashed #F2B8B4; margin: 16px -22px 14px"></div>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px">
+<span class="x" style="font-size: 22px; letter-spacing: 0.06em">{{p.code}}</span>
+<button class="cp" onClick="{{copy}}">{{copyLabel}}</button>
+</div>
+</div>
+<div style="flex: 1"></div>
+<a class="btn" href="https://www.perfumeriasrouge.com">Usar mi cupón →</a>
+<button class="ghost" onClick="{{restart}}">Empezar de nuevo</button>
+</div>
+</sc-if>
+</div>
+
+<div class="tape" aria-hidden="true"><div class="tape-in"><span>Black Friday</span><i>×</i><span>27.11</span><i>×</i><span>Jugá y ganá</span><i>×</i><span>Rouge</span><i>×</i><span>Black Friday</span><i>×</i><span>27.11</span><i>×</i><span>Jugá y ganá</span><i>×</i><span>Rouge</span><i>×</i><span>Black Friday</span><i>×</i><span>27.11</span><i>×</i><span>Jugá y ganá</span><i>×</i><span>Rouge</span><i>×</i><span>Black Friday</span><i>×</i><span>27.11</span><i>×</i><span>Jugá y ganá</span><i>×</i><span>Rouge</span><i>×</i></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"storeOff":{"editor":"int","default":15,"min":0,"max":70,"unit":"%","section":"Premios"},"brandOff":{"editor":"int","default":25,"min":0,"max":70,"unit":"%","section":"Premios"},"giftName":{"editor":"text","default":"Regalo [PRODUCTO]","section":"Premios"},"minPurchase":{"editor":"text","default":"$[MONTO]","section":"Premios"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { step: 0, who: null, what: null, brand: null, copied: false };
+  }
+  componentWillUnmount() { clearTimeout(this.t); }
+  pickWho(i) { this.setState({ who: i }); clearTimeout(this.t); this.t = setTimeout(() => this.setState({ step: 1 }), 260); }
+  pickWhat(i) { this.setState({ what: i }); clearTimeout(this.t); this.t = setTimeout(() => this.setState({ step: i === 0 ? 2 : 3 }), 260); }
+  renderVals() {
+    const s = this.state;
+    const who = [['Para mí', 'un mimo propio'], ['Para regalar', 'sorprender a alguien'], ['Para los dos', 'uno y uno']];
+    const what = [['Una marca que amo', 'descuento en esa marca'], ['Llenar el carrito', 'regalo con tu compra'], ['Probar algo nuevo', '% en toda la tienda']];
+    const brands = ['[MARCA 1]', '[MARCA 2]', '[MARCA 3]', '[MARCA 4]', '[MARCA 5]', '[MARCA 6]'];
+    const min = this.props.minPurchase ?? '$[MONTO]';
+    let p;
+    if (s.what === 0) p = { kind: 'En ' + (s.brand ?? '[MARCA]'), title: (this.props.brandOff ?? 25) + '% OFF', cond: 'En toda la marca. Válido el 27.11.', code: 'MARCA27' };
+    else if (s.what === 1) p = { kind: 'Regalo con tu compra', title: this.props.giftName ?? 'Regalo [PRODUCTO]', cond: 'Con compras desde ' + min + '. Válido el 27.11.', code: 'REGALO27' };
+    else p = { kind: 'En toda la tienda', title: (this.props.storeOff ?? 15) + '% OFF', cond: 'Compras desde ' + min + '. Válido el 27.11.', code: 'ROUGE27' };
+    const heads = ['Tu bomba para vos:', 'Una bomba para regalar:', 'Bomba doble, para vos y para regalar:'];
+    const titles = ['¿Para quién es?', '¿Qué tenés en mente?', '¿Cuál es tu marca?'];
+    const list = s.step === 0 ? who : what;
+    const sel = s.step === 0 ? s.who : s.what;
+    return {
+      asking: s.step < 3,
+      isDone: s.step === 3,
+      isChips: s.step === 2,
+      isOpts: s.step < 2,
+      canBack: s.step > 0 && s.step < 3,
+      dots: [0, 1, 2].map((i) => ({ cls: i <= s.step ? 'dot dot-on' : 'dot' })),
+      stepLabel: 'Paso ' + (s.step + 1),
+      qTitle: titles[Math.min(s.step, 2)],
+      opts: list.map((o, i) => ({ label: o[0], hint: o[1], cls: sel === i ? 'opt opt-on' : 'opt', pick: () => (s.step === 0 ? this.pickWho(i) : this.pickWhat(i)) })),
+      brands: brands.map((b) => ({ label: b, pick: () => this.setState({ brand: b, step: 3 }) })),
+      headline: heads[s.who ?? 0],
+      p: p,
+      back: () => this.setState({ step: s.step === 2 ? 1 : 0 }),
+      restart: () => this.setState({ step: 0, who: null, what: null, brand: null, copied: false }),
+      copyLabel: s.copied ? '¡Copiado!' : 'Copiar',
+      copy: () => { try { navigator.clipboard.writeText(p.code); } catch (e) {} this.setState({ copied: true }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

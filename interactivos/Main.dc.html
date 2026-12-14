@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Desactivá la bomba</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FDEFEC}
+a{color:#8C1016}a:hover{color:#E0141E}
+.x{font-family:'Archivo',sans-serif;font-stretch:125%;font-weight:900;text-transform:uppercase}
+.eb{font-family:'Archivo',sans-serif;font-stretch:125%;font-weight:700;font-size:11px;letter-spacing:.3em;text-transform:uppercase}
+.hero{position:relative;overflow:hidden;color:#fff;background:repeating-linear-gradient(90deg,rgba(0,0,0,.07) 0 1px,transparent 1px 13px),radial-gradient(circle at 22% 18%,rgba(255,90,96,.85),rgba(255,90,96,0) 55%),linear-gradient(160deg,#D4121B,#A50C13)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 28px;border:none;border-radius:999px;background:#8C1016;color:#fff;font-family:'Archivo',sans-serif;font-stretch:125%;font-weight:800;font-size:14px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;cursor:pointer;box-shadow:0 8px 20px rgba(140,16,22,.25)}
+.btn:hover{background:#A3141B;color:#fff}
+.ghost{background:none;border:none;color:#5E5452;font:500 14px 'Archivo',sans-serif;min-height:44px;cursor:pointer}
+.tk{background:#fff;border-radius:20px;padding:20px 22px;box-shadow:0 10px 30px rgba(176,13,21,.12);border:1px solid #F6D3D0}
+.cp{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid #141010;background:#fff;color:#141010;font-family:'Archivo',sans-serif;font-stretch:125%;font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.tape{background:#141414;color:#fff;overflow:hidden;white-space:nowrap}
+.tape-in{display:inline-flex;gap:26px;padding:12px 0;animation:tape 22s linear infinite;font-family:'Archivo',sans-serif;font-stretch:125%;font-weight:700;font-size:12px;letter-spacing:.22em}
+.tape-in i{color:#E0141E;font-style:normal}
+@keyframes tape{to{transform:translateX(-50%)}}
+.fade{animation:fade .45s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.num{font-family:'Archivo',sans-serif;font-stretch:125%;font-weight:900;font-size:64px;line-height:1;font-variant-numeric:tabular-nums;color:#141010}
+.num-hot{color:#D0101A}
+.cable{display:flex;align-items:center;width:100%;min-height:58px;padding:0 18px;border-radius:14px;border:1.5px solid #F0CFCB;background:#fff;cursor:pointer;transition:border-color .2s,transform .15s}
+.cable:hover{border-color:#D0101A}
+.cable:active{transform:scale(.98)}
+.cable:disabled{cursor:default;opacity:.55}
+.cable-cut{border-color:#D0101A;opacity:1 !important}
+.wl,.wr{flex:1;height:8px;border-radius:4px;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.wl{margin-right:4px}
+.cable-cut .wl{transform:translateX(-10px) rotate(-10deg)}
+.cable-cut .wr{transform:translateX(10px) rotate(10deg)}
+.w-r{background:#E0141E}.w-n{background:#141414}.w-b{background:#fff;box-shadow:inset 0 0 0 1.5px #BDB0AE}
+.spark{transform-origin:90px 9px;animation:spark .5s ease-in-out infinite alternate}
+@keyframes spark{from{transform:scale(.8)}to{transform:scale(1.15)}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #FDEFEC; color: #141010; font-family: 'Archivo', sans-serif; display: flex; flex-direction: column; overflow: hidden">
+<div class="hero" style="padding: 22px 24px 26px">
+<div style="display: flex; align-items: center; gap: 12px"><span class="eb" style="letter-spacing: 0.45em">Rouge</span><span style="width: 1px; height: 12px; background: rgba(255,255,255,0.5)"></span><span class="eb">● Black Friday 27.11</span></div>
+<h1 class="x" style="margin: 18px 0 0; font-size: 38px; line-height: 0.95">Desactivá<br>la bomba</h1>
+<p style="margin: 10px 0 0; font-size: 14px; line-height: 1.4">Cortá un cable antes de que explote. Cada cable esconde un beneficio distinto.</p>
+</div>
+
+<div style="flex: 1; display: flex; flex-direction: column; gap: 16px; padding: 22px 24px 20px">
+<div style="display: flex; align-items: center; justify-content: space-between">
+<svg width="96" height="96" viewBox="0 0 100 100" aria-hidden="true"><circle cx="44" cy="58" r="34" fill="#141414"></circle><circle cx="31" cy="45" r="9" fill="#fff" opacity="0.22"></circle><rect x="50" y="17" width="16" height="13" rx="2" fill="#2A2A2A" transform="rotate(35 58 24)"></rect><path d="M64 18 C 70 8, 80 12, 86 8" stroke="#8C6B4F" stroke-width="3" fill="none" stroke-linecap="round"></path><path class="spark" d="M90 1 l2.5 5.5 6 .8 -4.5 3.8 1.4 6 -5.4-3.2 -5.4 3.2 1.4-6 -4.5-3.8 6-.8z" fill="#E0141E"></path></svg>
+<div style="text-align: right">
+<p class="eb" style="margin: 0 0 6px; color: #D0101A">Explota en</p>
+<div style="display: flex; align-items: flex-start; gap: 10px; justify-content: flex-end">
+<div style="text-align: center"><div class="{{numCls}}">{{ss}}</div><div class="eb" style="font-size: 10px; color: #5E5452; margin-top: 4px">Seg</div></div>
+<div style="display: flex; flex-direction: column; gap: 10px; padding-top: 18px"><span style="width: 9px; height: 9px; background: #F07A7E"></span><span style="width: 9px; height: 9px; background: #F07A7E"></span></div>
+<div style="text-align: center"><div class="{{numCls}}">{{ds}}</div><div class="eb" style="font-size: 10px; color: #5E5452; margin-top: 4px">Déc</div></div>
+</div>
+</div>
+</div>
+
+<sc-if value="{{notDone}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{cables}}" as="c" hint-placeholder-count="3">
+<button class="{{c.cls}}" onClick="{{c.cut}}" disabled="{{c.off}}" aria-label="Cortar {{c.name}}">
+<span class="eb" style="width: 104px; flex: none; color: #141010; text-align: left; letter-spacing: 0.16em">{{c.name}}</span>
+<span class="wl {{c.color}}"></span><span class="wr {{c.color}}"></span>
+</button>
+</sc-for>
+</div>
+<div style="flex: 1"></div>
+<sc-if value="{{isIntro}}" hint-placeholder-val="{{true}}">
+<button class="btn" onClick="{{start}}" style="width: 100%">Encender la mecha</button>
+</sc-if>
+<sc-if value="{{isPlay}}" hint-placeholder-val="{{false}}">
+<p style="margin: 0; text-align: center; font-size: 14px; color: #5E5452">Tocá un cable para cortarlo. ¡Rápido!</p>
+</sc-if>
+</sc-if>
+
+<sc-if value="{{isDone}}" hint-placeholder-val="{{false}}">
+<div class="fade" style="display: flex; flex-direction: column; gap: 14px; flex: 1">
+<p class="x" style="margin: 0; font-size: 20px; line-height: 1.1">{{headline}}</p>
+<div class="tk">
+<p class="eb" style="margin: 0; color: #D0101A">{{p.kind}}</p>
+<h2 class="x" style="margin: 8px 0 0; font-size: 36px; line-height: 0.98">{{p.title}}</h2>
+<p style="margin: 8px 0 0; font-size: 13px; line-height: 1.4; color: #5E5452">{{p.cond}}</p>
+<div style="border-top: 2px dashed #F2B8B4; margin: 16px -22px 14px"></div>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px">
+<span class="x" style="font-size: 22px; letter-spacing: 0.06em">{{p.code}}</span>
+<button class="cp" onClick="{{copy}}">{{copyLabel}}</button>
+</div>
+</div>
+<div style="flex: 1"></div>
+<a class="btn" href="https://www.perfumeriasrouge.com">Usar mi cupón →</a>
+<button class="ghost" onClick="{{start}}">Jugar de nuevo</button>
+</div>
+</sc-if>
+</div>
+
+<div class="tape" aria-hidden="true"><div class="tape-in"><span>Black Friday</span><i>×</i><span>27.11</span><i>×</i><span>Jugá y ganá</span><i>×</i><span>Rouge</span><i>×</i><span>Black Friday</span><i>×</i><span>27.11</span><i>×</i><span>Jugá y ganá</span><i>×</i><span>Rouge</span><i>×</i><span>Black Friday</span><i>×</i><span>27.11</span><i>×</i><span>Jugá y ganá</span><i>×</i><span>Rouge</span><i>×</i><span>Black Friday</span><i>×</i><span>27.11</span><i>×</i><span>Jugá y ganá</span><i>×</i><span>Rouge</span><i>×</i></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"seconds":{"editor":"int","default":10,"min":3,"max":30,"unit":"s","section":"Juego"},"storeOff":{"editor":"int","default":15,"min":0,"max":70,"unit":"%","section":"Premios"},"brandOff":{"editor":"int","default":25,"min":0,"max":70,"unit":"%","section":"Premios"},"brandName":{"editor":"text","default":"[MARCA]","section":"Premios"},"giftName":{"editor":"text","default":"Regalo [PRODUCTO]","section":"Premios"},"minPurchase":{"editor":"text","default":"$[MONTO]","section":"Premios"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { phase: 'intro', left: (props.seconds ?? 10) * 1000, cable: null, copied: false };
+  }
+  componentWillUnmount() { clearInterval(this.iv); clearTimeout(this.to); }
+  start() {
+    clearInterval(this.iv); clearTimeout(this.to);
+    const total = (this.props.seconds ?? 10) * 1000;
+    this.t0 = Date.now();
+    this.setState({ phase: 'play', left: total, cable: null, copied: false });
+    this.iv = setInterval(() => {
+      const l = Math.max(0, total - (Date.now() - this.t0));
+      if (l === 0) { clearInterval(this.iv); this.setState({ phase: 'done', left: 0, cable: null }); }
+      else this.setState({ left: l });
+    }, 50);
+  }
+  cut(i) {
+    if (this.state.phase !== 'play') return;
+    clearInterval(this.iv);
+    this.setState({ cable: i, phase: 'cutting' });
+    this.to = setTimeout(() => this.setState({ phase: 'done' }), 700);
+  }
+  prize(t) {
+    const p = this.props;
+    const min = p.minPurchase ?? '$[MONTO]';
+    if (t === 2) return { kind: 'Regalo con tu compra', title: p.giftName ?? 'Regalo [PRODUCTO]', cond: 'Con compras desde ' + min + '. Válido el 27.11.', code: 'REGALO27' };
+    if (t === 1) return { kind: 'En ' + (p.brandName ?? '[MARCA]'), title: (p.brandOff ?? 25) + '% OFF', cond: 'En toda la marca. Válido el 27.11.', code: 'MARCA27' };
+    return { kind: 'En toda la tienda', title: (p.storeOff ?? 15) + '% OFF', cond: 'Compras desde ' + min + '. Válido el 27.11.', code: 'ROUGE27' };
+  }
+  renderVals() {
+    const s = this.state;
+    const names = ['Cable rojo', 'Cable negro', 'Cable blanco'];
+    const colors = ['w-r', 'w-n', 'w-b'];
+    const pad = (n) => (n < 10 ? '0' : '') + n;
+    const p = this.prize(s.cable === null ? 0 : s.cable);
+    return {
+      ss: pad(Math.floor(s.left / 1000)),
+      ds: Math.floor((s.left % 1000) / 100),
+      numCls: s.phase === 'play' && s.left < 3000 ? 'num num-hot' : 'num',
+      cables: names.map((n, i) => ({ name: n, color: colors[i], off: s.phase !== 'play', cls: s.cable === i ? 'cable cable-cut' : 'cable', cut: () => this.cut(i) })),
+      isIntro: s.phase === 'intro',
+      isPlay: s.phase === 'play',
+      notDone: s.phase !== 'done',
+      isDone: s.phase === 'done',
+      headline: s.cable === null ? '¡Boom! Explotó, pero igual ganaste' : '¡Bomba desactivada! Tu premio:',
+      p: p,
+      copyLabel: s.copied ? '¡Copiado!' : 'Copiar',
+      start: () => this.start(),
+      copy: () => { try { navigator.clipboard.writeText(p.code); } catch (e) {} this.setState({ copied: true }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

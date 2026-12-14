@@ -1,7 +1,7 @@
         (function () {
             /* ===== Configuración ===== */
             var CODE = "EXTRA15";          // código del cupón
-            var START_H = 19;              // arranca 19 hs, termina 00 hs (hora Argentina)
+            var START_H = 18;              // arranca 18 hs, termina 00 hs (hora Argentina)
             /* ?preview en la URL de la tienda (o del banner) lo muestra activo fuera de horario, para probar */
             var PREVIEW = /^https?:/.test(location.href) && /[?&#]preview\b/.test(location.href);
             try { PREVIEW = PREVIEW || /[?&#]preview\b/.test(window.top.location.href) } catch (e) { }
@@ -9,9 +9,10 @@
             /* UTM que se suma a los links de la colección (null para no agregar ninguna).
                utm_content distingue el botón "Ver productos" del clic en el fondo del banner. */
             var UTM = { utm_source: "rouge", utm_medium: "banner", utm_campaign: "happy_hour" };
-            /* ID de medición de NUESTRA cuenta de Google Analytics 4 (ej. "G-AB12CD34EF").
-               Vacío = no se manda a nuestra cuenta (los eventos igual quedan en el dataLayer de la tienda). */
-            var GA_ID = "G-9F5G4PG0GF";
+            /* IDs de medición de Google Analytics 4 a los que se mandan los eventos:
+               el de la tienda (marketing) y el de prueba, mientras se validan los números.
+               Para dejar solo el de la tienda, borrar el segundo. Lista vacía = no se manda a GA. */
+            var GA_IDS = ["G-BFEK4J18K1", "G-9F5G4PG0GF"];
             /* Planilla de Google (Apps Script publicado como aplicación web, ver banner-happy-hour-planilla.gs).
                Cada evento se anota como una fila. Vacío = no se manda. */
             var SHEET_URL = "https://script.google.com/macros/s/AKfycbw8Ix9xltZb1A_FT5qVYbeiSB8J2DPvmInbiLdpUuJ8NvY6OGEsyytuPHkiPMO7phEn/exec";
@@ -44,17 +45,22 @@
             if (!CID) { CID = rnd() + "." + Math.floor(Date.now() / 1000); try { localStorage.setItem("hh_cid", CID) } catch (e) { } }
             var SID = Math.floor(Date.now() / 1000), PAGE = rnd(), seq = 0;
             function gaSend(en, params) {
-                if (!GA_ID) return;
-                var q = ["v=2", "tid=" + GA_ID, "cid=" + CID, "sid=" + SID, "sct=1", "seg=1", "_p=" + PAGE, "_s=" + (++seq),
+                if (!GA_IDS.length) return;
+                var q = ["v=2", "cid=" + CID, "sid=" + SID, "sct=1", "seg=1", "_p=" + PAGE, "_s=" + (++seq),
                     "dl=" + encodeURIComponent(topUrl), "dt=" + encodeURIComponent("Banner Happy Hour"),
                     "ul=" + encodeURIComponent((navigator.language || "").toLowerCase()),
                     "sr=" + screen.width + "x" + screen.height, "en=" + encodeURIComponent(en), "_et=1"];
                 if (seq === 1) q.push("_ss=1");
+                /* con ?preview los eventos aparecen en GA4 → Administrar → DebugView */
+                if (PREVIEW) q.push("_dbg=1");
                 for (var k in params) {
                     var v = params[k];
                     q.push((typeof v === "number" ? "epn." : "ep.") + k + "=" + encodeURIComponent(v));
                 }
                 var qs = q.join("&");
+                GA_IDS.forEach(function (id) { gaHit("tid=" + id + "&" + qs) });
+            }
+            function gaHit(qs) {
                 /* sendBeacon falla dentro del Sandbox (ERR_INSUFFICIENT_RESOURCES), así que va por fetch.
                    fetch "no-cors" se resuelve si Google respondió y falla solo si no hubo conexión:
                    en ese caso se prueba el siguiente servidor de Google (algunas redes bloquean uno). */
@@ -84,7 +90,7 @@
                 var ev = { event: "happy_hour_banner", accion: accion, cupon: CODE, estado: live ? "activo" : "antes_de_horario" };
                 for (var k in data || {}) ev[k] = data[k];
                 try { dl().push(ev) } catch (e) { }
-                var ga = { cupon: ev.cupon, estado: ev.estado };
+                var ga = { cupon: ev.cupon, version: "raspadita", estado: ev.estado };
                 for (var j in data || {}) ga[j] = data[j];
                 var sent = null;
                 try { sent = sheetSend(accion, ga) } catch (e) { }

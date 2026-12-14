@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Elegí tu sobre</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FDEFEC}
+a{color:#8C1016}a:hover{color:#E0141E}
+.x{font-family:'Archivo',sans-serif;font-stretch:125%;font-weight:900;text-transform:uppercase}
+.eb{font-family:'Archivo',sans-serif;font-stretch:125%;font-weight:700;font-size:11px;letter-spacing:.3em;text-transform:uppercase}
+.hero{position:relative;overflow:hidden;color:#fff;background:repeating-linear-gradient(90deg,rgba(0,0,0,.07) 0 1px,transparent 1px 13px),radial-gradient(circle at 22% 18%,rgba(255,90,96,.85),rgba(255,90,96,0) 55%),linear-gradient(160deg,#D4121B,#A50C13)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 28px;border:none;border-radius:999px;background:#8C1016;color:#fff;font-family:'Archivo',sans-serif;font-stretch:125%;font-weight:800;font-size:14px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;cursor:pointer;box-shadow:0 8px 20px rgba(140,16,22,.25)}
+.btn:hover{background:#A3141B;color:#fff}
+.ghost{background:none;border:none;color:#5E5452;font:500 14px 'Archivo',sans-serif;min-height:44px;cursor:pointer}
+.tk{background:#fff;border-radius:20px;padding:20px 22px;box-shadow:0 10px 30px rgba(176,13,21,.12);border:1px solid #F6D3D0}
+.cp{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid #141010;background:#fff;color:#141010;font-family:'Archivo',sans-serif;font-stretch:125%;font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.tape{background:#141414;color:#fff;overflow:hidden;white-space:nowrap}
+.tape-in{display:inline-flex;gap:26px;padding:12px 0;animation:tape 22s linear infinite;font-family:'Archivo',sans-serif;font-stretch:125%;font-weight:700;font-size:12px;letter-spacing:.22em}
+.tape-in i{color:#E0141E;font-style:normal}
+@keyframes tape{to{transform:translateX(-50%)}}
+.fade{animation:fade .45s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.env{display:flex;align-items:center;gap:16px;width:100%;min-height:100px;padding:0 18px;box-sizing:border-box;border-radius:16px;border:1.5px solid #F0CFCB;background:#fff;color:#141010;cursor:pointer;text-align:left;transition:transform .2s,border-color .2s}
+.env:hover{border-color:#D0101A;transform:translateY(-2px)}
+.env:active{transform:scale(.98)}
+.mini-seal{flex:none;width:54px;height:54px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#F0353D,#B00D15);color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Archivo',sans-serif;font-stretch:125%;font-weight:900;font-size:20px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.2)}
+.seal{position:absolute;left:50%;top:50%;width:136px;height:136px;margin:-68px 0 0 -68px;border:none;border-radius:50%;background:transparent;cursor:pointer;padding:0;touch-action:none;user-select:none;-webkit-user-select:none;transition:transform .2s}
+.seal:active{transform:scale(.94)}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #FDEFEC; color: #141010; font-family: 'Archivo', sans-serif; display: flex; flex-direction: column; overflow: hidden">
+<div class="hero" style="padding: 22px 24px 26px">
+<div style="display: flex; align-items: center; gap: 12px"><span class="eb" style="letter-spacing: 0.45em">Rouge</span><span style="width: 1px; height: 12px; background: rgba(255,255,255,0.5)"></span><span class="eb">● Black Friday 27.11</span></div>
+<h1 class="x" style="margin: 18px 0 0; font-size: 38px; line-height: 0.95">Elegí<br>tu sobre</h1>
+<p style="margin: 10px 0 0; font-size: 14px; line-height: 1.4">Cada sobre guarda un beneficio distinto. Elegilo y rompé el lacre.</p>
+</div>
+
+<div style="flex: 1; display: flex; flex-direction: column; gap: 14px; padding: 22px 24px 20px">
+<sc-if value="{{choosing}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<sc-for list="{{envs}}" as="e" hint-placeholder-count="3">
+<button class="env" onClick="{{e.pick}}">
+<span class="mini-seal" aria-hidden="true">R</span>
+<span style="display: flex; flex-direction: column; gap: 4px">
+<span class="x" style="font-size: 16px; line-height: 1.1">{{e.title}}</span>
+<span style="font-size: 13px; color: #5E5452">{{e.sub}}</span>
+</span>
+</button>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{opening}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; gap: 14px; flex: 1">
+<div>
+<p class="eb" style="margin: 0 0 6px; color: #D0101A">{{chosenTitle}}</p>
+<p class="x" style="margin: 0; font-size: 22px; line-height: 1.05">{{instr}}</p>
+</div>
+<sc-if value="{{notBroken}}" hint-placeholder-val="{{true}}">
+<div style="position: relative; height: 220px; border-radius: 16px; background: #fff; border: 1.5px solid #F0CFCB; margin-top: 8px">
+<svg width="100%" height="100%" viewBox="0 0 340 220" preserveAspectRatio="none" fill="none" aria-hidden="true" style="position: absolute; inset: 0">
+<path d="M0 220 L170 112 L340 220" stroke="#F0CFCB" stroke-width="1.5"></path>
+<path d="M0 0 L170 112 L340 0 Z" fill="#FBE4E1" stroke="#F0CFCB" stroke-width="1.5"></path>
+</svg>
+<button class="seal" onPointerDown="{{press}}" onPointerUp="{{release}}" onPointerLeave="{{release}}" onPointerCancel="{{release}}" aria-label="Mantené apretado para romper el lacre" style="top: 112px">
+<svg width="136" height="136" viewBox="0 0 132 132" aria-hidden="true">
+<circle cx="66" cy="66" r="62" fill="none" stroke="#F0CFCB" stroke-width="5"></circle>
+<circle cx="66" cy="66" r="62" fill="none" stroke="#141414" stroke-width="5" stroke-linecap="round" stroke-dasharray="389.6" stroke-dashoffset="{{dash}}" transform="rotate(-90 66 66)"></circle>
+<circle cx="66" cy="66" r="48" fill="#C8101A"></circle>
+<circle cx="66" cy="66" r="38" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"></circle>
+<text x="66" y="76" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="900" font-size="28" fill="#fff">R</text>
+</svg>
+</button>
+</div>
+<div style="flex: 1"></div>
+<button class="ghost" onClick="{{again}}" style="align-self: flex-start; padding: 0">← Elegir otro sobre</button>
+</sc-if>
+<sc-if value="{{broken}}" hint-placeholder-val="{{false}}">
+<div class="fade" style="display: flex; flex-direction: column; gap: 14px; flex: 1">
+<div class="tk">
+<p class="eb" style="margin: 0; color: #D0101A">{{p.kind}}</p>
+<h2 class="x" style="margin: 8px 0 0; font-size: 36px; line-height: 0.98">{{p.title}}</h2>
+<p style="margin: 8px 0 0; font-size: 13px; line-height: 1.4; color: #5E5452">{{p.cond}}</p>
+<div style="border-top: 2px dashed #F2B8B4; margin: 16px -22px 14px"></div>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px">
+<span class="x" style="font-size: 22px; letter-spacing: 0.06em">{{p.code}}</span>
+<button class="cp" onClick="{{copy}}">{{copyLabel}}</button>
+</div>
+</div>
+<div style="flex: 1"></div>
+<a class="btn" href="https://www.perfumeriasrouge.com">Usar mi cupón →</a>
+<button class="ghost" onClick="{{again}}">Volver a los sobres</button>
+</div>
+</sc-if>
+</div>
+</sc-if>
+</div>
+
+<div class="tape" aria-hidden="true"><div class="tape-in"><span>Black Friday</span><i>×</i><span>27.11</span><i>×</i><span>Jugá y ganá</span><i>×</i><span>Rouge</span><i>×</i><span>Black Friday</span><i>×</i><span>27.11</span><i>×</i><span>Jugá y ganá</span><i>×</i><span>Rouge</span><i>×</i><span>Black Friday</span><i>×</i><span>27.11</span><i>×</i><span>Jugá y ganá</span><i>×</i><span>Rouge</span><i>×</i><span>Black Friday</span><i>×</i><span>27.11</span><i>×</i><span>Jugá y ganá</span><i>×</i><span>Rouge</span><i>×</i></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"storeOff":{"editor":"int","default":15,"min":0,"max":70,"unit":"%","section":"Premios"},"brandOff":{"editor":"int","default":25,"min":0,"max":70,"unit":"%","section":"Premios"},"brandName":{"editor":"text","default":"[MARCA]","section":"Premios"},"giftName":{"editor":"text","default":"Regalo [PRODUCTO]","section":"Premios"},"minPurchase":{"editor":"text","default":"$[MONTO]","section":"Premios"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { chosen: null, prog: 0, broken: false, copied: false };
+  }
+  componentWillUnmount() { clearInterval(this.iv); }
+  press() {
+    if (this.state.broken) return;
+    clearInterval(this.iv);
+    this.iv = setInterval(() => {
+      const p = Math.min(100, this.state.prog + 4);
+      if (p >= 100) { clearInterval(this.iv); this.setState({ prog: 100, broken: true }); }
+      else this.setState({ prog: p });
+    }, 40);
+  }
+  release() {
+    if (this.state.broken) return;
+    clearInterval(this.iv);
+    this.iv = setInterval(() => {
+      const p = Math.max(0, this.state.prog - 8);
+      this.setState({ prog: p });
+      if (p === 0) clearInterval(this.iv);
+    }, 30);
+  }
+  prize(i) {
+    const p = this.props;
+    const min = p.minPurchase ?? '$[MONTO]';
+    if (i === 2) return { kind: 'Regalo con tu compra', title: p.giftName ?? 'Regalo [PRODUCTO]', cond: 'Con compras desde ' + min + '. Válido el 27.11.', code: 'REGALO27' };
+    if (i === 1) return { kind: 'En ' + (p.brandName ?? '[MARCA]'), title: (p.brandOff ?? 25) + '% OFF', cond: 'En toda la marca. Válido el 27.11.', code: 'MARCA27' };
+    return { kind: 'En toda la tienda', title: (p.storeOff ?? 15) + '% OFF', cond: 'Compras desde ' + min + '. Válido el 27.11.', code: 'ROUGE27' };
+  }
+  renderVals() {
+    const s = this.state;
+    const envs = [
+      ['Para toda la tienda', 'Un descuento para usar en lo que quieras'],
+      ['Para tu marca favorita', 'Un descuento extra en ' + (this.props.brandName ?? '[MARCA]')],
+      ['Para un regalo', 'Algo de regalo con tu compra']
+    ];
+    const p = this.prize(s.chosen ?? 0);
+    return {
+      choosing: s.chosen === null,
+      opening: s.chosen !== null,
+      envs: envs.map((e, i) => ({ title: e[0], sub: e[1], pick: () => this.setState({ chosen: i, prog: 0, broken: false, copied: false }) })),
+      chosenTitle: s.chosen !== null ? envs[s.chosen][0] : '',
+      instr: s.broken ? '¡Es tuyo! Tu premio:' : 'Mantené apretado el lacre para romperlo',
+      dash: 389.6 * (1 - s.prog / 100),
+      broken: s.broken,
+      notBroken: !s.broken,
+      p: p,
+      copyLabel: s.copied ? '¡Copiado!' : 'Copiar',
+      press: () => this.press(),
+      release: () => this.release(),
+      copy: () => { try { navigator.clipboard.writeText(p.code); } catch (e) {} this.setState({ copied: true }); },
+      again: () => { clearInterval(this.iv); this.setState({ chosen: null, prog: 0, broken: false }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

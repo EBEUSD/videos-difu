@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Match Rouge</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FDEFEC}
+a{color:#8C1016}a:hover{color:#E0141E}
+.x{font-family:'Archivo',sans-serif;font-stretch:125%;font-weight:900;text-transform:uppercase}
+.eb{font-family:'Archivo',sans-serif;font-stretch:125%;font-weight:700;font-size:11px;letter-spacing:.3em;text-transform:uppercase}
+.hero{position:relative;overflow:hidden;color:#fff;background:repeating-linear-gradient(90deg,rgba(0,0,0,.07) 0 1px,transparent 1px 13px),radial-gradient(circle at 22% 18%,rgba(255,90,96,.85),rgba(255,90,96,0) 55%),linear-gradient(160deg,#D4121B,#A50C13)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 28px;border:none;border-radius:999px;background:#8C1016;color:#fff;font-family:'Archivo',sans-serif;font-stretch:125%;font-weight:800;font-size:14px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;cursor:pointer;box-shadow:0 8px 20px rgba(140,16,22,.25)}
+.btn:hover{background:#A3141B;color:#fff}
+.ghost{background:none;border:none;color:#5E5452;font:500 14px 'Archivo',sans-serif;min-height:44px;cursor:pointer}
+.tk{background:#fff;border-radius:20px;padding:20px 22px;box-shadow:0 10px 30px rgba(176,13,21,.12);border:1px solid #F6D3D0}
+.cp{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid #141010;background:#fff;color:#141010;font-family:'Archivo',sans-serif;font-stretch:125%;font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.tape{background:#141414;color:#fff;overflow:hidden;white-space:nowrap}
+.tape-in{display:inline-flex;gap:26px;padding:12px 0;animation:tape 22s linear infinite;font-family:'Archivo',sans-serif;font-stretch:125%;font-weight:700;font-size:12px;letter-spacing:.22em}
+.tape-in i{color:#E0141E;font-style:normal}
+@keyframes tape{to{transform:translateX(-50%)}}
+.fade{animation:fade .45s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.sw{position:absolute;inset:0;border-radius:22px;padding:22px;box-sizing:border-box;display:flex;flex-direction:column;transition:transform .32s cubic-bezier(.3,.7,.3,1),opacity .32s}
+.sw-front{background:#fff;border:1.5px solid #F0CFCB;box-shadow:0 18px 40px rgba(176,13,21,.14)}
+.sw-back{background:#FBE4E1;border:1.5px solid #F0CFCB;transform:translateY(12px) scale(.94)}
+.sw-l{transform:translateX(-130%) rotate(-16deg);opacity:0}
+.sw-r{transform:translateX(130%) rotate(16deg);opacity:0}
+.act{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .12s}
+.act:active{transform:scale(.9)}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #FDEFEC; color: #141010; font-family: 'Archivo', sans-serif; display: flex; flex-direction: column; overflow: hidden">
+<div class="hero" style="padding: 22px 24px 26px">
+<div style="display: flex; align-items: center; gap: 12px"><span class="eb" style="letter-spacing: 0.45em">Rouge</span><span style="width: 1px; height: 12px; background: rgba(255,255,255,0.5)"></span><span class="eb">● Black Friday 27.11</span></div>
+<h1 class="x" style="margin: 18px 0 0; font-size: 38px; line-height: 0.95">Match<br>Rouge</h1>
+<p style="margin: 10px 0 0; font-size: 14px; line-height: 1.4">Lo que te gusta define tu cupón.</p>
+</div>
+
+<div style="flex: 1; display: flex; flex-direction: column; gap: 16px; padding: 20px 24px 18px">
+<sc-if value="{{playing}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; flex-direction: column; gap: 16px; flex: 1">
+<span class="eb" style="color: #5E5452; letter-spacing: 0.16em; align-self: flex-end">{{pos}} / 6</span>
+<div style="position: relative; flex: 1; min-height: 320px">
+<sc-if value="{{hasNext}}" hint-placeholder-val="{{true}}"><div class="sw sw-back"></div></sc-if>
+<div class="{{frontCls}}">
+<p class="eb" style="margin: 0 0 6px; color: #D0101A">{{cur.cat}}</p>
+<h2 class="x" style="margin: 0; font-size: 26px; line-height: 1">{{cur.title}}</h2>
+<div style="flex: 1; display: flex; align-items: center; justify-content: center">
+<svg width="96" height="128" viewBox="0 0 120 160" fill="none" aria-hidden="true"><rect x="46" y="8" width="28" height="22" rx="3" fill="#141414"></rect><path d="M52 30h16v12H52z" fill="#141414"></path><rect x="18" y="42" width="84" height="110" rx="16" fill="#D0101A"></rect><path d="M34 80h52M34 92h36" stroke="rgba(255,255,255,0.6)" stroke-width="2"></path></svg>
+</div>
+<p style="margin: 0; font-size: 14px; line-height: 1.45; color: #5E5452">{{cur.mood}}</p>
+<p class="eb" style="margin: 10px 0 0; color: #8A7D7A; letter-spacing: 0.14em">{{cur.brand}}</p>
+</div>
+</div>
+<div style="display: flex; justify-content: center; gap: 28px">
+<button class="act" onClick="{{nope}}" aria-label="No es para mí" style="background: #fff; border: 1.5px solid #141010">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#141010" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+</button>
+<button class="act" onClick="{{like}}" aria-label="Me encanta" style="background: #D0101A; border: none; box-shadow: 0 8px 20px rgba(208,16,26,0.3)">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path></svg>
+</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{finished}}" hint-placeholder-val="{{false}}">
+<div class="fade" style="display: flex; flex-direction: column; gap: 14px; flex: 1">
+<div>
+<p class="eb" style="margin: 0 0 6px; color: #D0101A">{{likesLabel}}</p>
+<p class="x" style="margin: 0; font-size: 22px; line-height: 1.05">{{matchTitle}}</p>
+</div>
+<div class="tk">
+<p class="eb" style="margin: 0; color: #D0101A">{{p.kind}}</p>
+<h2 class="x" style="margin: 8px 0 0; font-size: 36px; line-height: 0.98">{{p.title}}</h2>
+<p style="margin: 8px 0 0; font-size: 13px; line-height: 1.4; color: #5E5452">{{p.cond}}</p>
+<div style="border-top: 2px dashed #F2B8B4; margin: 16px -22px 14px"></div>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px">
+<span class="x" style="font-size: 22px; letter-spacing: 0.06em">{{p.code}}</span>
+<button class="cp" onClick="{{copy}}">{{copyLabel}}</button>
+</div>
+</div>
+<p style="margin: 0; font-size: 13px; line-height: 1.45; color: #5E5452">Y además: <strong style="color: #141010">{{giftName}}</strong> con compras desde {{minPurchase}}.</p>
+<div style="flex: 1"></div>
+<a class="btn" href="https://www.perfumeriasrouge.com">Ver mi match →</a>
+<button class="ghost" onClick="{{restart}}">Volver a empezar</button>
+</div>
+</sc-if>
+</div>
+
+<div class="tape" aria-hidden="true"><div class="tape-in"><span>Black Friday</span><i>×</i><span>27.11</span><i>×</i><span>Jugá y ganá</span><i>×</i><span>Rouge</span><i>×</i><span>Black Friday</span><i>×</i><span>27.11</span><i>×</i><span>Jugá y ganá</span><i>×</i><span>Rouge</span><i>×</i><span>Black Friday</span><i>×</i><span>27.11</span><i>×</i><span>Jugá y ganá</span><i>×</i><span>Rouge</span><i>×</i><span>Black Friday</span><i>×</i><span>27.11</span><i>×</i><span>Jugá y ganá</span><i>×</i><span>Rouge</span><i>×</i></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"storeOff":{"editor":"int","default":10,"min":0,"max":70,"unit":"%","section":"Premios"},"brandOff":{"editor":"int","default":20,"min":0,"max":70,"unit":"%","section":"Premios"},"giftName":{"editor":"text","default":"Regalo [PRODUCTO]","section":"Premios"},"minPurchase":{"editor":"text","default":"$[MONTO]","section":"Premios"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { idx: 0, likes: [], fly: '', copied: false };
+  }
+  componentWillUnmount() { clearTimeout(this.t); }
+  cards() {
+    return [
+      { cat: 'Fragancia', title: 'Floral y luminosa', mood: 'Para las que dejan una estela suave y femenina.', brand: '[MARCA 1]' },
+      { cat: 'Maquillaje', title: 'Labios rojos intensos', mood: 'Un clásico que nunca falla, de día o de noche.', brand: '[MARCA 2]' },
+      { cat: 'Skincare', title: 'Piel glow todo el año', mood: 'Sérums y cremas para una piel que brilla sola.', brand: '[MARCA 3]' },
+      { cat: 'Fragancia', title: 'Amaderada y magnética', mood: 'Maderas nobles para quienes no pasan desapercibidos.', brand: '[MARCA 4]' },
+      { cat: 'Maquillaje', title: 'Mirada de impacto', mood: 'Máscaras y delineados que hablan por vos.', brand: '[MARCA 5]' },
+      { cat: 'Cuidado', title: 'Ritual de baño y cuerpo', mood: 'Texturas y aromas para tu momento propio.', brand: '[MARCA 6]' }
+    ];
+  }
+  swipe(dir) {
+    const s = this.state;
+    if (s.fly || s.idx >= 6) return;
+    const likes = dir === 'r' ? s.likes.concat(s.idx) : s.likes;
+    this.setState({ fly: dir, likes: likes });
+    this.t = setTimeout(() => this.setState({ idx: this.state.idx + 1, fly: '' }), 330);
+  }
+  renderVals() {
+    const s = this.state;
+    const C = this.cards();
+    const done = s.idx >= 6;
+    const cur = C[Math.min(s.idx, 5)];
+    const top = s.likes.length ? C[s.likes[0]] : null;
+    const min = this.props.minPurchase ?? '$[MONTO]';
+    const p = top
+      ? { kind: 'En ' + top.brand, title: (this.props.brandOff ?? 20) + '% OFF', cond: 'Tu match: ' + top.title.toLowerCase() + '. Válido el 27.11.', code: 'MATCH27' }
+      : { kind: 'En toda la tienda', title: (this.props.storeOff ?? 10) + '% OFF', cond: 'Compras desde ' + min + '. Válido el 27.11.', code: 'ROUGE27' };
+    return {
+      playing: !done,
+      finished: done,
+      pos: Math.min(s.idx + 1, 6),
+      cur: cur,
+      hasNext: s.idx < 5,
+      frontCls: 'sw sw-front' + (s.fly === 'l' ? ' sw-l' : s.fly === 'r' ? ' sw-r' : ''),
+      like: () => this.swipe('r'),
+      nope: () => this.swipe('l'),
+      likesLabel: s.likes.length + ' de 6 te encantaron',
+      matchTitle: top ? 'Tu match: ' + top.title : 'Te gusta un poco de todo',
+      p: p,
+      giftName: this.props.giftName ?? 'Regalo [PRODUCTO]',
+      minPurchase: min,
+      copyLabel: s.copied ? '¡Copiado!' : 'Copiar',
+      copy: () => { try { navigator.clipboard.writeText(p.code); } catch (e) {} this.setState({ copied: true }); },
+      restart: () => { clearTimeout(this.t); this.setState({ idx: 0, likes: [], fly: '', copied: false }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

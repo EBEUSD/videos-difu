@@ -1,0 +1,226 @@
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Landing "¡Ya sos parte de Rouge!" (confirmación de suscripción, Navidad 2026) para el bloque Sandbox de VTEX.
+         Imágenes en el file manager de VTEX (el CDN las entrega en webp y achicadas con ?width=):
+           - fotos (árbol + bolsa, una sola imagen 1927×472, corte en x=958): en celular se muestra la misma imagen dos veces,
+             recortada en dos cuadrados con object-position (árbol | bolsa), lado a lado
+           - fondo crema con ROUGE en relieve abajo (1970×1556): va de fondo, pegado abajo -->
+    <link rel="preconnect" href="https://rougeb2car.vtexassets.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Serif con remates en cuña como la del diseño. Los títulos llevan un trazo fino para darles el peso del diseño -->
+    <link href="https://fonts.googleapis.com/css2?family=Marcellus&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <style>
+        @font-face {
+            font-family: 'Basis Grotesque';
+            src: url('https://cdn.jsdelivr.net/gh/EBEUSD/videos-difu@main/servicios-difu/fonts/BasisGrotesqueArabicPro-Medium.woff2') format('woff2');
+            font-weight: 500;
+            font-display: swap
+        }
+
+        html,
+        body {
+            margin: 0 !important;
+            padding: 0 !important;
+            background: #F9EADD;
+            overflow-x: hidden;
+            max-width: 100%
+        }
+
+        .bv {
+            width: 100%;
+            /* el fondo se baja 2,5vw para que el ROUGE en relieve quede casi en el borde; ocupa ~12,5vw de alto
+               y el padding de abajo le deja ese lugar */
+            padding-bottom: calc(12.5vw + 28px);
+            background: #F9EADD url('https://rougeb2car.vtexassets.com/assets/vtex.file-manager-graphql/images/f5e84ce9-ce91-4cdd-9910-4139be40e764___61ae06ed7df14cea918186199554c2d2.png?width=1970&aspect=true') center bottom -2.5vw / 100% auto no-repeat;
+            color: #7A0A12;
+            text-align: center;
+            font-family: 'Marcellus', Georgia, serif;
+            -webkit-text-size-adjust: 100%
+        }
+
+        .bv *,
+        .bv *::before,
+        .bv *::after {
+            box-sizing: border-box
+        }
+
+        .bv-head {
+            padding: 40px 20px 18px
+        }
+
+        .bv-kick {
+            margin: 0 0 4px;
+            font-size: 17px;
+            letter-spacing: 0;
+            text-transform: uppercase;
+            opacity: .85
+        }
+
+        .bv-h1,
+        .bv-h2 {
+            margin: 0;
+            font-weight: 400;
+            line-height: 1.1;
+            text-transform: uppercase
+        }
+
+        .bv-h1 {
+            font-size: 36px;
+            letter-spacing: -.02em;
+            -webkit-text-stroke: .028em #7A0A12
+        }
+
+        .bv-fotos {
+            display: flex;
+            margin: 0
+        }
+
+        .bv-fotos img {
+            display: block;
+            width: 100%;
+            height: auto
+        }
+
+        .bv-fotos .bv-mb {
+            display: none
+        }
+
+        .bv-gift {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 22px 20px 0
+        }
+
+        .bv-star {
+            width: 30px;
+            height: 30px;
+            margin-bottom: 14px;
+            fill: #7A0A12
+        }
+
+        .bv-sub {
+            margin: 0 0 2px;
+            font-size: 21px;
+            letter-spacing: -.02em;
+            opacity: .85
+        }
+
+        .bv-h2 {
+            font-size: 38px;
+            letter-spacing: -.02em;
+            -webkit-text-stroke: .028em #7A0A12
+        }
+
+        .bv-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 16px;
+            min-height: 34px;
+            padding: 0 14px;
+            background: #000000;
+            color: #FFFFFF;
+            font-family: 'Basis Grotesque', 'Helvetica Neue', Arial, sans-serif;
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: .04em;
+            text-transform: uppercase;
+            text-decoration: none;
+            transition: background .2s
+        }
+
+        .bv-btn:hover {
+            background: #7A0A12
+        }
+
+        .bv-btn:focus-visible {
+            outline: 2px solid #7A0A12;
+            outline-offset: 3px
+        }
+
+        @media (max-width:700px) {
+            .bv-head {
+                padding: 28px 20px 14px
+            }
+
+            .bv-kick {
+                font-size: 14px
+            }
+
+            .bv-h1 {
+                font-size: 28px
+            }
+
+            /* fotos lado a lado, cada una recortada en cuadrado: árbol a la izquierda, bolsa a la derecha */
+            .bv-fotos img {
+                width: 50%;
+                aspect-ratio: 1 / 1;
+                object-fit: cover;
+                object-position: 17% 0
+            }
+
+            .bv-fotos .bv-mb {
+                display: block;
+                object-position: 80% 0
+            }
+
+            .bv-gift {
+                padding-top: 18px
+            }
+
+            .bv-star {
+                margin-bottom: 10px
+            }
+
+            .bv-sub {
+                font-size: 17px
+            }
+
+            .bv-h2 {
+                font-size: 30px
+            }
+
+            .bv-btn {
+                min-height: 44px;
+                padding: 0 22px;
+                font-size: 12px
+            }
+
+            .bv {
+                padding-bottom: calc(12.5vw + 32px);
+                background-image: url('https://rougeb2car.vtexassets.com/assets/vtex.file-manager-graphql/images/f5e84ce9-ce91-4cdd-9910-4139be40e764___61ae06ed7df14cea918186199554c2d2.png?width=800&aspect=true')
+            }
+        }
+
+        @media (prefers-reduced-motion:reduce) {
+            .bv-btn {
+                transition: none
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="bv">
+        <header class="bv-head">
+            <p class="bv-kick">Listo</p>
+            <h1 class="bv-h1">¡Ya sos parte de Rouge!</h1>
+        </header>
+
+        <div class="bv-fotos">
+            <img src="https://rougeb2car.vtexassets.com/assets/vtex.file-manager-graphql/images/591644e0-3fde-4b08-abe9-7fac9f47bb8b___5f610ac52784d4352c8bd11b0ef2cdc8.png" srcset="https://rougeb2car.vtexassets.com/assets/vtex.file-manager-graphql/images/591644e0-3fde-4b08-abe9-7fac9f47bb8b___5f610ac52784d4352c8bd11b0ef2cdc8.png?width=1000&aspect=true 1000w, https://rougeb2car.vtexassets.com/assets/vtex.file-manager-graphql/images/591644e0-3fde-4b08-abe9-7fac9f47bb8b___5f610ac52784d4352c8bd11b0ef2cdc8.png?width=1440&aspect=true 1440w, https://rougeb2car.vtexassets.com/assets/vtex.file-manager-graphql/images/591644e0-3fde-4b08-abe9-7fac9f47bb8b___5f610ac52784d4352c8bd11b0ef2cdc8.png 1927w" sizes="(max-width:700px) 205vw, 100vw" width="1927" height="472" alt="Árbol de Navidad con bolsas Rouge y bolsa de regalo Rouge con luces navideñas">
+            <img class="bv-mb" src="https://rougeb2car.vtexassets.com/assets/vtex.file-manager-graphql/images/591644e0-3fde-4b08-abe9-7fac9f47bb8b___5f610ac52784d4352c8bd11b0ef2cdc8.png" srcset="https://rougeb2car.vtexassets.com/assets/vtex.file-manager-graphql/images/591644e0-3fde-4b08-abe9-7fac9f47bb8b___5f610ac52784d4352c8bd11b0ef2cdc8.png?width=1000&aspect=true 1000w, https://rougeb2car.vtexassets.com/assets/vtex.file-manager-graphql/images/591644e0-3fde-4b08-abe9-7fac9f47bb8b___5f610ac52784d4352c8bd11b0ef2cdc8.png?width=1440&aspect=true 1440w, https://rougeb2car.vtexassets.com/assets/vtex.file-manager-graphql/images/591644e0-3fde-4b08-abe9-7fac9f47bb8b___5f610ac52784d4352c8bd11b0ef2cdc8.png 1927w" sizes="(max-width:700px) 205vw, 100vw" width="1927" height="472" alt="" aria-hidden="true">
+        </div>
+
+        <section class="bv-gift">
+            <svg class="bv-star" viewBox="0 0 28 28" aria-hidden="true"><path d="M14 0C14.3 9.5 14.9 12.6 28 14 14.9 15.4 14.3 18.5 14 28 13.7 18.5 13.1 15.4 0 14 13.1 12.6 13.7 9.5 14 0Z" /></svg>
+            <p class="bv-sub">Revisá tu mail, te espera un</p>
+            <h2 class="bv-h2">Regalo de bienvenida</h2>
+            <a class="bv-btn" href="https://www.perfumeriasrouge.com/" target="_top">Ir a la tienda</a>
+        </section>
+    </main>
+</body>

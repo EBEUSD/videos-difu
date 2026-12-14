@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Tatetí vs. la Bomba</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FDEFEC}
+a{color:#8C1016}a:hover{color:#E0141E}
+.x{font-family:'Archivo',sans-serif;font-stretch:125%;font-weight:900;text-transform:uppercase}
+.eb{font-family:'Archivo',sans-serif;font-stretch:125%;font-weight:700;font-size:11px;letter-spacing:.3em;text-transform:uppercase}
+.hero{position:relative;overflow:hidden;color:#fff;background:repeating-linear-gradient(90deg,rgba(0,0,0,.07) 0 1px,transparent 1px 13px),radial-gradient(circle at 22% 18%,rgba(255,90,96,.85),rgba(255,90,96,0) 55%),linear-gradient(160deg,#D4121B,#A50C13)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 28px;border:none;border-radius:999px;background:#8C1016;color:#fff;font-family:'Archivo',sans-serif;font-stretch:125%;font-weight:800;font-size:14px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;cursor:pointer;box-shadow:0 8px 20px rgba(140,16,22,.25)}
+.btn:hover{background:#A3141B;color:#fff}
+.ghost{background:none;border:none;color:#5E5452;font:500 14px 'Archivo',sans-serif;min-height:44px;cursor:pointer}
+.tk{background:#fff;border-radius:20px;padding:20px 22px;box-shadow:0 10px 30px rgba(176,13,21,.12);border:1px solid #F6D3D0}
+.cp{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid #141010;background:#fff;color:#141010;font-family:'Archivo',sans-serif;font-stretch:125%;font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.tape{background:#141414;color:#fff;overflow:hidden;white-space:nowrap}
+.tape-in{display:inline-flex;gap:26px;padding:12px 0;animation:tape 22s linear infinite;font-family:'Archivo',sans-serif;font-stretch:125%;font-weight:700;font-size:12px;letter-spacing:.22em}
+.tape-in i{color:#E0141E;font-style:normal}
+@keyframes tape{to{transform:translateX(-50%)}}
+.fade{animation:fade .45s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.cell{height:96px;border-radius:16px;border:1.5px solid #F0CFCB;background:#fff;display:flex;align-items:center;justify-content:center;font-family:'Archivo',sans-serif;font-stretch:125%;font-weight:900;font-size:46px;cursor:pointer;padding:0;transition:border-color .2s,background .2s}
+.cell:hover{border-color:#D0101A}
+.c-x{color:#E0141E;animation:pop .25s ease}
+.c-o{color:#141414;animation:pop .25s ease}
+.c-win{background:#FFE3E1;border-color:#E0141E}
+@keyframes pop{0%{transform:scale(.5)}70%{transform:scale(1.12)}100%{transform:none}}
+.lad{display:flex;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:12px;border:1px solid #F0CFCB;background:#fff;font:500 13px 'Archivo',sans-serif;color:#5E5452}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #FDEFEC; color: #141010; font-family: 'Archivo', sans-serif; display: flex; flex-direction: column; overflow: hidden">
+<div class="hero" style="padding: 22px 24px 26px">
+<div style="display: flex; align-items: center; gap: 12px"><span class="eb" style="letter-spacing: 0.45em">Rouge</span><span style="width: 1px; height: 12px; background: rgba(255,255,255,0.5)"></span><span class="eb">● Black Friday 27.11</span></div>
+<h1 class="x" style="margin: 18px 0 0; font-size: 38px; line-height: 0.95">Tatetí<br>vs. la bomba</h1>
+<p style="margin: 10px 0 0; font-size: 14px; line-height: 1.4">Ganale a la Bomba y llevate el mejor premio. Vos sos la X roja.</p>
+</div>
+
+<div style="flex: 1; display: flex; flex-direction: column; gap: 16px; padding: 22px 24px 20px">
+<sc-if value="{{playing}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; flex-direction: column; gap: 16px; flex: 1">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<p class="x" style="margin: 0; font-size: 16px">{{status}}</p>
+<p class="eb" style="margin: 0; color: #5E5452; letter-spacing: 0.16em">Partida {{game}}</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{cells}}" as="c" hint-placeholder-count="9"><button class="{{c.cls}}" onClick="{{c.play}}" aria-label="{{c.aria}}">{{c.mark}}</button></sc-for>
+</div>
+<div style="flex: 1"></div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div class="lad"><span>Ganás</span><strong style="color: #141010">Regalo con compra</strong></div>
+<div class="lad"><span>Empate</span><strong style="color: #141010">{{brandShort}}</strong></div>
+<div class="lad"><span>Gana la Bomba</span><strong style="color: #141010">{{storeShort}}</strong></div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{over}}" hint-placeholder-val="{{false}}">
+<div class="fade" style="display: flex; flex-direction: column; gap: 14px; flex: 1">
+<p class="x" style="margin: 0; font-size: 20px; line-height: 1.1">{{headline}}</p>
+<div class="tk">
+<p class="eb" style="margin: 0; color: #D0101A">{{p.kind}}</p>
+<h2 class="x" style="margin: 8px 0 0; font-size: 36px; line-height: 0.98">{{p.title}}</h2>
+<p style="margin: 8px 0 0; font-size: 13px; line-height: 1.4; color: #5E5452">{{p.cond}}</p>
+<div style="border-top: 2px dashed #F2B8B4; margin: 16px -22px 14px"></div>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px">
+<span class="x" style="font-size: 22px; letter-spacing: 0.06em">{{p.code}}</span>
+<button class="cp" onClick="{{copy}}">{{copyLabel}}</button>
+</div>
+</div>
+<p style="margin: 0; font-size: 13px; color: #5E5452">Podés volver a jugar: siempre te queda el mejor premio.</p>
+<div style="flex: 1"></div>
+<a class="btn" href="https://www.perfumeriasrouge.com">Usar mi cupón →</a>
+<button class="ghost" onClick="{{again}}">Jugar otra partida</button>
+</div>
+</sc-if>
+</div>
+
+<div class="tape" aria-hidden="true"><div class="tape-in"><span>Black Friday</span><i>×</i><span>27.11</span><i>×</i><span>Jugá y ganá</span><i>×</i><span>Rouge</span><i>×</i><span>Black Friday</span><i>×</i><span>27.11</span><i>×</i><span>Jugá y ganá</span><i>×</i><span>Rouge</span><i>×</i><span>Black Friday</span><i>×</i><span>27.11</span><i>×</i><span>Jugá y ganá</span><i>×</i><span>Rouge</span><i>×</i><span>Black Friday</span><i>×</i><span>27.11</span><i>×</i><span>Jugá y ganá</span><i>×</i><span>Rouge</span><i>×</i></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"storeOff":{"editor":"int","default":15,"min":0,"max":70,"unit":"%","section":"Premios"},"brandOff":{"editor":"int","default":25,"min":0,"max":70,"unit":"%","section":"Premios"},"brandName":{"editor":"text","default":"[MARCA]","section":"Premios"},"giftName":{"editor":"text","default":"Regalo [PRODUCTO]","section":"Premios"},"minPurchase":{"editor":"text","default":"$[MONTO]","section":"Premios"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { b: ['', '', '', '', '', '', '', '', ''], busy: false, result: null, line: [], best: 0, game: 1, showResult: false, copied: false };
+  }
+  componentWillUnmount() { clearTimeout(this.t); }
+  check(b) {
+    const LINES = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+    for (const l of LINES) { if (b[l[0]] && b[l[0]] === b[l[1]] && b[l[0]] === b[l[2]]) return { w: b[l[0]], line: l }; }
+    if (b.every((v) => v)) return { w: 'draw', line: [] };
+    return null;
+  }
+  finish(res) {
+    const r = res.w === 'X' ? 'win' : res.w === 'O' ? 'lose' : 'draw';
+    const tier = r === 'win' ? 3 : r === 'draw' ? 2 : 1;
+    this.setState({ result: r, line: res.line, best: Math.max(this.state.best, tier), busy: false });
+    this.t = setTimeout(() => this.setState({ showResult: true }), 900);
+  }
+  cpuMove(b) {
+    const free = b.map((v, i) => (v ? -1 : i)).filter((i) => i >= 0);
+    const tryFor = (m) => { for (const i of free) { const c = b.slice(); c[i] = m; const r = this.check(c); if (r && r.w === m) return i; } return -1; };
+    let m = tryFor('O');
+    if (m < 0 && Math.random() > 0.3) m = tryFor('X');
+    if (m < 0 && !b[4]) m = 4;
+    if (m < 0) m = free[Math.floor(Math.random() * free.length)];
+    return m;
+  }
+  play(i) {
+    const s = this.state;
+    if (s.b[i] || s.busy || s.result) return;
+    const b = s.b.slice(); b[i] = 'X';
+    const r = this.check(b);
+    if (r) { this.setState({ b: b }); this.finish(r); return; }
+    this.setState({ b: b, busy: true });
+    this.t = setTimeout(() => {
+      const b2 = this.state.b.slice();
+      b2[this.cpuMove(b2)] = 'O';
+      const r2 = this.check(b2);
+      this.setState({ b: b2, busy: false });
+      if (r2) this.finish(r2);
+    }, 500);
+  }
+  prize(t) {
+    const p = this.props;
+    const min = p.minPurchase ?? '$[MONTO]';
+    if (t === 3) return { kind: 'Regalo con tu compra', title: p.giftName ?? 'Regalo [PRODUCTO]', cond: 'Con compras desde ' + min + '. Válido el 27.11.', code: 'REGALO27' };
+    if (t === 2) return { kind: 'En ' + (p.brandName ?? '[MARCA]'), title: (p.brandOff ?? 25) + '% OFF', cond: 'En toda la marca. Válido el 27.11.', code: 'MARCA27' };
+    return { kind: 'En toda la tienda', title: (p.storeOff ?? 15) + '% OFF', cond: 'Compras desde ' + min + '. Válido el 27.11.', code: 'ROUGE27' };
+  }
+  renderVals() {
+    const s = this.state;
+    const p = this.prize(Math.max(1, s.best));
+    let status = s.busy ? 'La Bomba piensa…' : 'Tu turno';
+    if (s.result === 'win') status = '¡Ganaste!';
+    if (s.result === 'lose') status = 'Ganó la Bomba';
+    if (s.result === 'draw') status = 'Empate';
+    const heads = { win: '¡Le ganaste a la Bomba! Tu premio:', draw: 'Empate. Tu premio:', lose: 'Esta vez ganó la Bomba, pero igual te llevás:' };
+    return {
+      cells: s.b.map((v, i) => ({
+        mark: v,
+        aria: v ? (v === 'X' ? 'Tu X' : 'O de la Bomba') : 'Casilla libre ' + (i + 1),
+        cls: 'cell' + (v === 'X' ? ' c-x' : v === 'O' ? ' c-o' : '') + (s.line.indexOf(i) >= 0 ? ' c-win' : ''),
+        play: () => this.play(i)
+      })),
+      status: status,
+      game: s.game,
+      playing: !s.showResult,
+      over: s.showResult,
+      headline: heads[s.result] || '',
+      brandShort: (this.props.brandOff ?? 25) + '% en ' + (this.props.brandName ?? '[MARCA]'),
+      storeShort: (this.props.storeOff ?? 15) + '% en la tienda',
+      p: p,
+      copyLabel: s.copied ? '¡Copiado!' : 'Copiar',
+      copy: () => { try { navigator.clipboard.writeText(p.code); } catch (e) {} this.setState({ copied: true }); },
+      again: () => { clearTimeout(this.t); this.setState({ b: ['', '', '', '', '', '', '', '', ''], busy: false, result: null, line: [], game: s.game + 1, showResult: false }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Ordená la palabra</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FDEFEC}
+a{color:#8C1016}a:hover{color:#E0141E}
+.x{font-family:'Archivo',sans-serif;font-stretch:125%;font-weight:900;text-transform:uppercase}
+.eb{font-family:'Archivo',sans-serif;font-stretch:125%;font-weight:700;font-size:11px;letter-spacing:.3em;text-transform:uppercase}
+.hero{position:relative;overflow:hidden;color:#fff;background:repeating-linear-gradient(90deg,rgba(0,0,0,.07) 0 1px,transparent 1px 13px),radial-gradient(circle at 22% 18%,rgba(255,90,96,.85),rgba(255,90,96,0) 55%),linear-gradient(160deg,#D4121B,#A50C13)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 28px;border:none;border-radius:999px;background:#8C1016;color:#fff;font-family:'Archivo',sans-serif;font-stretch:125%;font-weight:800;font-size:14px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;cursor:pointer;box-shadow:0 8px 20px rgba(140,16,22,.25)}
+.btn:hover{background:#A3141B;color:#fff}
+.ghost{background:none;border:none;color:#5E5452;font:500 14px 'Archivo',sans-serif;min-height:44px;cursor:pointer}
+.tk{background:#fff;border-radius:20px;padding:20px 22px;box-shadow:0 10px 30px rgba(176,13,21,.12);border:1px solid #F6D3D0}
+.cp{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid #141010;background:#fff;color:#141010;font-family:'Archivo',sans-serif;font-stretch:125%;font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.tape{background:#141414;color:#fff;overflow:hidden;white-space:nowrap}
+.tape-in{display:inline-flex;gap:26px;padding:12px 0;animation:tape 22s linear infinite;font-family:'Archivo',sans-serif;font-stretch:125%;font-weight:700;font-size:12px;letter-spacing:.22em}
+.tape-in i{color:#E0141E;font-style:normal}
+@keyframes tape{to{transform:translateX(-50%)}}
+.fade{animation:fade .45s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.lad{display:flex;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:12px;border:1px solid #F0CFCB;background:#fff;font:500 13px 'Archivo',sans-serif;color:#5E5452}
+.slot{flex:1;height:52px;border-radius:10px;border:2px dashed #EBB7B3;display:flex;align-items:center;justify-content:center;font-family:'Archivo',sans-serif;font-stretch:125%;font-weight:900;font-size:24px;color:#141010;transition:all .2s}
+.slot-on{border:2px solid #D0101A;background:#fff;animation:pop .25s ease}
+@keyframes pop{0%{transform:scale(.8)}70%{transform:scale(1.08)}100%{transform:none}}
+.tile{height:68px;border-radius:14px;border:none;background:#141414;color:#fff;font-family:'Archivo',sans-serif;font-stretch:125%;font-weight:900;font-size:28px;cursor:pointer;box-shadow:0 4px 0 #000;transition:transform .1s,opacity .2s,background .2s}
+.tile:active{transform:translateY(3px);box-shadow:0 1px 0 #000}
+.tile-used{opacity:0;pointer-events:none;transform:scale(.6)}
+.tile-bad{background:#E0141E;animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #FDEFEC; color: #141010; font-family: 'Archivo', sans-serif; display: flex; flex-direction: column; overflow: hidden">
+<div class="hero" style="padding: 22px 24px 26px">
+<div style="display: flex; align-items: center; gap: 12px"><span class="eb" style="letter-spacing: 0.45em">Rouge</span><span style="width: 1px; height: 12px; background: rgba(255,255,255,0.5)"></span><span class="eb">● Black Friday 27.11</span></div>
+<h1 class="x" style="margin: 18px 0 0; font-size: 38px; line-height: 0.95">Ordená<br>la palabra</h1>
+<p style="margin: 10px 0 0; font-size: 14px; line-height: 1.4">Tocá las letras en orden. Cuanto más rápido, mejor tu cupón.</p>
+</div>
+
+<div style="flex: 1; display: flex; flex-direction: column; gap: 16px; padding: 22px 24px 20px">
+<sc-if value="{{notDone}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; flex-direction: column; gap: 16px; flex: 1">
+<div style="display: flex; justify-content: space-between; align-items: flex-end">
+<p style="margin: 0; font-size: 13px; line-height: 1.4; color: #5E5452; max-width: 200px">{{hint}}</p>
+<div style="text-align: right"><div class="x" style="font-size: 40px; line-height: 1; font-variant-numeric: tabular-nums">{{time}}</div><div class="eb" style="font-size: 10px; color: #5E5452; margin-top: 4px">Segundos</div></div>
+</div>
+<div style="display: flex; gap: 6px">
+<sc-for list="{{slots}}" as="s" hint-placeholder-count="7"><div class="{{s.cls}}">{{s.ch}}</div></sc-for>
+</div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; position: relative">
+<sc-for list="{{tiles}}" as="t" hint-placeholder-count="7"><button class="{{t.cls}}" onClick="{{t.tap}}" aria-label="Letra {{t.ch}}">{{t.ch}}</button></sc-for>
+<sc-if value="{{isIntro}}" hint-placeholder-val="{{true}}">
+<div style="position: absolute; inset: -4px; border-radius: 16px; background: rgba(253,239,236,0.92); display: flex; align-items: center; justify-content: center">
+<button class="btn" onClick="{{start}}">Empezar</button>
+</div>
+</sc-if>
+</div>
+<div style="flex: 1"></div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div class="lad"><span>Hasta {{g3}} s</span><strong style="color: #141010">Regalo con compra</strong></div>
+<div class="lad"><span>Hasta {{g2}} s</span><strong style="color: #141010">{{brandShort}}</strong></div>
+<div class="lad"><span>Más de {{g2}} s</span><strong style="color: #141010">{{storeShort}}</strong></div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isDone}}" hint-placeholder-val="{{false}}">
+<div class="fade" style="display: flex; flex-direction: column; gap: 14px; flex: 1">
+<p class="x" style="margin: 0; font-size: 20px; line-height: 1.1">{{headline}}</p>
+<div class="tk">
+<p class="eb" style="margin: 0; color: #D0101A">{{p.kind}}</p>
+<h2 class="x" style="margin: 8px 0 0; font-size: 36px; line-height: 0.98">{{p.title}}</h2>
+<p style="margin: 8px 0 0; font-size: 13px; line-height: 1.4; color: #5E5452">{{p.cond}}</p>
+<div style="border-top: 2px dashed #F2B8B4; margin: 16px -22px 14px"></div>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px">
+<span class="x" style="font-size: 22px; letter-spacing: 0.06em">{{p.code}}</span>
+<button class="cp" onClick="{{copy}}">{{copyLabel}}</button>
+</div>
+</div>
+<div style="flex: 1"></div>
+<a class="btn" href="https://www.perfumeriasrouge.com">Usar mi cupón →</a>
+<button class="ghost" onClick="{{start}}">Jugar de nuevo</button>
+</div>
+</sc-if>
+</div>
+
+<div class="tape" aria-hidden="true"><div class="tape-in"><span>Black Friday</span><i>×</i><span>27.11</span><i>×</i><span>Jugá y ganá</span><i>×</i><span>Rouge</span><i>×</i><span>Black Friday</span><i>×</i><span>27.11</span><i>×</i><span>Jugá y ganá</span><i>×</i><span>Rouge</span><i>×</i><span>Black Friday</span><i>×</i><span>27.11</span><i>×</i><span>Jugá y ganá</span><i>×</i><span>Rouge</span><i>×</i><span>Black Friday</span><i>×</i><span>27.11</span><i>×</i><span>Jugá y ganá</span><i>×</i><span>Rouge</span><i>×</i></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"word":{"editor":"text","default":"PERFUME","section":"Juego"},"hint":{"editor":"text","default":"Pista: tiene notas de salida, corazón y fondo.","section":"Juego"},"giftSecs":{"editor":"int","default":6,"min":2,"max":30,"unit":"s","section":"Juego"},"brandSecs":{"editor":"int","default":12,"min":3,"max":60,"unit":"s","section":"Juego"},"storeOff":{"editor":"int","default":15,"min":0,"max":70,"unit":"%","section":"Premios"},"brandOff":{"editor":"int","default":25,"min":0,"max":70,"unit":"%","section":"Premios"},"brandName":{"editor":"text","default":"[MARCA]","section":"Premios"},"giftName":{"editor":"text","default":"Regalo [PRODUCTO]","section":"Premios"},"minPurchase":{"editor":"text","default":"$[MONTO]","section":"Premios"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { phase: 'intro', tiles: this.shuffle(), filled: 0, elapsed: 0, bad: -1, copied: false };
+  }
+  componentWillUnmount() { clearInterval(this.iv); clearTimeout(this.bt); }
+  word() { return String(this.props.word ?? 'PERFUME').toUpperCase().replace(/\s/g, '').slice(0, 8) || 'PERFUME'; }
+  shuffle() {
+    const w = this.word();
+    let a;
+    do {
+      a = w.split('');
+      for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; }
+    } while (a.join('') === w && w.length > 1);
+    return a.map((ch) => ({ ch: ch, used: false }));
+  }
+  start() {
+    clearInterval(this.iv);
+    this.t0 = Date.now();
+    this.setState({ phase: 'play', tiles: this.shuffle(), filled: 0, elapsed: 0, bad: -1, copied: false });
+    this.iv = setInterval(() => this.setState({ elapsed: Date.now() - this.t0 }), 100);
+  }
+  tap(i) {
+    const s = this.state;
+    if (s.phase !== 'play' || s.tiles[i].used) return;
+    const w = this.word();
+    if (s.tiles[i].ch === w[s.filled]) {
+      const tiles = s.tiles.slice();
+      tiles[i] = { ch: tiles[i].ch, used: true };
+      const filled = s.filled + 1;
+      if (filled === w.length) { clearInterval(this.iv); this.setState({ tiles: tiles, filled: filled, phase: 'done', elapsed: Date.now() - this.t0 }); }
+      else this.setState({ tiles: tiles, filled: filled });
+    } else {
+      this.t0 -= 1000;
+      this.setState({ bad: i });
+      clearTimeout(this.bt);
+      this.bt = setTimeout(() => this.setState({ bad: -1 }), 320);
+    }
+  }
+  prize(t) {
+    const p = this.props;
+    const min = p.minPurchase ?? '$[MONTO]';
+    if (t === 3) return { kind: 'Regalo con tu compra', title: p.giftName ?? 'Regalo [PRODUCTO]', cond: 'Con compras desde ' + min + '. Válido el 27.11.', code: 'REGALO27' };
+    if (t === 2) return { kind: 'En ' + (p.brandName ?? '[MARCA]'), title: (p.brandOff ?? 25) + '% OFF', cond: 'En toda la marca. Válido el 27.11.', code: 'MARCA27' };
+    return { kind: 'En toda la tienda', title: (p.storeOff ?? 15) + '% OFF', cond: 'Compras desde ' + min + '. Válido el 27.11.', code: 'ROUGE27' };
+  }
+  renderVals() {
+    const s = this.state;
+    const w = this.word();
+    const g3 = this.props.giftSecs ?? 6, g2 = this.props.brandSecs ?? 12;
+    const secs = s.elapsed / 1000;
+    const tier = secs <= g3 ? 3 : secs <= g2 ? 2 : 1;
+    const p = this.prize(tier);
+    return {
+      hint: this.props.hint ?? 'Pista: tiene notas de salida, corazón y fondo.',
+      time: secs.toFixed(1),
+      slots: w.split('').map((ch, i) => ({ ch: i < s.filled ? ch : '', cls: i < s.filled ? 'slot slot-on' : 'slot' })),
+      tiles: s.tiles.map((t, i) => ({ ch: t.ch, cls: 'tile' + (t.used ? ' tile-used' : '') + (s.bad === i ? ' tile-bad' : ''), tap: () => this.tap(i) })),
+      g3: g3, g2: g2,
+      brandShort: (this.props.brandOff ?? 25) + '% en ' + (this.props.brandName ?? '[MARCA]'),
+      storeShort: (this.props.storeOff ?? 15) + '% en la tienda',
+      isIntro: s.phase === 'intro',
+      notDone: s.phase !== 'done',
+      isDone: s.phase === 'done',
+      headline: '¡' + w + ' en ' + secs.toFixed(1) + ' s! Tu premio:',
+      p: p,
+      copyLabel: s.copied ? '¡Copiado!' : 'Copiar',
+      start: () => this.start(),
+      copy: () => { try { navigator.clipboard.writeText(p.code); } catch (e) {} this.setState({ copied: true }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

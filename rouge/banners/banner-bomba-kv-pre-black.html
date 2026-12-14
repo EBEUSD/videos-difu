@@ -1,0 +1,802 @@
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Ofertas Bomba con la KV de PRE BLACK FRIDAY: rojo con "BLACK FRIDAY" en relieve, negro, crema y tipografía condensada.
+         Anton (titulares y números) y Archivo (rótulos) desde Google Fonts, woff2. El relieve y el papel son CSS/SVG: no hay imágenes. -->
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+    <style>
+        html,
+        body {
+            margin: 0 !important;
+            padding: 0 !important;
+            background: #fff
+        }
+
+        #bk,
+        #bk * {
+            box-sizing: border-box
+        }
+
+        #bk {
+            --red: #E21E20;
+            --red-deep: #B5100F;
+            --ink: #0B0B0B;
+            --cream: #F3EFEA;
+            --muted: #A9A29C;
+            --cond: 'Anton', 'Impact', 'Arial Narrow', sans-serif;
+            /* Papel arrugado: ruido con luz difusa, se mezcla en multiply sobre el color */
+            --paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.011' numOctaves='5' seed='4' stitchTiles='stitch'/%3E%3CfeDiffuseLighting lighting-color='%23fff' surfaceScale='3.2'%3E%3CfeDistantLight azimuth='225' elevation='58'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
+            display: block;
+            width: 100%;
+            height: 280px;
+            padding: 16px 24px;
+            background: #fff;
+            color: #fff;
+            font-family: 'Archivo', Arial, sans-serif;
+            text-decoration: none;
+            cursor: pointer
+        }
+
+        /* Tarjeta: bloques rectos como la KV */
+        .bk-card {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            max-width: 1280px;
+            margin: 0 auto;
+            overflow: hidden;
+            background: var(--ink);
+            box-shadow: 0 20px 40px -26px rgba(120, 0, 0, .55);
+            transition: transform .25s ease, box-shadow .25s ease
+        }
+
+        #bk:hover .bk-card {
+            transform: translateY(-2px);
+            box-shadow: 0 26px 48px -26px rgba(120, 0, 0, .7)
+        }
+
+        .bk-main {
+            position: relative;
+            flex: 1;
+            display: flex;
+            align-items: stretch;
+            min-height: 0
+        }
+
+        /* Fondo KV: filas de BLACK FRIDAY estampadas tono sobre tono */
+        .bk-bf {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            font-family: var(--cond);
+            font-size: 104px;
+            line-height: .9;
+            letter-spacing: -.005em;
+            white-space: nowrap;
+            user-select: none
+        }
+
+        .bk-bf span {
+            display: block
+        }
+
+        .bk-bf span:nth-child(2) {
+            margin-left: -150px
+        }
+
+        .bk-bf span:nth-child(3) {
+            margin-left: -60px
+        }
+
+        .bk-bf span:nth-child(4) {
+            margin-left: -210px
+        }
+
+        .bk-paper {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background-image: var(--paper);
+            mix-blend-mode: multiply
+        }
+
+        /* Bloque rojo */
+        .bk-hero {
+            position: relative;
+            flex: 0 0 auto;
+            width: 47%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 10px;
+            padding: 0 90px 0 44px;
+            overflow: hidden;
+            background: radial-gradient(ellipse 70% 90% at 30% 35%, #F0302F 0%, var(--red) 45%, var(--red-deep) 100%)
+        }
+
+        .bk-hero .bk-bf {
+            color: #D9191B;
+            text-shadow: -2px -2px 2px rgba(110, 0, 0, .5), 2px 2px 2px rgba(255, 140, 130, .32)
+        }
+
+        .bk-hero .bk-paper {
+            opacity: .38
+        }
+
+        .bk-hero>*:not(.bk-bf):not(.bk-paper) {
+            position: relative
+        }
+
+        .bk-tag {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            color: #fff
+        }
+
+        .bk-logo {
+            font-weight: 900;
+            font-stretch: 125%;
+            font-variation-settings: "wdth" 125;
+            letter-spacing: 6px;
+            padding-right: 12px;
+            border-right: 1px solid rgba(255, 255, 255, .45)
+        }
+
+        .bk-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--ink);
+            animation: bkPulse 1.4s ease-in-out infinite
+        }
+
+        .bk-headline {
+            display: flex;
+            align-items: center;
+            gap: 16px
+        }
+
+        .bk-bomb {
+            width: 58px;
+            height: 64px;
+            flex: 0 0 auto;
+            overflow: visible;
+            filter: drop-shadow(0 8px 10px rgba(60, 0, 0, .4))
+        }
+
+        .bk-spark {
+            transform-origin: 66px 12px;
+            animation: bkSpark .45s ease-in-out infinite alternate
+        }
+
+        /* Titular en caja negra, como "EARLY ACCESS" en la KV */
+        .bk-title {
+            margin: 0;
+            padding: 8px 16px 6px;
+            font-family: var(--cond);
+            font-weight: 400;
+            font-size: 58px;
+            line-height: .92;
+            letter-spacing: 0;
+            white-space: nowrap;
+            color: #fff;
+            background: var(--ink);
+            box-shadow: 0 14px 26px -12px rgba(60, 0, 0, .7)
+        }
+
+        .bk-title em {
+            font-style: normal;
+            color: var(--red)
+        }
+
+        /* Sello del descuento: "UP TO / 65% OFF" de la KV en clave HASTA */
+        .bk-price {
+            position: absolute;
+            top: 50%;
+            left: 47%;
+            z-index: 2;
+            display: flex;
+            align-items: stretch;
+            gap: 8px;
+            padding: 10px 14px 8px 9px;
+            line-height: 1;
+            color: var(--ink);
+            background: var(--cream);
+            box-shadow: 0 16px 30px -12px rgba(0, 0, 0, .6);
+            transform: translate(-72%, -50%) rotate(-3deg)
+        }
+
+        .bk-price::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: var(--paper);
+            mix-blend-mode: multiply;
+            opacity: .22;
+            pointer-events: none
+        }
+
+        .bk-hasta {
+            writing-mode: vertical-rl;
+            transform: rotate(180deg);
+            text-align: center;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 3px;
+            color: var(--ink)
+        }
+
+        .bk-pct {
+            font-family: var(--cond);
+            font-weight: 400;
+            font-size: 82px;
+            line-height: .8;
+            letter-spacing: -.01em;
+            color: var(--red)
+        }
+
+        .bk-pside {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: flex-start
+        }
+
+        .bk-psign {
+            font-family: var(--cond);
+            font-size: 36px;
+            line-height: .8;
+            color: var(--red)
+        }
+
+        .bk-offtag {
+            padding: 4px 7px 3px;
+            color: #fff;
+            background: var(--ink);
+            font-family: var(--cond);
+            font-size: 18px;
+            letter-spacing: 1px
+        }
+
+        /* Panel negro con BLACK FRIDAY negro sobre negro */
+        .bk-dark {
+            position: relative;
+            flex: 1;
+            display: flex;
+            min-width: 0;
+            overflow: hidden
+        }
+
+        .bk-dark .bk-bf {
+            color: #101010;
+            text-shadow: -2px -2px 2px rgba(0, 0, 0, .9), 2px 2px 2px rgba(255, 255, 255, .07)
+        }
+
+        .bk-dark .bk-paper {
+            opacity: .5;
+            mix-blend-mode: soft-light
+        }
+
+        /* Contador */
+        .bk-timer {
+            position: relative;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-width: 0;
+            padding: 0 40px 0 110px
+        }
+
+        .bk-lbl {
+            align-self: flex-start;
+            padding: 5px 9px 4px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 3px;
+            color: #fff;
+            background: var(--red)
+        }
+
+        .bk-boxes {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            margin-top: 12px
+        }
+
+        .bk-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 7px;
+            min-width: 72px
+        }
+
+        .bk-box b {
+            font-family: var(--cond);
+            font-weight: 400;
+            font-size: 76px;
+            line-height: .82;
+            letter-spacing: 0;
+            color: #fff;
+            font-variant-numeric: tabular-nums
+        }
+
+        .bk-box small {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: var(--muted)
+        }
+
+        .bk-sep {
+            font-family: var(--cond);
+            font-size: 54px;
+            line-height: 1.05;
+            color: var(--red)
+        }
+
+        .bk-box.tick b {
+            animation: bkTick .35s cubic-bezier(.2, .8, .2, 1)
+        }
+
+        /* Mecha: se consume a lo largo del día */
+        .bk-fuse {
+            position: relative;
+            height: 14px;
+            max-width: 300px;
+            margin-top: 12px
+        }
+
+        .bk-fuse::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 6px;
+            border-top: 2px dashed rgba(226, 30, 32, .6)
+        }
+
+        .bk-burnt {
+            position: absolute;
+            right: 0;
+            top: 5px;
+            height: 4px;
+            background: var(--ink)
+        }
+
+        .bk-fspark {
+            position: absolute;
+            top: 7px;
+            width: 20px;
+            height: 20px;
+            margin: -10px 0 0 -10px;
+            animation: bkSpark .3s ease-in-out infinite alternate
+        }
+
+        .bk-note {
+            margin: 6px 0 0;
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: .5px;
+            color: var(--muted)
+        }
+
+        .bk-note b {
+            color: #fff;
+            font-weight: 700
+        }
+
+        /* Botón crema recto, como "REGISTRATE" en la KV */
+        .bk-cta {
+            position: relative;
+            flex: 0 0 auto;
+            display: flex;
+            align-items: center;
+            padding-right: 40px
+        }
+
+        .bk-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 22px;
+            color: var(--ink);
+            background: var(--cream);
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            white-space: nowrap;
+            transition: background .2s ease, color .2s ease
+        }
+
+        .bk-btn svg {
+            width: 16px;
+            height: 16px;
+            transition: transform .2s ease
+        }
+
+        #bk:hover .bk-btn {
+            color: #fff;
+            background: var(--red)
+        }
+
+        #bk:hover .bk-btn svg {
+            transform: translateX(3px)
+        }
+
+        /* Cinta crema de punta a punta */
+        .bk-ribbon {
+            position: relative;
+            flex: 0 0 30px;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            color: var(--ink);
+            background: var(--cream);
+            border-top: 3px solid var(--red)
+        }
+
+        .bk-rtrack {
+            display: flex;
+            width: max-content;
+            animation: bkMarquee 140s linear infinite
+        }
+
+        .bk-rgroup {
+            display: flex;
+            gap: 26px;
+            padding-right: 26px;
+            font-size: 11px;
+            font-weight: 800;
+            font-stretch: 125%;
+            font-variation-settings: "wdth" 125;
+            letter-spacing: 3px;
+            white-space: nowrap
+        }
+
+        .bk-rgroup i {
+            font-style: normal;
+            color: var(--red)
+        }
+
+        @keyframes bkMarquee {
+            from {
+                transform: translateX(0)
+            }
+
+            to {
+                transform: translateX(-50%)
+            }
+        }
+
+        @keyframes bkPulse {
+
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1)
+            }
+
+            50% {
+                opacity: .35;
+                transform: scale(.7)
+            }
+        }
+
+        @keyframes bkSpark {
+            from {
+                transform: scale(.8) rotate(0deg);
+                opacity: .8
+            }
+
+            to {
+                transform: scale(1.15) rotate(20deg);
+                opacity: 1
+            }
+        }
+
+        @keyframes bkTick {
+            from {
+                transform: translateY(-6px);
+                opacity: .4
+            }
+
+            to {
+                transform: none;
+                opacity: 1
+            }
+        }
+
+        /* Tablet */
+        @media (max-width:1180px) {
+            .bk-cta {
+                display: none
+            }
+
+            .bk-hero {
+                width: 52%;
+                padding: 0 80px 0 32px
+            }
+
+            .bk-price {
+                left: 52%
+            }
+
+            .bk-title {
+                font-size: 48px
+            }
+
+            .bk-bomb {
+                width: 50px;
+                height: 56px
+            }
+
+            .bk-timer {
+                padding: 0 28px 0 100px
+            }
+
+            .bk-box {
+                min-width: 62px
+            }
+
+            .bk-box b {
+                font-size: 64px
+            }
+        }
+
+        /* Mobile: bloque rojo arriba, contador abajo */
+        @media (max-width:768px) {
+            #bk {
+                height: auto;
+                padding: 12px
+            }
+
+            .bk-card {
+                height: auto
+            }
+
+            .bk-main {
+                flex-direction: column
+            }
+
+            .bk-bf {
+                font-size: 84px
+            }
+
+            .bk-hero {
+                width: 100%;
+                align-items: center;
+                gap: 12px;
+                padding: 22px 16px 54px
+            }
+
+            .bk-tag {
+                font-size: 10px;
+                letter-spacing: 2px
+            }
+
+            .bk-headline {
+                gap: 10px
+            }
+
+            .bk-bomb {
+                width: 44px;
+                height: 50px
+            }
+
+            .bk-title {
+                font-size: clamp(40px, 12vw, 54px)
+            }
+
+            .bk-price {
+                position: relative;
+                top: auto;
+                left: auto;
+                align-self: center;
+                margin-top: -38px;
+                transform: rotate(-3deg)
+            }
+
+            .bk-pct {
+                font-size: 70px
+            }
+
+            .bk-dark {
+                flex-direction: column
+            }
+
+            .bk-timer {
+                align-items: center;
+                padding: 18px 16px 18px;
+                text-align: center
+            }
+
+            .bk-lbl {
+                align-self: center;
+                font-size: 10px;
+                letter-spacing: 2px
+            }
+
+            .bk-box {
+                min-width: 64px
+            }
+
+            .bk-box b {
+                font-size: 62px
+            }
+
+            .bk-sep {
+                font-size: 44px
+            }
+
+            .bk-fuse {
+                width: 100%;
+                max-width: 280px
+            }
+
+            .bk-note {
+                font-size: 11px
+            }
+
+            .bk-cta {
+                display: flex;
+                justify-content: center;
+                padding: 0 16px 18px
+            }
+
+            .bk-btn {
+                width: 100%;
+                justify-content: center
+            }
+        }
+
+        @media (prefers-reduced-motion:reduce) {
+
+            .bk-dot,
+            .bk-spark,
+            .bk-fspark,
+            .bk-rtrack,
+            .bk-box.tick b {
+                animation: none !important
+            }
+
+            .bk-card,
+            .bk-btn,
+            .bk-btn svg {
+                transition: none
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <a id="bk" href="https://www.perfumeriasrouge.com/3425?map=productClusterIds&amp;order=OrderByTopSaleDESC" target="_top"
+        aria-label="Ofertas bomba Rouge: hasta 65% off, terminan hoy a las 00 hs">
+        <div class="bk-card">
+            <div class="bk-main">
+                <div class="bk-hero">
+                    <div class="bk-bf" aria-hidden="true"><span>PRE BLACK FRIDAY PRE BLACK FRIDAY PRE BLACK FRIDAY PRE BLACK FRIDAY</span><span>PRE BLACK FRIDAY PRE BLACK FRIDAY PRE BLACK FRIDAY PRE BLACK FRIDAY</span><span>PRE BLACK FRIDAY PRE BLACK FRIDAY PRE BLACK FRIDAY PRE BLACK FRIDAY</span><span>PRE BLACK FRIDAY PRE BLACK FRIDAY PRE BLACK FRIDAY PRE BLACK FRIDAY</span></div><div class="bk-paper" aria-hidden="true"></div>
+                    <div class="bk-tag"><span class="bk-logo">ROUGE</span><span class="bk-dot" aria-hidden="true"></span>SOLO POR HOY</div>
+                    <div class="bk-headline">
+                        <svg class="bk-bomb" viewBox="0 0 84 92" aria-hidden="true">
+                            <defs>
+                                <radialGradient id="bkShell" cx="35%" cy="32%" r="70%">
+                                    <stop offset="0" stop-color="#4a4a4a" />
+                                    <stop offset=".55" stop-color="#151515" />
+                                    <stop offset="1" stop-color="#000" />
+                                </radialGradient>
+                            </defs>
+                            <path d="M50 26c4-8 8-12 16-14" fill="none" stroke="#FFD2CF" stroke-width="3" stroke-linecap="round" />
+                            <rect x="40" y="22" width="16" height="12" rx="2" transform="rotate(30 48 28)" fill="#222" stroke="#fff" stroke-width="2" />
+                            <circle cx="36" cy="58" r="30" fill="url(#bkShell)" stroke="#fff" stroke-width="2.5" />
+                            <path d="M20 48a18 18 0 0 1 12-12" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="4" stroke-linecap="round" />
+                            <g class="bk-spark">
+                                <path d="M66 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" fill="#FFE14D" />
+                                <circle cx="66" cy="12" r="3" fill="#fff" />
+                            </g>
+                        </svg>
+                        <h2 class="bk-title">OFERTAS<br><em>BOMBA</em></h2>
+                    </div>
+                </div>
+
+                <div class="bk-price" aria-hidden="true">
+                    <span class="bk-hasta">HASTA</span>
+                    <span class="bk-pct">65</span>
+                    <span class="bk-pside"><span class="bk-psign">%</span><span class="bk-offtag">OFF</span></span>
+                </div>
+
+                <div class="bk-dark">
+                <div class="bk-bf" aria-hidden="true"><span>PRE BLACK FRIDAY PRE BLACK FRIDAY PRE BLACK FRIDAY PRE BLACK FRIDAY</span><span>PRE BLACK FRIDAY PRE BLACK FRIDAY PRE BLACK FRIDAY PRE BLACK FRIDAY</span><span>PRE BLACK FRIDAY PRE BLACK FRIDAY PRE BLACK FRIDAY PRE BLACK FRIDAY</span><span>PRE BLACK FRIDAY PRE BLACK FRIDAY PRE BLACK FRIDAY PRE BLACK FRIDAY</span></div><div class="bk-paper" aria-hidden="true"></div>
+                <div class="bk-timer">
+                    <div class="bk-lbl">LAS OFERTAS TERMINAN EN</div>
+                    <div class="bk-boxes" role="timer" aria-label="Tiempo restante hasta las 00 hs">
+                        <span class="bk-box" id="bk-bh"><b id="bk-h">--</b><small>HORAS</small></span>
+                        <span class="bk-sep" aria-hidden="true">:</span>
+                        <span class="bk-box" id="bk-bm"><b id="bk-m">--</b><small>MIN</small></span>
+                        <span class="bk-sep" aria-hidden="true">:</span>
+                        <span class="bk-box" id="bk-bs"><b id="bk-s">--</b><small>SEG</small></span>
+                    </div>
+                    <div class="bk-fuse" aria-hidden="true">
+                        <span class="bk-burnt" id="bk-burnt"></span>
+                        <svg class="bk-fspark" id="bk-fspark" viewBox="0 0 24 24">
+                            <path d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" fill="#E30613" />
+                            <circle cx="12" cy="12" r="3" fill="#FFE14D" />
+                        </svg>
+                    </div>
+                    <p class="bk-note">Explota a las <b>00 h</b>. Mañana, nuevas bombas.</p>
+                </div>
+
+                <div class="bk-cta">
+                    <span class="bk-btn">VER OFERTAS
+                        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4 12.5 8l-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                    </span>
+                </div>
+                </div>
+            </div>
+
+            <div class="bk-ribbon" aria-hidden="true">
+                <div class="bk-rtrack" id="bk-rb"></div>
+            </div>
+        </div>
+    </a>
+    <script>
+        (function () {
+            /* Cinta */
+            function group(words) {
+                var a = "";
+                for (var k = 0; k < 4; k++) words.forEach(function (w) { a += "<span>" + w + "</span><i>✕</i>" });
+                return '<div class="bk-rgroup">' + a + "</div>";
+            }
+            var gb = group(["OFERTAS BOMBA", "HASTA 65% OFF", "SOLO POR HOY", "ROUGE"]);
+            document.getElementById("bk-rb").innerHTML = gb + gb;
+
+            /* Contador hasta las 00 hs de Argentina (UTC-3); a medianoche vuelve a arrancar desde 24 hs */
+            var OFFSET = -3 * 3600000, DAY = 86400000;
+            var el = {
+                h: document.getElementById("bk-h"), m: document.getElementById("bk-m"), s: document.getElementById("bk-s"),
+                bh: document.getElementById("bk-bh"), bm: document.getElementById("bk-bm"), bs: document.getElementById("bk-bs"),
+                burnt: document.getElementById("bk-burnt"), spark: document.getElementById("bk-fspark")
+            };
+            var last = {};
+            function pad(n) { return (n < 10 ? "0" : "") + n }
+            function set(k, box, v) {
+                if (last[k] === v) return;
+                last[k] = v;
+                el[k].textContent = v;
+                el[box].classList.remove("tick");
+                void el[box].offsetWidth;
+                el[box].classList.add("tick");
+            }
+            function tick() {
+                var now = Date.now(), left = Math.ceil((DAY - (now + OFFSET) % DAY) / 1000) % 86400;
+                set("h", "bh", pad(Math.floor(left / 3600)));
+                set("m", "bm", pad(Math.floor(left % 3600 / 60)));
+                set("s", "bs", pad(left % 60));
+                /* La chispa avanza de derecha a izquierda: lo que queda de mecha = lo que queda del día */
+                var pct = (left / 86400) * 100;
+                el.spark.style.left = pct + "%";
+                el.burnt.style.width = (100 - pct) + "%";
+                setTimeout(tick, 1000 - now % 1000 + 5);
+            }
+            tick();
+
+            /* El banner vive en un iframe: se navega la página de arriba */
+            var a = document.getElementById("bk");
+            a.addEventListener("click", function (e) {
+                e.preventDefault();
+                try { window.top.location.href = a.href } catch (err) { window.location.href = a.href }
+            });
+        })();
+    </script>
+</body>

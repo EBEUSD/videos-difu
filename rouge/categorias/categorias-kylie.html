@@ -1,0 +1,581 @@
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Combinado Kylie Cosmetics: 11 productos, cada uno con su título y link (con skuId).
+         El JS está en categorias-kylie.js; después de editarlo:  python armar-html.py categorias-kylie -->
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        html,
+        body {
+            margin: 0 !important;
+            padding: 0 !important;
+            background: transparent
+        }
+
+        /* Separacion con el bloque anterior: padding (no margin) para que cuente en el alto del iframe */
+        body {
+            padding-top: 40px !important
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        #cc {
+            /* Paleta de las piezas de Kylie: marrón chocolate para textos */
+            --ink: #5A3828;
+            --soft: #7B5848;
+            --sun: #E07A9A;
+            --glass: rgba(255, 255, 255, .6);
+            /* Alto fijo: encabezado arriba (--top) y el estante abajo.
+               Piso del estante = alto del estante menos el lugar de la pastilla con el nombre */
+            --h: 670px;
+            --top: 196px;
+            --bottom: 28px;
+            --floor: calc(var(--h) - var(--top) - var(--bottom) - 50px);
+            position: relative;
+            width: 100%;
+            height: var(--h);
+            /* Fondo rosa liso 1276x720 */
+            background: #F8E8EC url("https://rougeb2car.vtexassets.com/assets/vtex.file-manager-graphql/images/1c6d2d36-9ba2-42e5-ab7a-0c5a4ebd8f36___dcaa7a5ac7e9e747c956999676b0127a.png") center / cover no-repeat;
+            color: var(--ink);
+            font-family: 'Poppins', Arial, sans-serif;
+            overflow: hidden
+        }
+
+        /* Medidas como el flexRowContent de VTEX en desktop */
+        @media (min-width:1024px) {
+            #cc {
+                max-width: 1528px;
+                width: 99%;
+                align-items: center;
+                margin: 30px 5%
+            }
+        }
+
+        #cc button {
+            font: inherit;
+            color: inherit
+        }
+
+        .cc-inner {
+            position: relative;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 0 80px var(--bottom)
+        }
+
+        /* Encabezado */
+        .cc-top {
+            height: var(--top);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            text-align: center;
+            flex: none
+        }
+
+        /* Tipografía como las piezas de Kylie: condensada bold en mayúsculas + sans liviana */
+        .cc-title {
+            margin: 0;
+            font-family: 'Barlow Condensed', 'Arial Narrow', Arial, sans-serif;
+            font-weight: 700;
+            font-size: clamp(36px, 3.6vw, 52px);
+            letter-spacing: .01em;
+            line-height: .95;
+            text-transform: uppercase
+        }
+
+        .cc-by {
+            margin: 0;
+            font-family: 'Barlow Condensed', 'Arial Narrow', Arial, sans-serif;
+            font-weight: 600;
+            font-size: 14px;
+            letter-spacing: .22em;
+            text-transform: uppercase
+        }
+
+        .cc-sub {
+            margin: 6px 0 0;
+            font-weight: 300;
+            font-size: 17px;
+            color: var(--soft)
+        }
+
+        .cc-w {
+            width: 100%;
+            max-width: 1280px
+        }
+
+        .cc-dots {
+            display: none
+        }
+
+        /* Estante */
+        .cc-shelf {
+            position: relative;
+            flex: 1;
+            min-height: 0;
+            display: flex;
+            gap: 10px
+        }
+
+        /* Celda: producto en el estante; la activa se despliega como card */
+        .cc-cell {
+            position: relative;
+            z-index: 1;
+            flex: 1 1 0;
+            min-width: 0;
+            height: 100%;
+            padding: 0;
+            margin: 0;
+            border: 0;
+            background: transparent;
+            text-align: left;
+            cursor: pointer;
+            container-type: inline-size;
+            transition: flex-grow .7s cubic-bezier(.7, 0, .2, 1)
+        }
+
+        .cc-cell.on {
+            flex-grow: 4.2
+        }
+
+        .cc-cell:focus-visible {
+            outline: 2px solid var(--ink);
+            outline-offset: 4px;
+            border-radius: 20px
+        }
+
+        /* Card de vidrio esmerilado sobre el cielo */
+        .cc-card {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, .85);
+            background: radial-gradient(ellipse 80% 55% at 75% 78%, var(--tint) 0%, rgba(255, 255, 255, 0) 70%), var(--glass);
+            -webkit-backdrop-filter: blur(14px) saturate(1.2);
+            backdrop-filter: blur(14px) saturate(1.2);
+            box-shadow: 0 24px 50px -24px rgba(30, 50, 80, .45);
+            opacity: 0;
+            transform: scale(.97);
+            transition: opacity .45s, transform .6s cubic-bezier(.2, .8, .2, 1)
+        }
+
+        .cc-cell.on .cc-card {
+            opacity: 1;
+            transform: none
+        }
+
+        .cc-ring {
+            position: absolute;
+            left: calc(76% - 9px);
+            top: calc(var(--floor) * .74);
+            width: 48cqi;
+            aspect-ratio: 1;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 255, 255, .95) 0%, var(--tint) 38%, rgba(255, 255, 255, 0) 70%);
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(.85);
+            transition: opacity .6s, transform .8s cubic-bezier(.2, .8, .2, 1)
+        }
+
+        .cc-cell.on .cc-ring {
+            opacity: 1;
+            transform: translate(-50%, -50%);
+            transition-delay: .25s
+        }
+
+        .cc-bar {
+            position: absolute;
+            left: 20px;
+            right: 20px;
+            top: 0;
+            height: 3px
+        }
+
+        .cc-prog {
+            display: block;
+            height: 3px;
+            width: 0;
+            border-radius: 0 0 3px 3px;
+            background: var(--sun);
+            animation: ccProg 3s linear both
+        }
+
+        /* Producto: misma base (el piso) en los dos estados */
+        .cc-img {
+            position: absolute;
+            left: 6px;
+            top: calc(var(--floor) * .48 - 6px);
+            width: calc(100% - 12px);
+            height: calc(var(--floor) * .52);
+            max-width: none;
+            object-fit: contain;
+            object-position: 50% 100%;
+            transform-origin: 50% 100%;
+            transform: scale(1);
+            pointer-events: none;
+            filter: drop-shadow(0 12px 14px rgba(30, 40, 60, .3));
+            transition: left .7s cubic-bezier(.7, 0, .2, 1), top .7s cubic-bezier(.7, 0, .2, 1), width .7s cubic-bezier(.7, 0, .2, 1), height .7s cubic-bezier(.7, 0, .2, 1), transform .7s cubic-bezier(.7, 0, .2, 1), filter .5s
+        }
+
+        .cc-cell:hover .cc-img {
+            transform: scale(1.05)
+        }
+
+        .cc-cell.on .cc-img {
+            left: 54%;
+            top: calc(var(--floor) * .28 - 6px);
+            width: calc(46% - 18px);
+            height: calc(var(--floor) * .72);
+            transform: scale(1.15);
+            filter: drop-shadow(0 20px 24px rgba(30, 40, 60, .35))
+        }
+
+        /* Ajustes por foto (solo en el estante): los anchos (paleta, kits, compactos) quedan chicos por el ancho de la celda */
+        @media (min-width:769px) {
+            .cc-cell.cc-palette:not(.on) .cc-img {
+                transform: scale(1.6)
+            }
+
+            .cc-cell.cc-matte:not(.on) .cc-img,
+            .cc-cell.cc-glossy:not(.on) .cc-img {
+                transform: scale(1.35)
+            }
+
+            .cc-cell.cc-bronzer:not(.on) .cc-img,
+            .cc-cell.cc-blush:not(.on) .cc-img {
+                transform: scale(1.2)
+            }
+        }
+
+        /* Vista cerrada: nombre en una pastilla debajo del producto */
+        .cc-meta {
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: calc(var(--floor) + 14px);
+            display: flex;
+            justify-content: center;
+            transition: opacity .3s
+        }
+
+        .cc-cell.on .cc-meta {
+            opacity: 0
+        }
+
+        .cc-label {
+            max-width: 100%;
+            padding: 6px 8px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, .82);
+            box-shadow: 0 6px 16px -8px rgba(30, 50, 80, .4);
+            font-family: 'Barlow Condensed', 'Arial Narrow', Arial, sans-serif;
+            font-weight: 600;
+            font-size: clamp(11px, 14cqi, 15px);
+            letter-spacing: .02em;
+            text-transform: uppercase;
+            line-height: 1.1;
+            text-align: center;
+            text-wrap: balance;
+            color: var(--ink);
+            transition: background .3s
+        }
+
+        .cc-cell:hover .cc-label {
+            background: #fff
+        }
+
+        /* Vista abierta: marca + bajada arriba, botón abajo */
+        .cc-info {
+            position: absolute;
+            left: 28px;
+            top: 30px;
+            bottom: 28px;
+            width: 50%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: flex-start;
+            opacity: 0;
+            pointer-events: none
+        }
+
+        .cc-cell.on .cc-info {
+            animation: ccIn .6s .35s cubic-bezier(.2, .8, .2, 1) both
+        }
+
+        .cc-head {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 10px
+        }
+
+        .cc-head::before {
+            content: "";
+            width: 34px;
+            height: 4px;
+            border-radius: 4px;
+            margin-bottom: 4px;
+            background: var(--sun)
+        }
+
+        .cc-name {
+            font-family: 'Barlow Condensed', 'Arial Narrow', Arial, sans-serif;
+            font-weight: 700;
+            font-size: clamp(28px, 9cqi, 44px);
+            letter-spacing: .005em;
+            text-transform: uppercase;
+            line-height: .95
+        }
+
+        .cc-go {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            min-height: 46px;
+            padding: 0 22px;
+            border-radius: 999px;
+            background: var(--ink);
+            color: #fff;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            white-space: nowrap;
+            transition: background .2s
+        }
+
+        .cc-go svg {
+            transition: transform .25s
+        }
+
+        .cc-cell.on:hover .cc-go {
+            background: #432A1E
+        }
+
+        .cc-cell.on:hover .cc-go svg {
+            transform: translateX(4px)
+        }
+
+        @keyframes ccIn {
+            from {
+                opacity: 0;
+                transform: translateY(14px)
+            }
+
+            to {
+                opacity: 1;
+                transform: none
+            }
+        }
+
+        @keyframes ccProg {
+            from {
+                width: 0
+            }
+
+            to {
+                width: 100%
+            }
+        }
+
+        /* Tablet */
+        @media (max-width:1100px) {
+            .cc-inner {
+                padding: 0 24px var(--bottom)
+            }
+
+            .cc-info {
+                left: 22px
+            }
+
+            .cc-label {
+                padding: 5px 6px
+            }
+
+            .cc-go {
+                min-height: 40px;
+                padding: 0 16px;
+                font-size: 11px;
+                letter-spacing: 1.5px
+            }
+        }
+
+        /* Mobile: fondo vertical y carrusel horizontal con swipe, todas las cards abiertas */
+        @media (max-width:768px) {
+            #cc {
+                --top: 140px;
+                height: auto
+            }
+
+            .cc-title {
+                font-size: 32px
+            }
+
+            .cc-sub {
+                font-size: 13px
+            }
+
+            .cc-inner {
+                height: auto;
+                align-items: stretch;
+                padding: 0 0 22px
+            }
+
+            .cc-shelf {
+                flex: none;
+                width: auto;
+                max-width: none;
+                margin: 0;
+                gap: 12px;
+                padding: 0 16px 4px;
+                overflow-x: auto;
+                scroll-snap-type: x mandatory;
+                scroll-padding-left: 16px;
+                scrollbar-width: none
+            }
+
+            .cc-shelf::-webkit-scrollbar {
+                display: none
+            }
+
+            .cc-cell,
+            .cc-cell.on {
+                flex: 0 0 74%;
+                height: 360px;
+                scroll-snap-align: start
+            }
+
+            .cc-card,
+            .cc-cell.on .cc-card {
+                opacity: 1;
+                transform: none;
+                background: radial-gradient(ellipse 90% 55% at 50% 42%, var(--tint) 0%, rgba(255, 255, 255, 0) 70%), var(--glass)
+            }
+
+            .cc-ring,
+            .cc-cell.on .cc-ring {
+                left: 50%;
+                top: 38%;
+                width: 78cqi;
+                opacity: 1;
+                transform: translate(-50%, -50%)
+            }
+
+            .cc-img,
+            .cc-cell:hover .cc-img,
+            .cc-cell.on .cc-img {
+                left: 14%;
+                top: 26px;
+                width: 72%;
+                height: 54%;
+                transform: scale(1);
+                transition: none
+            }
+
+            .cc-meta {
+                display: none
+            }
+
+            .cc-info,
+            .cc-cell.on .cc-info {
+                top: auto;
+                left: 18px;
+                right: 18px;
+                bottom: 18px;
+                width: auto;
+                justify-content: flex-end;
+                gap: 14px;
+                opacity: 1;
+                animation: none
+            }
+
+            .cc-head {
+                gap: 6px
+            }
+
+            .cc-head::before {
+                display: none
+            }
+
+            .cc-name {
+                font-size: 28px
+            }
+
+            .cc-go {
+                min-height: 40px;
+                padding: 0 18px;
+                font-size: 11px
+            }
+
+            .cc-dots {
+                display: flex;
+                justify-content: center;
+                gap: 6px;
+                margin-top: 16px
+            }
+
+            .cc-dots span {
+                width: 10px;
+                height: 3px;
+                border-radius: 3px;
+                background: rgba(255, 255, 255, .7);
+                transition: width .3s, background .3s
+            }
+
+            .cc-dots span.on {
+                width: 26px;
+                background: var(--sun)
+            }
+        }
+
+        @media (prefers-reduced-motion:reduce) {
+
+            .cc-cell,
+            .cc-card,
+            .cc-ring,
+            .cc-img,
+            .cc-meta {
+                transition: none
+            }
+
+            .cc-cell.on .cc-info {
+                animation: none;
+                opacity: 1
+            }
+
+            .cc-prog {
+                animation: none
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <section id="cc" aria-label="Kylie Cosmetics">
+        <div class="cc-inner">
+            <div class="cc-top">
+                <h2 class="cc-title">Kylie<br>Cosmetics</h2>
+                <p class="cc-by">Kylie Jenner</p>
+                <p class="cc-sub">Elegí tu favorito</p>
+            </div>
+            <div class="cc-w cc-shelf" id="cc-shelf" role="group" aria-label="Productos"></div>
+            <div class="cc-dots" id="cc-dots" aria-hidden="true"></div>
+        </div>
+    </section>
+
+    <img id="cc-boot" src="x" alt="" style="display:none"
+        data-c="IWZ1bmN0aW9uKCl7CnZhciBVUkw9Imh0dHBzOi8vd3d3LnBlcmZ1bWVyaWFzcm91Z2UuY29tLyIsSU1HPSJodHRwczovL3JvdWdlYjJjYXIudnRleGFzc2V0cy5jb20vYXNzZXRzL3Z0ZXguZmlsZS1tYW5hZ2VyLWdyYXBocWwvaW1hZ2VzLyI7Ci8qIEZvdG9zIGRlbCBjbGllbnRlIHN1YmlkYXMgYSBWVEVYIChQTkcgMTI1NHgxMjU0IGNvbiBtYXJnZW4gdHJhbnNwYXJlbnRlKS4gRWwgQ0ROIGxhcyBhY2hpY2EgKFNJWkUpIHBlcm8gbm8gcmVjb3J0YToKICAgY3JvcCA9IFt4LCB5LCBhbmNobywgYWx0b10gZGVsIHByb2R1Y3RvLCBlbiBmcmFjY2lvbmVzIGRlIGxhIGZvdG87IHNlIGRpYnVqYSBlbiB1biBjYW52YXMgc29sbyBlc2Egem9uYSBwYXJhIHF1ZSBhcG95ZSBlbiBlbCBwaXNvLiAqLwp2YXIgU0laRT0iP3dpZHRoPTcwMCZhc3BlY3Q9dHJ1ZSIsSU5URVJWQUw9MzAwMDsKLyoga2V5ID0gY2xhc2UgcGFyYSBhanVzdGVzIGRlIENTUzsgbmFtZSA9IHTDrXR1bG8gZGVsIHByb2R1Y3RvIChzaW4gZGVzY3JpcGNpw7NuKTsgdGludCA9IGx1eiBkZXRyw6FzIGRlbCBwcm9kdWN0byAqLwp2YXIgREFUQT1bCntrZXk6InNraW4iLG5hbWU6IlNraW4gVGludCBCbHVycmluZyBFbGl4aXIiLHVybDpVUkwrInNraW4tdGludC1ibHVycmluZy1lbGl4aXItY28wLTE4OC0wMTktMjAwL3A/c2t1SWQ9MzMzNDkiLHRpbnQ6InJnYmEoMjQwLDIwMCwxOTAsLjYpIixpbWc6SU1HKyJmZjM3YzIxYy1jNzFmLTRlMmEtYWI2ZS1lNTgyYzFhYjRjY2VfX19mYTJlMjE3NGYyNzA0ZGQxODBkNjZjYjFkZjY1NmRhMS5wbmciLGNyb3A6WzAuMjYyNCwwLjA5NjUsMC40NzUzLDAuODEwMl19LAp7a2V5OiJtYXNjYXJhIixuYW1lOiJLeWxhc2ggVm9sdW1lIE1hc2NhcmEiLHVybDpVUkwrImt5bGFzaC12b2x1bWUtbWFzY2FyYS1jbzAtMTg4LTAxMi0xMTIvcD9za3VJZD0zMzM4OSIsdGludDoicmdiYSgyNDUsMTc1LDIwMCwuNTUpIixpbWc6SU1HKyI3MTk0NWNjNC1lZjVkLTQ2ZDYtOTNjYS04NjE5MDA2ZmJkZDJfX19lNjRjNTNhYzQwMmY3OGZkOGI3ZTFhOTcxMDM5ZTNhOS5wbmciLGNyb3A6WzAuNDM3OCwwLjA3OTcsMC4xMjQ0LDAuODM5N119LAp7a2V5OiJtYXR0ZSIsbmFtZToiTWF0dGUgTGlwIEtpdCIsdXJsOlVSTCsibWF0dGUtbGlwLWtpdC1jbzAtMTg4LTAxMy03MDAvcD9za3VJZD0zMzM3NSIsdGludDoicmdiYSgyMzAsMTUwLDE1MCwuNTUpIixpbWc6SU1HKyI0ZDU1M2M1Ny04ZDlmLTQ2NjYtODc3MC0yNTM3ZjMyNjU4ZTFfX19mYjFmMzZkMzQxZWRkZTEyNDY2MjhmZWFiZWYxZWU2Mi5wbmciLGNyb3A6WzAuMjEzNywwLjA5NDEsMC41Njk0LDAuODQyMV19LAp7a2V5OiJnbG9zc3kiLG5hbWU6Ikdsb3NzeSBMaXAgS2l0Iix1cmw6VVJMKyJnbG9zc3ktbGlwLWtpdC1jbzAtMTg4LTAwNS04MjgvcD9za3VJZD0zMzM4NiIsdGludDoicmdiYSgyNDAsMTYwLDE4MCwuNTUpIixpbWc6SU1HKyJhZWFhZDVlZC0zOTkzLTRkZGMtOWRjYy02ODJhNzIyODUzNDFfX181ZTk3YzMwMjdiZjBlNjQwNWY2ZWE1NGEzOGRlNGExNi5wbmciLGNyb3A6WzAuMTk4NiwwLjA5MjUsMC41OTk3LDAuODEzNF19LAp7a2V5OiJidXR0ZXIiLG5hbWU6IkxpcCBCdXR0ZXIiLHVybDpVUkwrImxpcC1idXR0ZXItY28wLTE4OS0wMjAtMDEwL3A/c2t1SWQ9MzMzNzAiLHRpbnQ6InJnYmEoMjQ1LDIwMCwxNzAsLjU1KSIsaW1nOklNRysiNjFjN2U5YmYtNzI1Mi00Njk2LWJhYWMtM2U3ZTVmZDdmOGVkX19fZmM5ZTRjOWE2NDI4ZTI5ODNmYjk4ZWIwZjMwZTgwMWQucG5nIixjcm9wOlswLjM3NjQsMC4wNTQyLDAuMjQ4LDAuOTA1MV19LAp7a2V5OiJjb25jZWFsZXIiLG5hbWU6IlBvd2VyIFBsdXNoIExvbmd3ZWFyIENvbmNlYWxlciIsdXJsOlVSTCsicG93ZXItcGx1c2gtbG9uZ3dlYXItY29uY2VhbGVyLWNvMC0xODgtMDAyLTI1MS9wP3NrdUlkPTMzMzM2Iix0aW50OiJyZ2JhKDI0MCwyMTUsMTgwLC42KSIsaW1nOklNRysiYWRmMGVhNTQtNTk1Ni00ZjhlLTkwOTUtNmZjY2M2NTM0NjAzX19fMWQ1NmFmNDMwMDQ3N2I1ZjYyNGU5MGJkZmFmYzY2ODIucG5nIixjcm9wOlswLjQyMTksMC4wOTU3LDAuMTU1NSwwLjgxMDJdfSwKe2tleToibGluZXIiLG5hbWU6Ikt5bGluZXIgQnJ1c2ggVGlwIExpcXVpZCBFeWVsaW5lciBQZW4iLHVybDpVUkwrImt5bGluZXItYnJ1c2gtdGlwLWxpcXVpZC1leWVsaW5lci1wZW4tY28wLTE4OC0wMTAtMDMwL3A/c2t1SWQ9MzMzOTAiLHRpbnQ6InJnYmEoMjQ1LDE3NSwyMDAsLjU1KSIsaW1nOklNRysiNjU0Y2MwNzItMThkNy00N2M5LWFmMzAtMzJlMjA5NDdmZjk4X19fMGM3MDU1MzU0MzU5MGIzNjlmMDhkMjU0N2MzY2Y4ZDMucG5nIixjcm9wOlswLjMxNzQsMC4wOTU3LDAuNDAwMywwLjgwODZdfSwKe2tleToiYmx1c2giLG5hbWU6Ikh5YnJpZCBCbHVzaCIsdXJsOlVSTCsiaHlicmlkLWJsdXNoLWNvMC0xODgtMDAwLTM1NC9wP3NrdUlkPTMzMzQ2Iix0aW50OiJyZ2JhKDI0NSwxNDAsMTcwLC41KSIsaW1nOklNRysiMGQyM2IzNzItZmI2Yy00MjkzLWJmMTEtM2MyNjQ5NjdjZTg5X19fZTZkOGU0MDU3ODVlODRkNjAyZjJmNGYyZGViNWQxZTgucG5nIixjcm9wOlswLjI0LDAuMjI1NywwLjUxOTksMC41NzFdfSwKe2tleToicGFsZXR0ZSIsbmFtZToiVGhlIEJyb256ZSBQcmVzc2VkIFBvd2RlciBQYWxldHRlIix1cmw6VVJMKyJ0aGUtYnJvbnplLXByZXNzZWQtcG93ZGVyLXBhbGV0dGUtY28wLTE4OC0wMTQtMDE2L3A/c2t1SWQ9MzMzODQiLHRpbnQ6InJnYmEoMjIwLDE3MCwxMzAsLjU1KSIsaW1nOklNRysiMWFlYzU4YWEtOGU3YS00MWY1LWI1MDEtZWJlZDE5YWIwNDQ2X19fNGI1OGZlYmE5ODAzOTg2NWIyM2EyMDRlOTgxNzdjZmMucG5nIixjcm9wOlswLjA5MTcsMC4yNzU5LDAuODE1OCwwLjQ1MTRdfSwKe2tleToic3ByYXkiLG5hbWU6IlNldHRpbmcgU3ByYXkiLHVybDpVUkwrInNldHRpbmctc3ByYXktY28wLTE4OC0wMTgtMTAwL3A/c2t1SWQ9MzMzNDgiLHRpbnQ6InJnYmEoMjQ1LDE5MCwyMDUsLjU1KSIsaW1nOklNRysiNjM4YjU5NTEtZmEyYi00ZTUyLWI3MGUtNmIwZGEzMTY1NDQzX19fMGJmNWU0MTUwNTlmM2NiZTU0YmI3YWQ1MjgyODc0M2EucG5nIixjcm9wOlswLjM5LDAuMDkyNSwwLjIxNjksMC44MTM0XX0KXTsKZnVuY3Rpb24gJChpZCl7cmV0dXJuIGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKGlkKX0KdmFyIHNoZWxmPSQoImNjLXNoZWxmIiksZG90c0VsPSQoImNjLWRvdHMiKTsKdmFyIE49REFUQS5sZW5ndGgsYWN0aXZlPTAsaG92ZXI9ZmFsc2UsdGltZXI9bnVsbCxjZWxscz1bXSxkb3RzPVtdLHRhcmdldD0tMSxzY3JvbGxSYWY9bnVsbCx0b3VjaFQ9bnVsbDsKdmFyIHJlZHVjZT1mYWxzZTt0cnl7cmVkdWNlPXdpbmRvdy5tYXRjaE1lZGlhKCIocHJlZmVycy1yZWR1Y2VkLW1vdGlvbjogcmVkdWNlKSIpLm1hdGNoZXN9Y2F0Y2goZSl7fQpmdW5jdGlvbiBnbyh1KXt0cnl7d2luZG93LnRvcC5sb2NhdGlvbi5ocmVmPXV9Y2F0Y2goZSl7d2luZG93LmxvY2F0aW9uLmhyZWY9dX19CmZ1bmN0aW9uIGVzYyhzKXtyZXR1cm4gU3RyaW5nKHMpLnJlcGxhY2UoLyYvZywiJmFtcDsiKS5yZXBsYWNlKC88L2csIiZsdDsiKX0KZnVuY3Rpb24gbW9iKCl7cmV0dXJuIHdpbmRvdy5tYXRjaE1lZGlhKCIobWF4LXdpZHRoOjc2OHB4KSIpLm1hdGNoZXN9CmZ1bmN0aW9uIGNyb3AoY3Ysc3JjLGMpe3ZhciBpbT1uZXcgSW1hZ2UoKTtpbS5vbmxvYWQ9ZnVuY3Rpb24oKXt2YXIgVz1pbS5uYXR1cmFsV2lkdGgsSD1pbS5uYXR1cmFsSGVpZ2h0LHg9TWF0aC5yb3VuZChjWzBdKlcpLHk9TWF0aC5yb3VuZChjWzFdKkgpLHc9TWF0aC5yb3VuZChjWzJdKlcpLGg9TWF0aC5yb3VuZChjWzNdKkgpO2N2LndpZHRoPXc7Y3YuaGVpZ2h0PWg7Y3YuZ2V0Q29udGV4dCgiMmQiKS5kcmF3SW1hZ2UoaW0seCx5LHcsaCwwLDAsdyxoKX07aW0uc3JjPXNyY30KLyogQ2VsZGFzOiBwcm9kdWN0byBlbiBlbCBlc3RhbnRlOyBsYSBhY3RpdmEgc2UgZGVzcGxpZWdhIGNvbW8gY2FyZCAqLwpEQVRBLmZvckVhY2goZnVuY3Rpb24oZCxpKXsKdmFyIGI9ZG9jdW1lbnQuY3JlYXRlRWxlbWVudCgiYnV0dG9uIik7Yi50eXBlPSJidXR0b24iO2IuY2xhc3NOYW1lPSJjYy1jZWxsIGNjLSIrZC5rZXk7Yi5zdHlsZS5zZXRQcm9wZXJ0eSgiLS10aW50IixkLnRpbnQpOwpiLnNldEF0dHJpYnV0ZSgiYXJpYS1sYWJlbCIsZC5uYW1lKyI6IHZlciBwcm9kdWN0byIpOwpiLmlubmVySFRNTD0nPHNwYW4gY2xhc3M9ImNjLWNhcmQiIGFyaWEtaGlkZGVuPSJ0cnVlIj48c3BhbiBjbGFzcz0iY2MtcmluZyI+PC9zcGFuPjxzcGFuIGNsYXNzPSJjYy1iYXIiPjwvc3Bhbj48L3NwYW4+JysKJzxjYW52YXMgY2xhc3M9ImNjLWltZyIgYXJpYS1oaWRkZW49InRydWUiPjwvY2FudmFzPicrCic8c3BhbiBjbGFzcz0iY2MtbWV0YSIgYXJpYS1oaWRkZW49InRydWUiPjxzcGFuIGNsYXNzPSJjYy1sYWJlbCI+Jytlc2MoZC5uYW1lKSsnPC9zcGFuPjwvc3Bhbj4nKwonPHNwYW4gY2xhc3M9ImNjLWluZm8iIGFyaWEtaGlkZGVuPSJ0cnVlIj48c3BhbiBjbGFzcz0iY2MtaGVhZCI+PHNwYW4gY2xhc3M9ImNjLW5hbWUiPicrZXNjKGQubmFtZSkrJzwvc3Bhbj48L3NwYW4+JysKJzxzcGFuIGNsYXNzPSJjYy1nbyI+VkVSIFBST0RVQ1RPIDxzdmcgd2lkdGg9IjE2IiBoZWlnaHQ9IjE2IiB2aWV3Qm94PSIwIDAgMjQgMjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iY3VycmVudENvbG9yIiBzdHJva2Utd2lkdGg9IjIiIGFyaWEtaGlkZGVuPSJ0cnVlIj48cGF0aCBkPSJNNSAxMmgxNE0xMyA2bDYgNi02IDYiLz48L3N2Zz48L3NwYW4+PC9zcGFuPic7CmIuYWRkRXZlbnRMaXN0ZW5lcigibW91c2VlbnRlciIsZnVuY3Rpb24oKXtpZih3aW5kb3cubWF0Y2hNZWRpYSgiKGhvdmVyOmhvdmVyKSIpLm1hdGNoZXMpc2V0KGkpfSk7CmIuYWRkRXZlbnRMaXN0ZW5lcigiZm9jdXMiLGZ1bmN0aW9uKCl7c2V0KGkpfSk7CmIuYWRkRXZlbnRMaXN0ZW5lcigiY2xpY2siLGZ1bmN0aW9uKCl7aWYoaT09PWFjdGl2ZXx8bW9iKCkpZ28oZC51cmwpO2Vsc2Ugc2V0KGkpfSk7CmNyb3AoYi5xdWVyeVNlbGVjdG9yKCJjYW52YXMiKSxkLmltZytTSVpFLGQuY3JvcCk7CnNoZWxmLmFwcGVuZENoaWxkKGIpO2NlbGxzLnB1c2goYik7CmlmKGRvdHNFbCl7dmFyIHM9ZG9jdW1lbnQuY3JlYXRlRWxlbWVudCgic3BhbiIpO2RvdHNFbC5hcHBlbmRDaGlsZChzKTtkb3RzLnB1c2gocyl9fSk7CnNoZWxmLmFkZEV2ZW50TGlzdGVuZXIoIm1vdXNlZW50ZXIiLGZ1bmN0aW9uKCl7aG92ZXI9dHJ1ZTtiYXIoKTtzY2hlZHVsZSgpfSk7CnNoZWxmLmFkZEV2ZW50TGlzdGVuZXIoIm1vdXNlbGVhdmUiLGZ1bmN0aW9uKCl7aG92ZXI9ZmFsc2U7YmFyKCk7c2NoZWR1bGUoKX0pOwovKiBNb2JpbGU6IGNhcnJ1c2VsIGNvbiBzd2lwZSAqLwpmdW5jdGlvbiBzdGVwKCl7cmV0dXJuIGNlbGxzLmxlbmd0aD4xP2NlbGxzWzFdLm9mZnNldExlZnQtY2VsbHNbMF0ub2Zmc2V0TGVmdDoxfQpzaGVsZi5hZGRFdmVudExpc3RlbmVyKCJzY3JvbGwiLGZ1bmN0aW9uKCl7aWYoIW1vYigpfHxzY3JvbGxSYWYpcmV0dXJuO2lmKHRhcmdldD49MCl7aWYoTWF0aC5hYnMoc2hlbGYuc2Nyb2xsTGVmdC10YXJnZXQpPDMpdGFyZ2V0PS0xO3JldHVybn0Kc2Nyb2xsUmFmPXJlcXVlc3RBbmltYXRpb25GcmFtZShmdW5jdGlvbigpe3Njcm9sbFJhZj1udWxsO3ZhciBrPU1hdGgubWF4KDAsTWF0aC5taW4oTi0xLE1hdGgucm91bmQoc2hlbGYuc2Nyb2xsTGVmdC9zdGVwKCkpKSk7aWYoayE9PWFjdGl2ZSlzZXQoayxmYWxzZSx0cnVlKX0pfSx7cGFzc2l2ZTp0cnVlfSk7CnNoZWxmLmFkZEV2ZW50TGlzdGVuZXIoIndoZWVsIixmdW5jdGlvbigpe3RhcmdldD0tMX0se3Bhc3NpdmU6dHJ1ZX0pOwpzaGVsZi5hZGRFdmVudExpc3RlbmVyKCJ0b3VjaHN0YXJ0IixmdW5jdGlvbigpe3RhcmdldD0tMTtjbGVhclRpbWVvdXQodG91Y2hUKTtob3Zlcj10cnVlO2JhcigpO3NjaGVkdWxlKCl9LHtwYXNzaXZlOnRydWV9KTsKc2hlbGYuYWRkRXZlbnRMaXN0ZW5lcigidG91Y2hlbmQiLGZ1bmN0aW9uKCl7Y2xlYXJUaW1lb3V0KHRvdWNoVCk7dG91Y2hUPXNldFRpbWVvdXQoZnVuY3Rpb24oKXtob3Zlcj1mYWxzZTtiYXIoKTtzY2hlZHVsZSgpfSwyNTAwKX0se3Bhc3NpdmU6dHJ1ZX0pOwpmdW5jdGlvbiBhdXRvKCl7cmV0dXJuIXJlZHVjZSYmIWhvdmVyfQpmdW5jdGlvbiBiYXIoKXtjZWxscy5mb3JFYWNoKGZ1bmN0aW9uKGMsaSl7Yy5xdWVyeVNlbGVjdG9yKCIuY2MtYmFyIikuaW5uZXJIVE1MPShpPT09YWN0aXZlJiZhdXRvKCkpPyc8c3BhbiBjbGFzcz0iY2MtcHJvZyIgc3R5bGU9ImFuaW1hdGlvbi1kdXJhdGlvbjonK0lOVEVSVkFMKydtcyI+PC9zcGFuPic6IiJ9KX0KZnVuY3Rpb24gc2NoZWR1bGUoKXtjbGVhclRpbWVvdXQodGltZXIpO2lmKGF1dG8oKSl0aW1lcj1zZXRUaW1lb3V0KGZ1bmN0aW9uKCl7c2V0KGFjdGl2ZSsxLHRydWUpfSxJTlRFUlZBTCl9CmZ1bmN0aW9uIHNldChpLGZyb21BdXRvLG5vU2Nyb2xsKXt2YXIgbj0oaStOKSVOO2lmKG49PT1hY3RpdmUmJiFmcm9tQXV0byYmY2VsbHNbbl0uY2xhc3NMaXN0LmNvbnRhaW5zKCJvbiIpKXJldHVybjthY3RpdmU9bjsKY2VsbHMuZm9yRWFjaChmdW5jdGlvbihjLGspe2MuY2xhc3NMaXN0LnRvZ2dsZSgib24iLGs9PT1hY3RpdmUpO2Muc2V0QXR0cmlidXRlKCJhcmlhLWV4cGFuZGVkIixrPT09YWN0aXZlPyJ0cnVlIjoiZmFsc2UiKX0pOwpkb3RzLmZvckVhY2goZnVuY3Rpb24ocyxrKXtzLmNsYXNzTGlzdC50b2dnbGUoIm9uIixrPT09YWN0aXZlKX0pOwppZihtb2IoKSYmIW5vU2Nyb2xsKXt2YXIgTD1jZWxsc1thY3RpdmVdLm9mZnNldExlZnQtY2VsbHNbMF0ub2Zmc2V0TGVmdDt0YXJnZXQ9TWF0aC5hYnMoc2hlbGYuc2Nyb2xsTGVmdC1MKTwzPy0xOkw7c2hlbGYuc2Nyb2xsVG8oe2xlZnQ6TCxiZWhhdmlvcjpyZWR1Y2U/ImF1dG8iOiJzbW9vdGgifSl9CmJhcigpO3NjaGVkdWxlKCl9CnNldCgwLHRydWUpOwp9KCk7"
+        onerror="if(!window.ccRun){window.ccRun=1;try{new Function(decodeURIComponent(escape(atob(this.getAttribute('data-c')))))()}catch(e){var d=document.createElement('div');d.textContent='Error vitrina: '+e.message;d.style.cssText='color:#f00;background:#fff;padding:8px;font:14px monospace';document.body.appendChild(d)}}">
+    <svg width="0" height="0" style="position:absolute"
+        onload="var i=document.getElementById('cc-boot');if(i)if(i.onerror)i.onerror.call(i)"></svg>
+</body>

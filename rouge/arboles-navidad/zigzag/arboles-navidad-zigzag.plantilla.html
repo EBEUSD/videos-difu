@@ -1,0 +1,861 @@
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Landing "Recorrido de árboles" Navidad 2026 (v2 "Opción B · Zigzag").
+         ESTA ES LA PLANTILLA. No se pega en el Sandbox: después de editarla correr
+             python armar-html.py
+         que arma arboles-navidad-zigzag.html (filas del zigzag, minimapas, pasitos y fotos embebidas). Los datos de las tiendas están en armar-html.py. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- De Google solo queda Pinyon Script (manuscrita): la cursiva propia (Delight Sunset) no trae tildes ni ¿¡ -->
+    <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <style>
+        /* Tipografías Rouge, las mismas de los otros componentes (woff2 por jsDelivr desde servicios-difu/fonts) */
+        @font-face {
+            font-family: 'HW Pano';
+            src: url('https://cdn.jsdelivr.net/gh/EBEUSD/videos-difu@main/servicios-difu/fonts/HW-Pano-Regular.woff2') format('woff2');
+            font-weight: 400;
+            font-display: swap
+        }
+
+        @font-face {
+            font-family: 'Basis Grotesque';
+            src: url('https://cdn.jsdelivr.net/gh/EBEUSD/videos-difu@main/servicios-difu/fonts/BasisGrotesqueArabicPro-Light.woff2') format('woff2');
+            font-weight: 300;
+            font-display: swap
+        }
+
+        @font-face {
+            font-family: 'Basis Grotesque';
+            src: url('https://cdn.jsdelivr.net/gh/EBEUSD/videos-difu@main/servicios-difu/fonts/BasisGrotesqueArabicPro-Regular.woff2') format('woff2');
+            font-weight: 400;
+            font-display: swap
+        }
+
+        @font-face {
+            font-family: 'Basis Grotesque';
+            src: url('https://cdn.jsdelivr.net/gh/EBEUSD/videos-difu@main/servicios-difu/fonts/BasisGrotesqueArabicPro-Medium.woff2') format('woff2');
+            font-weight: 500;
+            font-display: swap
+        }
+
+        @font-face {
+            font-family: 'Basis Grotesque';
+            src: url('https://cdn.jsdelivr.net/gh/EBEUSD/videos-difu@main/servicios-difu/fonts/BasisGrotesqueArabicPro-Bold.woff2') format('woff2');
+            font-weight: 600 700;
+            font-display: swap
+        }
+
+        html,
+        body {
+            margin: 0 !important;
+            padding: 0 !important;
+            background: #F6EEE4;
+            /* iOS agranda el iframe al ancho del contenido: nada puede pasarse del ancho */
+            overflow-x: hidden;
+            max-width: 100%
+        }
+
+        .an {
+            width: 100%;
+            background: #F6EEE4;
+            color: #2A0A0A;
+            font-family: 'Basis Grotesque', 'Helvetica Neue', Arial, sans-serif;
+            -webkit-text-size-adjust: 100%
+        }
+
+        .an *,
+        .an *::before,
+        .an *::after {
+            box-sizing: border-box
+        }
+
+        .an a {
+            color: #730101
+        }
+
+        .an-wrap {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 48px
+        }
+
+        .an-kicker {
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: .28em;
+            text-transform: uppercase
+        }
+
+        .an-script {
+            font-family: 'Pinyon Script', cursive;
+            font-weight: 400;
+            line-height: 1
+        }
+
+        .an-serif {
+            font-family: 'HW Pano', 'Arial Black', sans-serif;
+            font-weight: 400;
+            line-height: 1.15
+        }
+
+        /* Botones */
+        .an-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 48px;
+            padding: 0 28px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background .2s, color .2s
+        }
+
+        .an .an-btn-light {
+            background: #FFFFFF;
+            color: #730101
+        }
+
+        .an .an-btn-light:hover {
+            background: #F6EEE4;
+            color: #5E0302
+        }
+
+        .an .an-btn-ghost {
+            border: 1px solid rgba(255, 255, 255, .7);
+            color: #FFFFFF
+        }
+
+        .an .an-btn-ghost:hover {
+            background: rgba(255, 255, 255, .1);
+            color: #FFFFFF
+        }
+
+        .an-btn:focus-visible {
+            outline: 2px solid #F2D9A6;
+            outline-offset: 3px
+        }
+
+        /* Hero */
+        .an-hero {
+            position: relative;
+            overflow: hidden;
+            background: radial-gradient(ellipse 70% 90% at 72% 55%, #B3141A 0%, #8A040D 45%, #5E0302 100%);
+            color: #FFFFFF
+        }
+
+        .an-hero-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+            gap: 32px;
+            align-items: center;
+            padding-top: 40px;
+            padding-bottom: 40px
+        }
+
+        .an-hero-txt {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            padding: 24px 0
+        }
+
+        .an-h1 {
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            font-weight: 400
+        }
+
+        .an-h1 .an-script {
+            font-size: 84px
+        }
+
+        .an-h1-line {
+            display: flex;
+            align-items: center;
+            gap: 14px
+        }
+
+        .an-h1-line svg {
+            flex: none
+        }
+
+        .an-h1 .an-serif {
+            font-size: 40px;
+            letter-spacing: .03em
+        }
+
+        .an-lead {
+            margin: 0;
+            max-width: 500px;
+            font-size: 17px;
+            line-height: 1.6;
+            font-weight: 300;
+            color: #FBEDEA
+        }
+
+        .an-lead strong {
+            font-weight: 600;
+            color: #FFFFFF
+        }
+
+        .an-ctas {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding-top: 8px
+        }
+
+        .an-hero-img {
+            position: relative;
+            height: 600px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center
+        }
+
+        .an-hero-img img {
+            height: 100%;
+            width: auto;
+            max-width: 100%;
+            object-fit: contain;
+            -webkit-mask-image: radial-gradient(ellipse 50% 52% at 50% 52%, #000 62%, transparent 100%);
+            mask-image: radial-gradient(ellipse 50% 52% at 50% 52%, #000 62%, transparent 100%)
+        }
+
+        .an-badge {
+            position: absolute;
+            right: 0;
+            top: 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+            width: 132px;
+            height: 132px;
+            border-radius: 50%;
+            border: 1px solid #F2D9A6;
+            background: rgba(94, 3, 2, .55);
+            text-align: center
+        }
+
+        .an-badge-k {
+            font-size: 10px;
+            letter-spacing: .2em;
+            color: #F2D9A6;
+            text-transform: uppercase
+        }
+
+        .an-badge .an-script {
+            font-size: 26px
+        }
+
+        .an-badge-s {
+            font-size: 10px;
+            letter-spacing: .14em;
+            text-transform: uppercase
+        }
+
+        /* Secciones */
+        .an-sec {
+            padding: 88px 0 96px
+        }
+
+        .an-sec>.an-wrap {
+            display: flex;
+            flex-direction: column;
+            gap: 48px
+        }
+
+        .an-head {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 12px
+        }
+
+        .an-h2 {
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-weight: 400
+        }
+
+        .an-h2 .an-script {
+            font-size: 64px
+        }
+
+        .an-h2 .an-serif {
+            font-size: 30px;
+            letter-spacing: .04em;
+            text-align: center
+        }
+
+        .an-sub {
+            margin: 0;
+            max-width: 560px;
+            font-size: 16px;
+            line-height: 1.6;
+            color: #5A3A36
+        }
+
+        /* Recorrido en zigzag: tarjeta de un lado, mapa del otro, pasitos hasta el árbol siguiente */
+        .zz {
+            display: flex;
+            flex-direction: column
+        }
+
+        .zz-row {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            column-gap: 56px;
+            align-items: center
+        }
+
+        .zz-l {
+            grid-column: 1;
+            grid-row: 1
+        }
+
+        .zz-r {
+            grid-column: 2;
+            grid-row: 1
+        }
+
+        .zz-card {
+            display: flex;
+            gap: 24px;
+            align-items: center;
+            background: #FFFFFF;
+            border: 1px solid #EADBCD;
+            border-radius: 24px;
+            padding: 20px;
+            min-width: 0
+        }
+
+        .zz-img {
+            width: 168px;
+            height: 216px;
+            object-fit: cover;
+            border-radius: 16px;
+            flex-shrink: 0;
+            display: block
+        }
+
+        .zz-ph {
+            background: #F3E4D6;
+            border: 1px dashed #C9A98F;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            color: #8A6A5A;
+            font-size: 11px;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            text-align: center
+        }
+
+        .zz-txt {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            min-width: 0
+        }
+
+        .zz-n {
+            font-family: 'HW Pano', 'Arial Black', sans-serif;
+            font-size: 44px;
+            line-height: 1
+        }
+
+        .zz-name {
+            font-size: 20px;
+            font-weight: 600;
+            color: #2A0A0A
+        }
+
+        .zz-brand {
+            font-family: 'HW Pano', 'Arial Black', sans-serif;
+            font-size: 15px;
+            letter-spacing: .04em;
+            text-transform: uppercase;
+            color: #730101;
+            overflow-wrap: anywhere
+        }
+
+        .zz-note {
+            font-size: 12px;
+            color: #8A5A10;
+            font-weight: 500
+        }
+
+        .zz-map {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin: 0;
+            background: #FBF6F0;
+            border: 1px solid #E8D5C4;
+            border-radius: 24px;
+            padding: 14px
+        }
+
+        .zz-map svg {
+            display: block;
+            width: 100%;
+            height: auto;
+            font-family: 'Basis Grotesque', Arial, sans-serif
+        }
+
+        .zz-cap {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 0 6px 4px
+        }
+
+        .zz-addr {
+            font-size: 13px;
+            color: #5A3A36
+        }
+
+        .an .zz-go {
+            margin-left: auto;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            text-decoration: none;
+            color: #730101
+        }
+
+        .an .zz-go:hover {
+            text-decoration: underline
+        }
+
+        .zz-steps {
+            grid-column: 1 / -1;
+            grid-row: 2;
+            padding: 10px 0
+        }
+
+        .zz-steps svg {
+            display: block;
+            width: 100%;
+            height: auto;
+            overflow: visible
+        }
+
+        .zz-steps-mb {
+            display: none
+        }
+
+        /* Aparecen a medida que se scrollea: solo si arrancó el JS (clase .rv), sin JS se ve todo */
+        .an.rv .zz-card,
+        .an.rv .zz-side {
+            opacity: 0;
+            transform: translateY(32px);
+            transition: opacity .7s ease, transform .8s cubic-bezier(.2, .7, .2, 1)
+        }
+
+        .an.rv .zz-side {
+            transition-delay: .15s
+        }
+
+        .an.rv .zz-row.in .zz-card,
+        .an.rv .zz-row.in .zz-side {
+            opacity: 1;
+            transform: none
+        }
+
+        .an.rv .zz-steps g,
+        .an.rv .zz-steps-mb span {
+            opacity: 0;
+            transition: opacity .35s ease
+        }
+
+        .an.rv .zz-row.in .zz-steps g,
+        .an.rv .zz-row.in .zz-steps-mb span {
+            opacity: 1
+        }
+
+        .an.rv .zz-steps-mb span:nth-child(1) { transition-delay: .5s }
+        .an.rv .zz-steps-mb span:nth-child(2) { transition-delay: .65s }
+        .an.rv .zz-steps-mb span:nth-child(3) { transition-delay: .8s }
+        .an.rv .zz-steps-mb span:nth-child(4) { transition-delay: .95s }
+
+        @keyframes zzIn {
+            from {
+                opacity: 0;
+                transform: translateY(8px)
+            }
+
+            to {
+                opacity: 1;
+                transform: none
+            }
+        }
+
+/* Mecánica */
+        .an-mec {
+            background: linear-gradient(180deg, #730101 0%, #5E0302 100%);
+            color: #FFFFFF
+        }
+
+        .an-mec-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 24px
+        }
+
+        .an-card {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            padding: 36px;
+            border-radius: 24px;
+            background: rgba(255, 255, 255, .06);
+            border: 1px solid rgba(242, 217, 166, .45)
+        }
+
+        .an-card-n {
+            font-family: 'HW Pano', 'Arial Black', sans-serif;
+            font-size: 44px;
+            color: #F2D9A6;
+            line-height: 1
+        }
+
+        .an-card h3 {
+            margin: 0;
+            font-size: 20px;
+            font-weight: 600
+        }
+
+        .an-card p {
+            margin: 0;
+            font-size: 16px;
+            line-height: 1.6;
+            font-weight: 300;
+            color: #FBEDEA
+        }
+
+        .an-steps {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding-top: 8px;
+            font-size: 12px;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            color: #F2D9A6
+        }
+
+        .an-cta-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            text-align: center;
+            padding: 32px 24px;
+            border-top: 1px solid rgba(242, 217, 166, .35);
+            border-bottom: 1px solid rgba(242, 217, 166, .35)
+        }
+
+        .an-trees {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            color: #F2D9A6
+        }
+
+        .an-more {
+            margin: 0;
+            font-size: 26px;
+            font-weight: 500;
+            line-height: 1.35
+        }
+
+        .an-more em {
+            font-family: 'Pinyon Script', cursive;
+            font-style: normal;
+            font-size: 38px;
+            color: #F2D9A6
+        }
+
+        .an-legal {
+            margin: 0;
+            text-align: center;
+            font-size: 12px;
+            line-height: 1.6;
+            color: #EBC9C4
+        }
+
+        .an .an-legal a {
+            color: #FFFFFF
+        }
+
+        /* Mobile / tablet (MB 390) */
+        @media (max-width:860px) {
+            .an-wrap {
+                padding: 0 20px
+            }
+
+            .an-hero-grid,
+            .an-mec-grid {
+                grid-template-columns: minmax(0, 1fr)
+            }
+
+            /* Zigzag en una columna: el mapa va debajo de la tarjeta, pasitos verticales */
+            .zz-row {
+                grid-template-columns: minmax(0, 1fr)
+            }
+
+            .zz-l,
+            .zz-r {
+                grid-column: 1;
+                grid-row: auto
+            }
+
+            .zz-side {
+                margin-top: 12px
+            }
+
+            .zz-card {
+                gap: 16px;
+                padding: 14px
+            }
+
+            .zz-img {
+                width: 112px;
+                height: 148px
+            }
+
+            .zz-n {
+                font-size: 34px
+            }
+
+            .zz-name {
+                font-size: 17px
+            }
+
+            .zz-txt {
+                gap: 8px
+            }
+
+            .zz-map .zz-lbl {
+                font-size: 26px
+            }
+
+            .zz-steps {
+                display: none
+            }
+
+            .zz-steps-mb {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 10px;
+                padding: 16px 0
+            }
+
+            .zz-steps-mb span {
+                width: 12px;
+                height: 7px;
+                border-radius: 50%;
+                background: #B08A3E
+            }
+
+            .zz-steps-mb span:nth-child(odd) {
+                transform: translateX(-8px)
+            }
+
+            .zz-steps-mb span:nth-child(even) {
+                transform: translateX(8px)
+            }
+
+            .an-hero-img {
+                order: -1;
+                height: 340px
+            }
+
+            .an-h1 .an-script {
+                font-size: 54px
+            }
+
+            .an-h1 .an-serif {
+                font-size: 26px
+            }
+
+            .an-h2 .an-script {
+                font-size: 48px
+            }
+
+            .an-h2 .an-serif {
+                font-size: 20px
+            }
+        }
+
+        @media (max-width:480px) {
+            .an-btn {
+                width: 100%
+            }
+
+            /* Achica lo que en 390 queda justo, para que nada empuje el ancho (iPhone) */
+            .an-badge {
+                width: 112px;
+                height: 112px
+            }
+
+            .an-badge .an-script {
+                font-size: 22px
+            }
+
+            .an-card {
+                padding: 28px 24px
+            }
+
+            /* Los 10 arbolitos en una sola fila */
+            .an-trees {
+                gap: 6px
+            }
+
+            .an-trees svg {
+                width: 20px;
+                height: 20px
+            }
+
+            .an-more {
+                font-size: 22px
+            }
+
+            .an-more em {
+                font-size: 32px
+            }
+        }
+
+        @media (max-width:370px) {
+            .zz-img {
+                width: 92px;
+                height: 122px
+            }
+        }
+
+        @media (prefers-reduced-motion:reduce) {
+
+            .an-btn {
+                transition: none
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="an">
+
+        <!-- HERO -->
+        <section class="an-hero">
+            <div class="an-wrap an-hero-grid">
+                <div class="an-hero-txt">
+                    <div class="an-kicker" style="color:#F2D9A6">Navidad en Rouge · Recorrido de árboles</div>
+                    <h1 class="an-h1">
+                        <span class="an-script">Visitá nuestras tiendas</span>
+                        <span class="an-h1-line">
+                            <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M12 0C12.8 8 16 11.2 24 12C16 12.8 12.8 16 12 24C11.2 16 8 12.8 0 12C8 11.2 11.2 8 12 0Z" fill="#F2D9A6" />
+                            </svg>
+                            <span class="an-serif">ROUGE TIENE PREMIO</span>
+                        </span>
+                    </h1>
+                    <p class="an-lead">Esta Navidad, visitá nuestras tiendas, descubrí nuestros árboles navideños y participá por un <strong>Calendario de Adviento Elite</strong>.</p>
+                    <div class="an-ctas">
+                        <!-- Saltos dentro de la landing: el iframe del Sandbox no tiene scroll propio, scrollIntoView mueve la página -->
+                        <a class="an-btn an-btn-light" href="#recorrido" onclick="var e=document.getElementById('recorrido');if(e){e.scrollIntoView({behavior:'smooth'});return false}">Ver el recorrido</a>
+                        <a class="an-btn an-btn-ghost" href="#mecanica" onclick="var e=document.getElementById('mecanica');if(e){e.scrollIntoView({behavior:'smooth'});return false}">Cómo participar</a>
+                    </div>
+                </div>
+                <div class="an-hero-img">
+                    <img src="{{img:kv-arbol}}" width="690" height="780" alt="Árbol de Navidad con moño de terciopelo rojo, KV Navidad Rouge">
+                    <div class="an-badge">
+                        <span class="an-badge-k">Premio</span>
+                        <span class="an-script">Calendario</span>
+                        <span class="an-badge-s">de Adviento Elite</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- RECORRIDO -->
+        <section class="an-sec" id="recorrido">
+            <div class="an-wrap" style="gap:56px">
+                <div class="an-head">
+                    <div class="an-kicker" style="color:#730101">10 árboles · 10 chances</div>
+                    <h2 class="an-h2" style="color:#730101">
+                        <span class="an-script">El recorrido</span>
+                        <span class="an-serif">DE ÁRBOLES ROUGE</span>
+                    </h2>
+                    <p class="an-sub">Seguí los pasos, árbol por árbol, y mirá en el mapa dónde encontrar cada uno.</p>
+                </div>
+
+                <div class="zz">
+<!--ZIGZAG-->
+<!--REVEAL-->
+                </div>
+            </div>
+        </section>
+
+<!-- MECÁNICA -->
+        <section class="an-sec an-mec" id="mecanica">
+            <div class="an-wrap">
+                <div class="an-head">
+                    <div class="an-kicker" style="color:#F2D9A6">Mecánica</div>
+                    <h2 class="an-h2">
+                        <span class="an-script">¿Cómo</span>
+                        <span class="an-serif">PARTICIPÁS?</span>
+                    </h2>
+                </div>
+                <div class="an-mec-grid">
+                    <article class="an-card">
+                        <span class="an-card-n">01</span>
+                        <h3>¿Todavía no sos cliente Elite?</h3>
+                        <p>Suscribite al programa y ya participás del sorteo.</p>
+                        <!-- PENDIENTE: link real a la suscripción Elite -->
+                        <div style="padding-top:8px"><a class="an-btn an-btn-light" href="{{url:elite}}" target="_top">Suscribirme a Elite</a></div>
+                    </article>
+                    <article class="an-card">
+                        <span class="an-card-n">02</span>
+                        <h3>¿Ya sos cliente Elite?</h3>
+                        <p>Visitá nuestros árboles de Navidad en los puntos de venta, escaneá el QR y sumá chances para ganar.</p>
+                        <div class="an-steps">
+                            <span>Visitá</span><span aria-hidden="true">→</span><span>Escaneá el QR</span><span aria-hidden="true">→</span><span>Sumá chances</span>
+                        </div>
+                    </article>
+                </div>
+                <div class="an-cta-box">
+                    <div class="an-trees" aria-hidden="true">
+<!--ARBOLITOS-->
+                    </div>
+                    <p class="an-more">¡Cuantos más árboles visites, <em>más chances</em> tenés de ganar!</p>
+                    <a class="an-btn an-btn-light" href="#recorrido" onclick="var e=document.getElementById('recorrido');if(e){e.scrollIntoView({behavior:'smooth'});return false}">Ver el recorrido</a>
+                </div>
+                <!-- PENDIENTE: fechas del sorteo y link a bases y condiciones -->
+                <p class="an-legal">Sorteo válido del [FECHA INICIO] al [FECHA FIN]. Sin obligación de compra. <a href="{{url:bases}}" target="_top">Ver bases y condiciones</a>.</p>
+            </div>
+        </section>
+    </div>
+</body>

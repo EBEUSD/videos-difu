@@ -1,21 +1,38 @@
 <head>
+    <!-- Inter desde Google Fonts (woff2, solo latín, ~50 KB). Antes era el TTF completo de GitHub (856 KB). -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&display=swap" rel="stylesheet">
     <style>
-        @font-face {
-            font-family: "RgxInter";
-            src: url("https://raw.githubusercontent.com/google/fonts/main/ofl/inter/Inter%5Bopsz%2Cwght%5D.ttf") format("truetype");
-            font-weight: 100 900;
-            font-display: swap;
+
+        /* Separacion de 24px como padding del body (no margin de .rgx): el margin se escapa del body,
+           el iframe no lo cuenta en el alto y cortaba el borde inferior (puntos y esquinas redondeadas) */
+        html,
+        body {
+            margin: 0 !important;
+            background: transparent;
+            /* iOS agranda el iframe al ancho del contenido: nada puede pasarse del ancho */
+            overflow-x: hidden;
+            max-width: 100%
+        }
+
+        body {
+            padding: 24px !important;
+            box-sizing: border-box
         }
 
         .rgx {
+            /* 1472 + 24 + 24 = 1520, igual que los bloques vecinos */
             margin: 0 auto !important;
-            max-width: 1240px;
-            font-family: "RgxInter", Arial, sans-serif;
+            padding: 0;
+            max-width: 1472px;
+            width: 100% !important;
+            min-width: 0;
+            font-family: "Inter", Arial, sans-serif;
             color: #111;
             background: #f1f1f1;
             border-radius: 12px;
             box-sizing: border-box;
-            width: 100%;
             overflow: hidden;
         }
 
@@ -27,10 +44,14 @@
         /* Carrusel (fade, ambos slides en la misma celda para que no salte el alto) */
         .rgxTrack {
             display: grid;
+            /* minmax(0,1fr): sin esto la columna crece al ancho del slide mas largo (aunque este oculto)
+               y el contenido se sale de la caja por la derecha */
+            grid-template-columns: minmax(0, 1fr);
         }
 
         .rgxSlide {
             grid-area: 1 / 1;
+            min-width: 0;
             opacity: 0;
             visibility: hidden;
             transition: opacity .6s ease, visibility .6s ease;
@@ -189,6 +210,12 @@
 
         /* Mobile / tablet */
         @media (max-width:820px) {
+
+            /* En celular 16px a los costados (24 dejaba el contenido mas ancho que la caja en iPhone 14/15) */
+            body {
+                padding: 16px !important;
+            }
+
             .rgxInner {
                 flex-direction: column;
                 gap: 12px;
@@ -214,9 +241,24 @@
                 height: 36px;
             }
 
+            .rgxBrand {
+                max-width: 100%;
+                min-width: 0;
+            }
+
+            /* El titulo puede bajar de renglon ("LLEGA MAÑANA GRATIS", "LLEGA EL MIÉRCOLES") en vez de salirse */
             .rgxTitle {
-                font-size: 26px;
+                font-size: clamp(19px, 6.4vw, 26px);
                 letter-spacing: -.8px;
+                white-space: normal;
+                text-wrap: balance;
+                text-align: center;
+                min-width: 0;
+                line-height: 1.05;
+            }
+
+            .rgxTitle em {
+                white-space: nowrap;
             }
 
             .rgxZone {
@@ -233,12 +275,16 @@
                 height: 31px;
             }
 
+            .rgxZone > div {
+                min-width: 0;
+            }
+
             .rgxZone strong {
-                font-size: 20px;
+                font-size: clamp(16px, 5.1vw, 20px);
             }
 
             .rgxZone span {
-                font-size: 13px;
+                font-size: clamp(11px, 3.4vw, 13px);
                 margin-top: 3px !important;
             }
 

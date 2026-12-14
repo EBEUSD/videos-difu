@@ -1,0 +1,955 @@
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Landing "Recorrido de árboles" Navidad 2026 (versión "mapa": un mapa grande con los 8 árboles).
+         ESTA ES LA PLANTILLA. No se pega en el Sandbox: después de editarla correr
+             python armar-html.py
+         que arma arboles-navidad-mapa.html (mapa grande de escritorio y de celular, arbolitos dibujados). Los datos de las tiendas están en armar-html.py. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- De Google solo queda Pinyon Script (manuscrita): la cursiva propia (Delight Sunset) no trae tildes ni ¿¡ -->
+    <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <style>
+        /* Tipografías Rouge, las mismas de los otros componentes (woff2 por jsDelivr desde servicios-difu/fonts) */
+        @font-face {
+            font-family: 'HW Pano';
+            src: url('https://cdn.jsdelivr.net/gh/EBEUSD/videos-difu@main/servicios-difu/fonts/HW-Pano-Regular.woff2') format('woff2');
+            font-weight: 400;
+            font-display: swap
+        }
+
+        @font-face {
+            font-family: 'Basis Grotesque';
+            src: url('https://cdn.jsdelivr.net/gh/EBEUSD/videos-difu@main/servicios-difu/fonts/BasisGrotesqueArabicPro-Light.woff2') format('woff2');
+            font-weight: 300;
+            font-display: swap
+        }
+
+        @font-face {
+            font-family: 'Basis Grotesque';
+            src: url('https://cdn.jsdelivr.net/gh/EBEUSD/videos-difu@main/servicios-difu/fonts/BasisGrotesqueArabicPro-Regular.woff2') format('woff2');
+            font-weight: 400;
+            font-display: swap
+        }
+
+        @font-face {
+            font-family: 'Basis Grotesque';
+            src: url('https://cdn.jsdelivr.net/gh/EBEUSD/videos-difu@main/servicios-difu/fonts/BasisGrotesqueArabicPro-Medium.woff2') format('woff2');
+            font-weight: 500;
+            font-display: swap
+        }
+
+        @font-face {
+            font-family: 'Basis Grotesque';
+            src: url('https://cdn.jsdelivr.net/gh/EBEUSD/videos-difu@main/servicios-difu/fonts/BasisGrotesqueArabicPro-Bold.woff2') format('woff2');
+            font-weight: 600 700;
+            font-display: swap
+        }
+
+        html,
+        body {
+            margin: 0 !important;
+            padding: 0 !important;
+            background: #F6EEE4;
+            /* iOS agranda el iframe al ancho del contenido: nada puede pasarse del ancho */
+            overflow-x: hidden;
+            max-width: 100%
+        }
+
+        .an {
+            width: 100%;
+            background: #F6EEE4;
+            color: #2A0A0A;
+            font-family: 'Basis Grotesque', 'Helvetica Neue', Arial, sans-serif;
+            -webkit-text-size-adjust: 100%
+        }
+
+        .an *,
+        .an *::before,
+        .an *::after {
+            box-sizing: border-box
+        }
+
+        .an a {
+            color: #730101
+        }
+
+        .an-wrap {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 48px
+        }
+
+        .an-kicker {
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: .28em;
+            text-transform: uppercase
+        }
+
+        .an-script {
+            font-family: 'Pinyon Script', cursive;
+            font-weight: 400;
+            line-height: 1
+        }
+
+        .an-serif {
+            font-family: 'HW Pano', 'Arial Black', sans-serif;
+            font-weight: 400;
+            line-height: 1.15
+        }
+
+        /* Botones */
+        .an-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 48px;
+            padding: 0 28px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background .2s, color .2s
+        }
+
+        .an .an-btn-light {
+            background: #FFFFFF;
+            color: #730101
+        }
+
+        .an .an-btn-light:hover {
+            background: #F6EEE4;
+            color: #5E0302
+        }
+
+        .an-btn:focus-visible {
+            outline: 2px solid #F2D9A6;
+            outline-offset: 3px
+        }
+
+        /* Banner de arriba: imagen sin texto + texto y botones encima.
+           Escritorio: la imagen tiene libre el 35,8% izquierdo. Celular (≤900px): libre el 60,3% de arriba.
+           Los tamaños van en vw para que el texto acompañe a la imagen. */
+        .an-banner {
+            position: relative;
+            display: block;
+            margin: 0;
+            background: #891812
+        }
+
+        .an-banner picture,
+        .an-banner img {
+            display: block;
+            width: 100%;
+            height: auto
+        }
+
+        .an-banner-txt {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            width: 35.8%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 0 3vw 0 4.4vw;
+            color: #FFFFFF
+        }
+
+        .an-banner-kick {
+            margin: 0 0 .5vw;
+            font-family: 'Pinyon Script', cursive;
+            font-size: 3.6vw;
+            line-height: 1.1;
+            /* dorado con un leve brillo */
+            color: #E8C98A;
+            background: linear-gradient(100deg, #D9AE62 0%, #F6E3B4 45%, #D9AE62 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent
+        }
+
+        .an-banner-h1 {
+            margin: 0;
+            font-family: 'HW Pano', 'Arial Black', sans-serif;
+            font-weight: 400;
+            font-size: 2.45vw;
+            line-height: 1.12;
+            letter-spacing: .02em;
+            text-transform: uppercase
+        }
+
+        .an-banner-h1 span {
+            display: block
+        }
+
+        .an-banner-rule {
+            display: flex;
+            align-items: center;
+            gap: .6vw;
+            margin: 1.3vw 0 1.1vw
+        }
+
+        .an-banner-rule i {
+            display: block;
+            width: 2.6vw;
+            height: 1px;
+            background: #D9AE62
+        }
+
+        .an-banner-rule i:last-child {
+            width: 7vw;
+            background: linear-gradient(90deg, #D9AE62, rgba(217, 174, 98, 0))
+        }
+
+        .an-banner-rule svg {
+            width: .75vw;
+            min-width: 9px;
+            height: auto;
+            fill: #E8C98A
+        }
+
+        .an-banner-p {
+            margin: 0 0 1.6vw;
+            max-width: 25vw;
+            font-size: max(13px, 1.05vw);
+            font-weight: 300;
+            line-height: 1.45;
+            color: rgba(255, 255, 255, .92)
+        }
+
+        .an-banner-btns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .7vw
+        }
+
+        .an .an-banner-btns .an-btn {
+            width: auto;
+            min-height: max(38px, 2.9vw);
+            padding: 0 max(16px, 1.5vw);
+            font-size: max(11px, .76vw);
+            letter-spacing: .1em
+        }
+
+        .an .an-btn-gold {
+            background: #E8C98A;
+            color: #5E0302
+        }
+
+        .an .an-btn-gold:hover {
+            background: #F6E3B4
+        }
+
+        .an .an-btn-ghost {
+            border: 1px solid rgba(232, 201, 138, .75);
+            color: #F6E3B4
+        }
+
+        .an .an-btn-ghost:hover {
+            background: rgba(232, 201, 138, .14)
+        }
+
+        /* Destellos dorados sutiles */
+        .an-spark {
+            position: absolute;
+            fill: #E8C98A;
+            animation: an-twinkle 3.6s ease-in-out infinite
+        }
+
+        .an-spark-1 {
+            top: 14%;
+            right: 12%;
+            width: .9vw;
+            opacity: .7
+        }
+
+        .an-spark-2 {
+            bottom: 13%;
+            right: 22%;
+            width: .6vw;
+            opacity: .5;
+            animation-delay: 1.2s
+        }
+
+        .an-spark-3 {
+            top: 30%;
+            left: 2%;
+            width: .5vw;
+            opacity: .45;
+            animation-delay: 2.4s
+        }
+
+        @keyframes an-twinkle {
+
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: .7
+            }
+
+            50% {
+                transform: scale(.55);
+                opacity: .25
+            }
+        }
+
+        /* Escritorio angosto: el espacio libre no alcanza para todo; se achica y queda un solo botón */
+        @media (min-width:901px) and (max-width:1199px) {
+            .an-banner-kick {
+                font-size: 3.1vw;
+                margin-bottom: .2vw
+            }
+
+            .an-banner-h1 {
+                font-size: 2.25vw
+            }
+
+            .an-banner-rule {
+                margin: 1vw 0 .9vw
+            }
+
+            .an-banner-p {
+                font-size: 12.5px;
+                margin-bottom: 1.3vw
+            }
+
+            .an .an-banner-btns .an-btn-ghost {
+                display: none
+            }
+        }
+
+        @media (max-width:900px) {
+            .an-banner-txt {
+                bottom: auto;
+                right: 0;
+                width: auto;
+                height: 60.3%;
+                padding: 0 7vw
+            }
+
+            .an-banner-kick {
+                margin-bottom: .6vw;
+                font-size: min(9.6vw, 80px)
+            }
+
+            .an-banner-h1 {
+                font-size: min(6vw, 48px)
+            }
+
+            .an-banner-rule {
+                gap: 1.6vw;
+                margin: 2.8vw 0 2.6vw
+            }
+
+            .an-banner-rule i {
+                width: 7vw
+            }
+
+            .an-banner-rule i:last-child {
+                width: 22vw
+            }
+
+            .an-banner-rule svg {
+                width: 2.4vw
+            }
+
+            .an-banner-p {
+                max-width: 34em;
+                margin-bottom: 4.2vw;
+                font-size: min(3.8vw, 21px)
+            }
+
+            .an-banner-btns {
+                gap: 2vw;
+                width: 100%
+            }
+
+            .an .an-banner-btns .an-btn {
+                flex: 0 1 auto;
+                min-height: min(11vw, 52px);
+                padding: 0 min(4vw, 30px);
+                font-size: min(3vw, 14px);
+                letter-spacing: .08em
+            }
+
+            .an-spark-1 {
+                top: 12%;
+                right: 9%;
+                width: 2.6vw
+            }
+
+            .an-spark-2 {
+                bottom: 8%;
+                right: 16%;
+                width: 1.8vw
+            }
+
+            .an-spark-3 {
+                top: 8%;
+                left: 4%;
+                width: 1.5vw
+            }
+        }
+
+        /* Secciones */
+        .an-sec {
+            padding: 88px 0 96px
+        }
+
+        .an-sec>.an-wrap {
+            display: flex;
+            flex-direction: column;
+            gap: 48px
+        }
+
+        .an-head {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 12px
+        }
+
+        .an-h2 {
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-weight: 400
+        }
+
+        .an-h2 .an-script {
+            font-size: 64px
+        }
+
+        .an-h2 .an-serif {
+            font-size: 30px;
+            letter-spacing: .04em;
+            text-align: center
+        }
+
+        .an-h2-big .an-serif {
+            font-size: 46px;
+            letter-spacing: .03em;
+            line-height: 1.1
+        }
+
+        .an-h2-big .an-serif>span {
+            white-space: nowrap
+        }
+
+        .an-sub {
+            margin: 0;
+            max-width: 560px;
+            font-size: 16px;
+            line-height: 1.6;
+            color: #5A3A36
+        }
+
+        /* Mapa grande: todos los árboles sobre un recorrido. Uno para escritorio y otro vertical para celular */
+        .an-bigmap {
+            margin: 0
+        }
+
+        .an-bigmap svg {
+            display: block;
+            width: 100%;
+            height: auto
+        }
+
+        .an-bigmap text {
+            font-family: 'Basis Grotesque', 'Helvetica Neue', Arial, sans-serif
+        }
+
+        .an-bigmap-mb {
+            display: none !important
+        }
+
+        .an-bigmap .bm-dash {
+            animation: bmMarch 1.4s linear infinite
+        }
+
+        .an-bigmap .bm-spark {
+            animation: bmTwinkle 2.4s ease-in-out infinite
+        }
+
+        @keyframes bmMarch {
+            to {
+                stroke-dashoffset: -18
+            }
+        }
+
+        @keyframes bmTwinkle {
+            50% {
+                opacity: .25
+            }
+        }
+
+        /* Interacción: cada árbol es un botón. Hover (solo con mouse) lo levanta; click abre el popup con el mapa */
+        .an-bigmap {
+            position: relative
+        }
+
+        .an-bigmap .bm-stop {
+            cursor: pointer;
+            outline: none
+        }
+
+        .an-bigmap .bm-fr,
+        .an-bigmap .bm-pill {
+            transform-box: fill-box;
+            transform-origin: 50% 100%;
+            transition: transform .35s cubic-bezier(.2, .7, .2, 1), filter .35s
+        }
+
+        .an-bigmap .bm-hint {
+            opacity: 0;
+            transition: opacity .25s
+        }
+
+        .an-bigmap .bm-stop.on .bm-fr,
+        .an-bigmap .bm-stop:focus-visible .bm-fr {
+            transform: translateY(-8px) scale(1.06);
+            filter: drop-shadow(0 10px 14px rgba(115, 1, 1, .25))
+        }
+
+        .an-bigmap .bm-stop.on .bm-pill,
+        .an-bigmap .bm-stop:focus-visible .bm-pill {
+            transform: translateY(-3px)
+        }
+
+        .an-bigmap .bm-stop:focus-visible .bm-hint {
+            opacity: 1
+        }
+
+        @media (hover:hover) {
+            .an-bigmap .bm-stop:hover .bm-fr {
+                transform: translateY(-8px) scale(1.06);
+                filter: drop-shadow(0 10px 14px rgba(115, 1, 1, .25))
+            }
+
+            .an-bigmap .bm-stop:hover .bm-pill {
+                transform: translateY(-3px)
+            }
+
+            .an-bigmap .bm-stop:hover .bm-hint {
+                opacity: 1
+            }
+        }
+
+        .bm-pop {
+            position: absolute;
+            z-index: 5;
+            display: none;
+            width: 340px;
+            padding: 14px;
+            background: #FFFFFF;
+            border: 1px solid #E2C58F;
+            border-radius: 20px;
+            box-shadow: 0 18px 40px rgba(94, 3, 2, .18)
+        }
+
+        .bm-pop.on {
+            display: block;
+            animation: bmPop .25s cubic-bezier(.2, .7, .2, 1) both
+        }
+
+        .bm-pop.der {
+            transform: translate(14px, -50%)
+        }
+
+        .bm-pop.izq {
+            transform: translate(calc(-100% - 14px), -50%)
+        }
+
+        .bm-pop.der.arriba {
+            transform: translate(14px, -82%)
+        }
+
+        .bm-pop.izq.arriba {
+            transform: translate(calc(-100% - 14px), -82%)
+        }
+
+        .bm-pop.mb {
+            width: min(330px, calc(100% - 20px));
+            transform: translate(-50%, 0)
+        }
+
+        @keyframes bmPop {
+            from {
+                opacity: 0
+            }
+        }
+
+        .bm-pop-head {
+            display: flex;
+            align-items: center;
+            gap: 10px
+        }
+
+        .bm-pop-n {
+            flex: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: #730101;
+            color: #FFFFFF;
+            font-size: 13px;
+            font-weight: 600
+        }
+
+        .bm-pop-t {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            flex: 1
+        }
+
+        .bm-pop-t strong {
+            font-size: 17px;
+            font-weight: 700;
+            color: #2A0A0A
+        }
+
+        .bm-pop-t span {
+            font-size: 11px;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            color: #730101
+        }
+
+        .bm-pop-x {
+            flex: none;
+            width: 32px;
+            height: 32px;
+            border: 0;
+            border-radius: 50%;
+            background: #F6EEE4;
+            color: #730101;
+            font-size: 20px;
+            line-height: 1;
+            cursor: pointer
+        }
+
+        .bm-pop-map {
+            margin-top: 10px;
+            background: #FBF6F0;
+            border: 1px solid #E8D5C4;
+            border-radius: 14px;
+            overflow: hidden
+        }
+
+        .bm-pop-map svg {
+            display: block;
+            width: 100%;
+            height: auto
+        }
+
+        .bm-pop-map iframe {
+            display: block;
+            width: 100%;
+            height: 240px;
+            border: 0
+        }
+
+        .bm-pop-cap {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px 10px;
+            padding-top: 10px
+        }
+
+        .bm-pop-addr {
+            font-size: 12px;
+            color: #5A3A36
+        }
+
+        .an .bm-pop-go {
+            margin-left: auto;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            text-decoration: none;
+            color: #730101
+        }
+
+        .an .bm-pop-go:hover {
+            text-decoration: underline
+        }
+
+        /* Listado solo para lectores de pantalla (el mapa es un dibujo) */
+        .an-sr {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip: rect(0 0 0 0);
+            white-space: nowrap
+        }
+
+        /* Mecánica */
+        .an-mec {
+            background: linear-gradient(180deg, #730101 0%, #5E0302 100%);
+            color: #FFFFFF
+        }
+
+        .an-mec-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 24px
+        }
+
+        .an-card {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            padding: 36px;
+            border-radius: 24px;
+            background: rgba(255, 255, 255, .06);
+            border: 1px solid rgba(242, 217, 166, .45)
+        }
+
+        .an-card-n {
+            font-family: 'HW Pano', 'Arial Black', sans-serif;
+            font-size: 44px;
+            color: #F2D9A6;
+            line-height: 1
+        }
+
+        .an-card h3 {
+            margin: 0;
+            font-size: 20px;
+            font-weight: 600
+        }
+
+        .an-card p {
+            margin: 0;
+            font-size: 16px;
+            line-height: 1.6;
+            font-weight: 300;
+            color: #FBEDEA
+        }
+
+        .an-steps {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding-top: 8px;
+            font-size: 12px;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            color: #F2D9A6
+        }
+
+        .an-cta-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            text-align: center;
+            padding: 32px 24px;
+            border-top: 1px solid rgba(242, 217, 166, .35);
+            border-bottom: 1px solid rgba(242, 217, 166, .35)
+        }
+
+        .an-trees {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            color: #F2D9A6
+        }
+
+        .an-more {
+            margin: 0;
+            font-size: 26px;
+            font-weight: 500;
+            line-height: 1.35
+        }
+
+        .an-more em {
+            font-style: normal;
+            color: #F2D9A6
+        }
+
+        .an-legal {
+            margin: 0;
+            text-align: center;
+            font-size: 12px;
+            line-height: 1.6;
+            color: #EBC9C4
+        }
+
+        .an .an-legal a {
+            color: #FFFFFF
+        }
+
+        /* Mobile / tablet (MB 390) */
+        @media (max-width:860px) {
+            .an-wrap {
+                padding: 0 20px
+            }
+
+            .an-mec-grid {
+                grid-template-columns: minmax(0, 1fr)
+            }
+
+            .an-h2 .an-script {
+                font-size: 48px
+            }
+
+            .an-h2 .an-serif {
+                font-size: 20px
+            }
+
+            .an-h2-big .an-serif {
+                font-size: 28px
+            }
+        }
+
+        @media (max-width:760px) {
+            .an-bigmap-dk {
+                display: none !important
+            }
+
+            .an-bigmap-mb {
+                display: block !important
+            }
+        }
+
+        @media (max-width:480px) {
+            .an-btn {
+                width: 100%
+            }
+
+            .an-h2-big .an-serif {
+                font-size: 22px
+            }
+
+            .an-card {
+                padding: 28px 24px
+            }
+
+            /* Los arbolitos en una sola fila */
+            .an-trees {
+                gap: 6px
+            }
+
+            .an-trees svg {
+                width: 20px;
+                height: 20px
+            }
+
+            .an-more {
+                font-size: 22px
+            }
+        }
+
+        @media (prefers-reduced-motion:reduce) {
+            .an-btn {
+                transition: none
+            }
+
+            .an-spark,
+            .an-bigmap .bm-dash,
+            .an-bigmap .bm-spark {
+                animation: none
+            }
+
+            .an-bigmap .bm-fr,
+            .an-bigmap .bm-pill,
+            .bm-pop.on {
+                transition: none;
+                animation: none
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="an">
+
+        <!-- BANNER: imágenes sin texto (file manager de VTEX); el texto y los botones van encima en HTML -->
+        <header class="an-banner">
+            <picture>
+                <source media="(max-width:900px)" srcset="https://rougeb2car.vtexassets.com/assets/vtex.file-manager-graphql/images/2ca585a4-54f9-4c45-9bc4-dbe209667f75___5ada2d6556afb6347494a28427471fb3.png" width="751" height="1091">
+                <img src="https://rougeb2car.vtexassets.com/assets/vtex.file-manager-graphql/images/7d4fea3e-4050-40ee-8657-5ba3c72d94de___4c3dcd0b7c46059632fa04aadd66ae5c.png" width="1921" height="621" alt="Árbol de Navidad de Rouge y calendario de adviento">
+            </picture>
+            <div class="an-banner-txt">
+                <svg class="an-spark an-spark-1" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0C10.6 6.4 13.6 9.4 20 10 13.6 10.6 10.6 13.6 10 20 9.4 13.6 6.4 10.6 0 10 6.4 9.4 9.4 6.4 10 0Z" /></svg>
+                <svg class="an-spark an-spark-2" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0C10.6 6.4 13.6 9.4 20 10 13.6 10.6 10.6 13.6 10 20 9.4 13.6 6.4 10.6 0 10 6.4 9.4 9.4 6.4 10 0Z" /></svg>
+                <svg class="an-spark an-spark-3" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0C10.6 6.4 13.6 9.4 20 10 13.6 10.6 10.6 13.6 10 20 9.4 13.6 6.4 10.6 0 10 6.4 9.4 9.4 6.4 10 0Z" /></svg>
+                <p class="an-banner-kick">Navidad en Rouge</p>
+                <h1 class="an-banner-h1"><span>Visitar nuestras</span> <span>tiendas</span> <span>tiene premio</span></h1>
+                <div class="an-banner-rule" aria-hidden="true"><i></i><svg viewBox="0 0 20 20"><path d="M10 0C10.6 6.4 13.6 9.4 20 10 13.6 10.6 10.6 13.6 10 20 9.4 13.6 6.4 10.6 0 10 6.4 9.4 9.4 6.4 10 0Z" /></svg><i></i></div>
+                <p class="an-banner-p">Esta Navidad, descubrí nuestros árboles navideños y participá por un calendario de adviento.</p>
+                <div class="an-banner-btns">
+                    <a class="an-btn an-btn-gold" href="#recorrido" onclick="var e=document.getElementById('recorrido');if(e){e.scrollIntoView({behavior:'smooth'});return false}">Ver el recorrido</a>
+                    <a class="an-btn an-btn-ghost" href="#mecanica" onclick="var e=document.getElementById('mecanica');if(e){e.scrollIntoView({behavior:'smooth'});return false}">Cómo participar</a>
+                </div>
+            </div>
+        </header>
+
+        <!-- RECORRIDO -->
+        <section class="an-sec" id="recorrido">
+            <div class="an-wrap">
+                <div class="an-head">
+                    <h2 class="an-h2 an-h2-big" style="color:#730101">
+                        <span class="an-serif"><span>8 ÁRBOLES –</span> <span>8 OPORTUNIDADES</span></span>
+                    </h2>
+                    <p class="an-sub">Encontrá en este mapa los 8 árboles navideños intervenidos por marcas icónicas que forman parte de esta experiencia. Recorré el universo navideño de Rouge y descubrí la magia de cada uno.</p>
+                </div>
+
+<!--MAPA-->
+            </div>
+        </section>
+
+        <!-- MECÁNICA -->
+        <section class="an-sec an-mec" id="mecanica">
+            <div class="an-wrap">
+                <div class="an-head">
+                    <h2 class="an-h2 an-h2-big">
+                        <span class="an-serif"><span>¿CÓMO PARTICIPÁS?</span></span>
+                    </h2>
+                </div>
+                <div class="an-mec-grid">
+                    <article class="an-card">
+                        <span class="an-card-n">01</span>
+                        <h3>¿Todavía no sos cliente Elite?</h3>
+                        <p>Suscribite al programa y participá del sorteo.</p>
+                        <div style="padding-top:8px"><a class="an-btn an-btn-light" href="{{url:elite}}" target="_top">Suscribirme a Elite</a></div>
+                    </article>
+                    <article class="an-card">
+                        <span class="an-card-n">02</span>
+                        <h3>¿Ya sos cliente Elite?</h3>
+                        <p>Visitá nuestros árboles de Navidad en los puntos de venta, escaneá el QR y sumá chances para ganar.</p>
+                        <div class="an-steps">
+                            <span>Visitá</span><span aria-hidden="true">→</span><span>Escaneá el QR</span><span aria-hidden="true">→</span><span>Sumá chances</span>
+                        </div>
+                    </article>
+                </div>
+                <div class="an-cta-box">
+                    <div class="an-trees" aria-hidden="true">
+<!--ARBOLITOS-->
+                    </div>
+                    <p class="an-more">¡Cuantos más árboles visites, <em>más chances</em> tenés de ganar!</p>
+                    <a class="an-btn an-btn-light" href="#recorrido" onclick="var e=document.getElementById('recorrido');if(e){e.scrollIntoView({behavior:'smooth'});return false}">Ver el recorrido</a>
+                </div>
+                <p class="an-legal">Sorteo válido hasta el 24/12/2026. Sin obligación de compra.</p>
+            </div>
+        </section>
+    </div>
+</body>

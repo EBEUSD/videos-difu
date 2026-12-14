@@ -14,9 +14,10 @@
             /* UTM que se suma a los links de la colección (null para no agregar ninguna).
                utm_content distingue el botón "Ver productos" del clic en el fondo del banner. */
             var UTM = { utm_source: "rouge", utm_medium: "banner", utm_campaign: "happy_hour", utm_term: "elegante" };
-            /* ID de medición de NUESTRA cuenta de Google Analytics 4 (ej. "G-AB12CD34EF").
-               Vacío = no se manda a nuestra cuenta (los eventos igual quedan en el dataLayer de la tienda). */
-            var GA_ID = "G-9F5G4PG0GF";
+            /* IDs de medición de Google Analytics 4 a los que se mandan los eventos:
+               el de la tienda (marketing) y el de prueba, mientras se validan los números.
+               Para dejar solo el de la tienda, borrar el segundo. Lista vacía = no se manda a GA. */
+            var GA_IDS = ["G-BFEK4J18K1", "G-9F5G4PG0GF"];
             /* Planilla de Google (Apps Script publicado como aplicación web, ver banner-happy-hour-planilla.gs).
                Cada evento se anota como una fila. Vacío = no se manda. */
             var SHEET_URL = "https://script.google.com/macros/s/AKfycbw8Ix9xltZb1A_FT5qVYbeiSB8J2DPvmInbiLdpUuJ8NvY6OGEsyytuPHkiPMO7phEn/exec";
@@ -49,17 +50,22 @@
             if (!CID) { CID = rnd() + "." + Math.floor(Date.now() / 1000); try { localStorage.setItem("hh_cid", CID) } catch (e) { } }
             var SID = Math.floor(Date.now() / 1000), PAGE = rnd(), seq = 0;
             function gaSend(en, params) {
-                if (!GA_ID) return;
-                var q = ["v=2", "tid=" + GA_ID, "cid=" + CID, "sid=" + SID, "sct=1", "seg=1", "_p=" + PAGE, "_s=" + (++seq),
+                if (!GA_IDS.length) return;
+                var q = ["v=2", "cid=" + CID, "sid=" + SID, "sct=1", "seg=1", "_p=" + PAGE, "_s=" + (++seq),
                     "dl=" + encodeURIComponent(topUrl), "dt=" + encodeURIComponent("Banner Happy Hour Elegante"),
                     "ul=" + encodeURIComponent((navigator.language || "").toLowerCase()),
                     "sr=" + screen.width + "x" + screen.height, "en=" + encodeURIComponent(en), "_et=1"];
                 if (seq === 1) q.push("_ss=1");
+                /* con ?preview los eventos aparecen en GA4 → Administrar → DebugView */
+                if (PREVIEW) q.push("_dbg=1");
                 for (var k in params) {
                     var v = params[k];
                     q.push((typeof v === "number" ? "epn." : "ep.") + k + "=" + encodeURIComponent(v));
                 }
                 var qs = q.join("&");
+                GA_IDS.forEach(function (id) { gaHit("tid=" + id + "&" + qs) });
+            }
+            function gaHit(qs) {
                 /* sendBeacon falla dentro del Sandbox (ERR_INSUFFICIENT_RESOURCES), así que va por fetch.
                    fetch "no-cors" se resuelve si Google respondió y falla solo si no hubo conexión:
                    en ese caso se prueba el siguiente servidor de Google (algunas redes bloquean uno). */
